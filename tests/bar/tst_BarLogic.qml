@@ -148,6 +148,11 @@ TestCase {
         compare(A([ev("Holiday", "2026-12-12", "2026-12-13", true)], false, n, false), "Holiday · today")
         compare(A([ev("Away", "2026-12-10", "2026-12-15", true)], false, n, false), "Away · today")
         compare(A([ev("Yesterday", "2026-12-11", "2026-12-12", true)], false, n, false), "")
+        // parts: the title and timing the pill shows separately
+        compare(Logic.agendaParts([], false, n, false), null)
+        compare(Logic.agendaParts([ev("Call", "2026-12-12T12:24:30", "2026-12-12T13:00:00")], false, n, false).title, "Call")
+        compare(Logic.agendaParts([ev("Call", "2026-12-12T12:24:30", "2026-12-12T13:00:00")], false, n, false).when, "in 25 min")
+        compare(Logic.agendaParts([ev("  ", "2026-12-12T11:00:00", "2026-12-12T13:00:00")], false, n, false).title, "(no title)")
         compare(A([ev("Holiday", "2026-12-12", "2026-12-13", true), ev("Call", "2026-12-12T15:05:00", "2026-12-12T16:00:00")], false, n, false), "Call · 15:05")
         // empty summary
         compare(A([ev("", "2026-12-12T11:00:00", "2026-12-12T13:00:00")], false, n, false), "(no title) · now")

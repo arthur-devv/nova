@@ -269,8 +269,10 @@ function eventTitle(e) {
     return t === "" ? "(no title)" : t
 }
 
-// The agenda pill's secondary line (spec CR-031 L3). Never throws.
-function agendaLine(events, needsSignIn, now, twelveHour) {
+// The agenda pill's event (spec CR-031 L3): { title, when } for the running
+// event, else the next one today, else today's all-day event; null when there
+// is nothing. Never throws.
+function agendaParts(events, needsSignIn, now, twelveHour) {
     var list = Array.isArray(events) ? events : []
     var t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()
     var t1 = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime()
@@ -293,22 +295,29 @@ function agendaLine(events, needsSignIn, now, twelveHour) {
         else if (a > t && a < t1) later.push({ title: title, start: a })
     }
     function order(x, y) { return x.start - y.start || (x.title < y.title ? -1 : x.title > y.title ? 1 : 0) }
-    if (running.length) return running.sort(order)[0].title + " · now"
+    if (running.length) return { title: running.sort(order)[0].title, when: "now" }
     if (later.length) {
         var n = later.sort(order)[0]
         var mins = Math.max(1, Math.ceil((n.start - t) / 60000))
-        if (mins <= 60) return n.title + " · in " + mins + " min"
-        return n.title + " · " + formatClock(new Date(n.start), twelveHour)
+        if (mins <= 60) return { title: n.title, when: "in " + mins + " min" }
+        return { title: n.title, when: formatClock(new Date(n.start), twelveHour) }
     }
-    if (allDay.length) return allDay.sort(order)[0].title + " · today"
-    return ""
+    if (allDay.length) return { title: allDay.sort(order)[0].title, when: "today" }
+    return null
+}
+
+// The whole agenda as one line, "Title · when", or "" (tooltip, screen readers).
+function agendaLine(events, needsSignIn, now, twelveHour) {
+    var p = agendaParts(events, needsSignIn, now, twelveHour)
+    return p ? p.title + " · " + p.when : ""
 }
 
 // Crowding (spec L10). available: window width. widths:
 //   left, right: group widths excluding music; music: MusicBar width;
-//   agendaLine, calendarWord, date: widths of the hideable right-hand parts;
+//   agendaLine (event timing), calendarWord (event title, or "Calendar"),
+//   date: widths of the hideable right-hand parts;
 //   margin, gap: outer margin and spacing (optional, 0).
-// Parts are hidden in the order MusicBar, agenda line, "Calendar", date until
+// Parts are hidden in the order MusicBar, timing, title, date until
 // the right group clears the left group.
 // Returns { music, agendaLine, calendarWord, date } where true means "hide".
 function crowdingPlan(available, widths) {

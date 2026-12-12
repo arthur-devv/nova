@@ -41,8 +41,12 @@ Item {
     property date now: clockNow()
     readonly property string timeText: Logic.formatClock(now, twelveHour)
     readonly property string dateText: Qt.formatDate(now, "ddd, d MMM")
-    readonly property string agendaText: Logic.agendaLine(calendar ? calendar.events : [],
+    readonly property var agendaInfo: Logic.agendaParts(calendar ? calendar.events : [],
         calendar ? !!calendar.needsSignIn : false, now, twelveHour)
+    readonly property string agendaText: agendaInfo ? agendaInfo.title + " · " + agendaInfo.when : ""
+    // The pill names the current or next event in place of the word "Calendar".
+    readonly property string agendaTitle: agendaInfo ? agendaInfo.title : "Calendar"
+    readonly property string agendaWhen: agendaInfo ? agendaInfo.when : ""
     readonly property string soundText: Logic.soundText(audio)
     readonly property bool trayWanted: Shell.UiPreferences.showTray && !!trayItems && trayItems.length > 0
     readonly property bool musicWanted: Shell.UiPreferences.showMedia && hasPlayer
@@ -50,9 +54,10 @@ Item {
     // crowding (L10): widths of every part when all are shown, independent of
     // what is currently hidden, so the plan cannot feed back on itself.
     readonly property real pillGap: Shell.NovaScale.px(8)
-    readonly property real lineWidth: Math.min(Shell.NovaScale.px(220), agendaMetrics.width)
-    readonly property real lineExtra: Shell.UiPreferences.showCalendar && agendaText !== "" ? 2 * pillGap + 1 + lineWidth : 0
-    readonly property real wordExtra: Shell.UiPreferences.showCalendar ? 2 * pillGap + 1 + calendarMetrics.width : 0
+    readonly property real lineWidth: Math.min(Shell.NovaScale.px(120), agendaMetrics.width)
+    readonly property real wordWidth: Math.min(Shell.NovaScale.px(220), calendarMetrics.width)
+    readonly property real lineExtra: Shell.UiPreferences.showCalendar && agendaWhen !== "" ? 2 * pillGap + 1 + lineWidth : 0
+    readonly property real wordExtra: Shell.UiPreferences.showCalendar ? 2 * pillGap + 1 + wordWidth : 0
     readonly property real dateExtra: Shell.UiPreferences.showDate
         ? dateLabel.implicitWidth + controlRow.spacing : 0
     readonly property real pillFull: timeMetrics.width + 2 * Shell.NovaScale.px(14) + lineExtra + wordExtra
@@ -115,8 +120,8 @@ Item {
         onTriggered: root.tickClock()
     }
     TextMetrics { id: timeMetrics; text: root.twelveHour ? "12:59 PM" : "00:00"; font: timeText.font }
-    TextMetrics { id: calendarMetrics; text: "Calendar"; font: calendarWord.font }
-    TextMetrics { id: agendaMetrics; text: root.agendaText; font: agendaLineText.font }
+    TextMetrics { id: calendarMetrics; text: root.agendaTitle; font: calendarWord.font }
+    TextMetrics { id: agendaMetrics; text: root.agendaWhen; font: agendaLineText.font }
 
     // ---- left group -----------------------------------------------------
     Row {
@@ -227,7 +232,10 @@ Item {
                     objectName: "agendaLabel"
                     anchors.verticalCenter: parent.verticalCenter
                     visible: Shell.UiPreferences.showCalendar && !root.plan.calendarWord
-                    text: "Calendar"
+                    width: Math.min(Shell.NovaScale.px(220), implicitWidth)
+                    text: root.agendaTitle
+                    textFormat: Text.PlainText
+                    elide: Text.ElideRight
                     color: Shell.NovaColors.textPrimary
                     font.pixelSize: Shell.NovaScale.font(15)
                     font.weight: Font.DemiBold
@@ -243,9 +251,9 @@ Item {
                     id: agendaLineText
                     objectName: "agendaLine"
                     anchors.verticalCenter: parent.verticalCenter
-                    visible: Shell.UiPreferences.showCalendar && root.agendaText !== "" && !root.plan.agendaLine
-                    width: Math.min(Shell.NovaScale.px(220), implicitWidth)
-                    text: root.agendaText
+                    visible: Shell.UiPreferences.showCalendar && root.agendaWhen !== "" && !root.plan.agendaLine
+                    width: Math.min(Shell.NovaScale.px(120), implicitWidth)
+                    text: root.agendaWhen
                     textFormat: Text.PlainText
                     elide: Text.ElideRight
                     color: Shell.NovaColors.textMuted

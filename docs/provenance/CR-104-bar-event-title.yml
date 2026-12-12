@@ -1,0 +1,21 @@
+# Maintainer change after 1.0.0 (not a clean-room replacement).
+id: CR-104
+component: bar agenda pill shows the event title
+licence: MIT
+status: implemented
+spec:
+  source: Maintainer request to show the current event where the bar said "Calendar"
+implementation:
+  notes: >
+    BarLogic.agendaParts returns the running or next event of the day as a title
+    and a timing. The agenda pill shows the title in place of the word
+    "Calendar" (which remains when nothing is planned) and only the timing in
+    the muted text after it. agendaLine still gives the full "Title · when" for
+    the tooltip and screen readers.
+verification:
+  checks: scripts/ci.sh
+files:
+  - home/.config/hypr/scripts/quickshell/bar/BarContent.qml
+  - home/.config/hypr/scripts/quickshell/bar/BarLogic.js
+  - tests/bar/tst_BarContent.qml
+  - tests/bar/tst_BarLogic.qml

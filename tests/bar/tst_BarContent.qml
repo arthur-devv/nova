@@ -305,19 +305,23 @@ TestCase {
         bar.twelveHour = false
         calStub.events = [{ summary: "Standup", start: "2026-12-12T14:00:00", end: "2026-12-12T15:00:00", allDay: false }]
         compare(item("agendaTime").text, "14:32")
-        compare(item("agendaLabel").text, "Calendar")
+        // the event title takes the place of the word "Calendar"
+        compare(item("agendaLabel").text, "Standup")
         compare(item("agendaLabel").visible, true)
-        compare(item("agendaLine").text, "Standup · now")
+        compare(item("agendaLine").text, "now")
         compare(item("agendaPill").tooltipText, "Standup · now")
-        verify(item("agendaLine").width <= Shell.NovaScale.px(220))
         calStub.needsSignIn = true
-        compare(item("agendaLine").text, "Standup · now")
+        compare(item("agendaLine").text, "now")
         calStub.needsSignIn = false
         calStub.events = [{ summary: "A very long meeting title that surely does not fit into the pill at all, really", start: "2026-12-12T09:00:00", end: "2026-12-12T10:00:00", allDay: false }]
+        compare(item("agendaLabel").text, "Calendar")
         compare(item("agendaLine").text, "")
+        compare(item("agendaLine").visible, false)
+        compare(item("agendaDivider2").visible, false)
         calStub.events = [{ summary: "A very long meeting title that surely does not fit into the pill at all, really", start: "2026-12-12T14:40:00", end: "2026-12-12T15:00:00", allDay: false }]
-        verify(item("agendaLine").width <= Shell.NovaScale.px(220))
-        verify(item("agendaLine").truncated)
+        compare(item("agendaLine").text, "in 8 min")
+        verify(item("agendaLabel").width <= Shell.NovaScale.px(220))
+        verify(item("agendaLabel").truncated)
         Shell.UiPreferences.showCalendar = false
         compare(item("agendaLabel").visible, false)
         compare(item("agendaLine").visible, false)
