@@ -2,7 +2,7 @@
 Name=Nova
 Description=Nova login screen: calm, readable, same palette as the Nova lock screen
 Type=sddm-theme
-Version=1.0.0
+Version=1.1.0
 Website=
 MainScript=Main.qml
 ConfigFile=theme.conf

@@ -1,5 +1,11 @@
 # Nova release notes
 
+## 1.1.0 — event names in the bar
+
+- The bar's clock pill now names your current or next event where it used to
+  say "Calendar", followed by when it is ("now", "in 25 min", "15:05").
+  "Calendar" still shows when nothing else is planned for today.
+
 ## 1.0.0 — first stable release
 
 - Create, edit and delete local calendar events offline. Choose Personal, Work
