@@ -286,17 +286,15 @@ TestCase {
         var xs = seen.map(function (n) { var o = item(n); return o.mapToItem(bar, 0, 0).x })
         for (var m = 1; m < xs.length; m++) verify(xs[m] > xs[m - 1], "left to right")
     }
-    function test_AT17_tooltip_delay() {
+    function test_AT17_no_hover_labels() {
         var o = item("soundItem")
         var p = o.mapToItem(tc, o.width / 2, o.height / 2)
         mouseMove(tc, p.x, p.y)
-        wait(300)
-        compare(o.tooltipVisible, false)
-        wait(150)
-        compare(o.tooltipVisible, false)
-        tryCompare(o, "tooltipVisible", true, 400)
+        verify(o.hovered)
+        wait(800)
+        compare(findChild(bar, "stubTooltip"), null)
+        compare(o.Accessible.description, o.tooltipText)
         mouseMove(tc, 5, 100)
-        tryCompare(o, "tooltipVisible", false, 400)
     }
 
     // ---- CR-031 -----------------------------------------------------------

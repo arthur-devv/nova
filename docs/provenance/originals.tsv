@@ -104,7 +104,6 @@ home/.config/hypr/scripts/quickshell/calendar/DayAgenda.js	530a580a19db227837fa3
 home/.config/hypr/scripts/quickshell/calendar/gcal.py	fd8f7716243c88b7c128f82076d04839242ff9dbd22363c62c0ea6dfad80cfab	original	M0b: hash, similarity, guard and history review passed
 home/.config/hypr/scripts/quickshell/calendar/google_calendar.py	19542ad27f0253f4fb800918a3066b8c0360ef6ba54898f5836adda27611a10f	original	M0b: hash, similarity, guard and history review passed
 home/.config/hypr/scripts/quickshell/character/CharacterAvatar.qml	046e35b7d4471581551b13aa4e8354edc199f20f8b5e935ecb4cda55ac3af70b	original	M0b: hash, similarity, guard and history review passed
-home/.config/hypr/scripts/quickshell/character/CharacterBar.qml	4d7c3ce6e511cb8573766fee02c53f011328d5a27dd9100186ef99c88fcd8605	original	M0b: hash, similarity, guard and history review passed
 home/.config/hypr/scripts/quickshell/character/CharacterDashboard.qml	7e32a57214bd112d8adcbda4775635d5039211ac8972adedd8cf24284954e339	original	M0b: hash, similarity, guard and history review passed
 home/.config/hypr/scripts/quickshell/character/CharacterGeometry.js	bcb37bb0cc51f411378e2b2a7ea8e881b7b7153680495a69d37c5595fc3560ed	original	M0b: hash, similarity, guard and history review passed
 home/.config/hypr/scripts/quickshell/character/CharacterPopover.qml	0bcb4a8699f123046b9f3ebc12cd8df1d998636d6c1607f3c1766530f0db38a8	original	M0b: hash, similarity, guard and history review passed

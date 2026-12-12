@@ -8,7 +8,6 @@ Button {
  visible:Shell.CharacterStore.loaded&&Shell.CharacterStore.state.preferences.enabled
  readonly property var character:Shell.CharacterStore.state.character
  Accessible.name:"Nova Character, level "+character.level+", "+Shell.CharacterStore.state.pending+" pending suggestions"
- Shell.AuroraToolTip {visible:root.hovered||root.visualFocus;text:root.Accessible.name}
  Keys.onReturnPressed:clicked()
  onClicked:openRequested()
  background:Rectangle {radius:10;color:root.hovered?theme.surface0:"transparent";border.width:root.visualFocus?2:0;border.color:theme.focusRing}

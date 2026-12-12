@@ -2,7 +2,8 @@ import QtQuick
 import "../" as Shell
 
 // Base for every interactive bar element: keyboard focus with a ring, selected
-// state, 500 ms hover tooltip, accessible name and a minimum 32 px hit target.
+// state, accessible name and a minimum 32 px hit target. Hovering shows no
+// label: tooltipText is read out by screen readers as the item's description.
 Item {
     id: root
     objectName: "barItem"
@@ -17,9 +18,6 @@ Item {
     property real itemHeight: Shell.NovaScale.px(32)
     readonly property bool hovered: mouse.containsMouse
     readonly property bool focusRingVisible: ring.visible
-    readonly property bool tooltipVisible: tipShown
-    property bool tipShown: false
-    property int tooltipDelay: 500
     signal clicked(int button)
 
     implicitWidth: Math.max(Shell.NovaScale.px(32), holder.childrenRect.width + 2 * padding)
@@ -29,26 +27,13 @@ Item {
     activeFocusOnTab: true
     Accessible.role: Accessible.Button
     Accessible.name: name
+    Accessible.description: tooltipText
     Accessible.focusable: true
     Accessible.onPressAction: root.clicked(Qt.LeftButton)
 
     Keys.onReturnPressed: root.clicked(Qt.LeftButton)
     Keys.onEnterPressed: root.clicked(Qt.LeftButton)
     Keys.onSpacePressed: root.clicked(Qt.LeftButton)
-
-    onHoveredChanged: {
-        if (hovered && tooltipText.length > 0) tipTimer.restart()
-        else { tipTimer.stop(); tipShown = false }
-    }
-    onVisibleChanged: if (!visible) { tipTimer.stop(); tipShown = false }
-
-    // Hover delay: a one-shot pause, not a polling timer.
-    SequentialAnimation {
-        id: tipTimer
-        objectName: "tooltipDelayAnimation"
-        PauseAnimation { duration: root.tooltipDelay }
-        ScriptAction { script: root.tipShown = root.hovered }
-    }
 
     Rectangle {
         anchors.fill: parent
@@ -82,15 +67,5 @@ Item {
         hoverEnabled: true
         acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
         onClicked: mouse => root.clicked(mouse.button)
-    }
-
-    Loader {
-        active: root.tipShown
-        sourceComponent: Shell.BarTooltip {
-            targetItem: root
-            text: root.tooltipText
-            hovering: true
-            Component.onCompleted: ready = true   // our own 500 ms delay already ran
-        }
     }
 }

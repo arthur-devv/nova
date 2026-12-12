@@ -1,0 +1,19 @@
+# Maintainer change after 1.1.0 (not a clean-room replacement).
+id: CR-105
+component: bar shows no hover labels
+licence: MIT
+status: implemented
+spec:
+  source: Maintainer request that hovering over bar items shows no label
+implementation:
+  notes: >
+    BarItem no longer opens a tooltip after the hover delay; its tooltipText is
+    given to screen readers as the accessible description instead. The Nova
+    Character bar button drops its hover tooltip. CharacterBar.qml moves here
+    from originals.tsv because its content changed.
+verification:
+  checks: scripts/ci.sh
+files:
+  - home/.config/hypr/scripts/quickshell/bar/BarItem.qml
+  - home/.config/hypr/scripts/quickshell/character/CharacterBar.qml
+  - tests/bar/tst_BarContent.qml
