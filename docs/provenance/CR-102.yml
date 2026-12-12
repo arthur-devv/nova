@@ -1,0 +1,23 @@
+id: CR-102
+component: Local calendar and desktop polish
+licence: MIT
+status: implemented
+spec:
+  source: Maintainer request for the first stable release
+implementation:
+  notes: >
+    Codex extended Nova's existing calendar, bar, search, gaming profile
+    and greeter. The SDDM background is an exact copy of the existing
+    Nova charcoal wallpaper. Local event storage uses Python's SQLite
+    library. Optional file exchange uses the existing iCalendar dependency.
+verification:
+  checks: Calendar unit tests, shell and bar suites, installer and secret scans
+files:
+  - home/.config/hypr/scripts/quickshell/calendar/local_events.py
+  - home/.config/hypr/scripts/quickshell/calendar/exchange.py
+  - home/.config/hypr/scripts/quickshell/calendar/gcal.py
+  - home/.config/hypr/scripts/quickshell/CalendarService.qml
+  - home/.config/hypr/scripts/quickshell/premium/EventEditor.qml
+  - home/.config/hypr/scripts/quickshell/premium/MonthPopup.qml
+  - tests/calendar/test_local.py
+  - system/sddm/nova/charcoal.png

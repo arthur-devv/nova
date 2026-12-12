@@ -268,7 +268,7 @@ TestCase {
         compare(l.iconSourceFor("/usr/share/x y/a#b.png"), "file:///usr/share/x%20y/a%23b.png");
         compare(l.iconSourceFor(""), "");
         compare(Rows.iconKind("x"), "theme"); compare(Rows.iconKind("/x"), "file"); compare(Rows.iconKind(""), "letter");
-        l.query = "";
+        l.query = "apps ";
         tryVerify(function () { return l.rowItem(3) !== null; });
         var byName = {};
         for (var i = 0; i < 4; i++) byName[l.rows[i].name] = l.rowItem(i);
@@ -304,6 +304,107 @@ TestCase {
         var before = AppIndex.refreshCount;
         make();
         compare(AppIndex.refreshCount, before + 1);
+    }
+
+    function test_launcher_motion() {
+        UiPreferences.reducedMotion = false;
+        try {
+            var l = make([app("Firefox"), app("Files"), app("Find")]);
+            var panel = find(l, "searchPanel");
+            var list = find(l, "resultList");
+            var initial = panel.height;
+            verify(panel.opacity < 1 && panel.scale < 1);
+            tryCompare(panel, "opacity", 1);
+            fuzzyCompare(panel.scale, 1, 0.001);
+            l.query = "fi";
+            var expanded = initial + 3 * l.rowHeight + l.sectionHeight + NovaScale.space("medium");
+            tryVerify(function() { return panel.height > initial && panel.height < expanded; });
+            compare(panel.y + panel.height / 2, l.height / 2);
+            tryCompare(panel, "height", expanded);
+            tryCompare(list, "opacity", 1);
+            key(l, Qt.Key_Down);
+            tryVerify(function() { return l.rowItem(1).background.color.a > 0; });
+            l.query = "fire";
+            tryVerify(function() { return panel.height < expanded; });
+            l.query = "";
+            tryCompare(panel, "height", initial);
+            compare(panel.y + panel.height / 2, l.height / 2);
+            verify(l.searchFocused);
+        } finally {
+            UiPreferences.reducedMotion = true;
+        }
+    }
+
+    function test_search_only_on_open() {
+        var l = make([app("Firefox")]);
+        var panel = find(l, "searchPanel");
+        var initial = panel.height;
+        verify(initial < 100);
+        compare(panel.x + panel.width / 2, l.width / 2);
+        compare(panel.y + panel.height / 2, l.height / 2);
+        verify(!panel.showHeader);
+        verify(!find(l, "resultList").visible);
+        verify(!find(l, "emptyText").visible);
+        compare(l.selectedIndex, -1);
+        key(l, Qt.Key_Return);
+        compare(launched.length, 0);
+        l.query = "   ";
+        compare(l.rows.length, 0);
+        key(l, Qt.Key_F);
+        tryVerify(function() { return panel.height > initial; });
+        compare(l.rows[0].name, "Firefox");
+        compare(panel.y + panel.height / 2, l.height / 2);
+        l.height = 440;
+        compare(panel.y + panel.height / 2, l.height / 2);
+        key(l, Qt.Key_Escape);
+        compare(panel.height, initial);
+        compare(panel.y + panel.height / 2, l.height / 2);
+        compare(l.rows.length, 0);
+        verify(l.searchFocused);
+    }
+
+    function test_activate_beyond_fifth_match() {
+        var apps = [];
+        for (var i = 0; i < 8; i++) apps.push(app("Tool " + i));
+        var l = make(apps);
+        l.query = "tool";
+        key(l, Qt.Key_PageDown);
+        key(l, Qt.Key_Return);
+        compare(launched[0].argv, ["tool", "5"]);
+    }
+
+    function test_centre_as_results_change() {
+        var apps = [];
+        for (var i = 0; i < 12; i++) apps.push(app("Tool " + i));
+        var l = make(apps);
+        var panel = find(l, "searchPanel");
+        l.query = "tool";
+        var list = find(l, "resultList");
+        tryCompare(list, "count", 5);
+        compare(l.rows.length, 12);
+        compare(list.height, 5 * l.rowHeight + l.sectionHeight);
+        compare(panel.y + panel.height / 2, l.height / 2);
+        key(l, Qt.Key_PageDown);
+        compare(l.selectedIndex, 5);
+        compare(l.visibleRows[4].appId, l.rows[5].appId);
+        compare(list.count, 5);
+        wait(30);
+        mouseWheel(list, 100, 100, 0, -120);
+        tryCompare(l, "firstResult", 2);
+        l.scrollResults(10);
+        compare(l.visibleRows[4].appId, l.rows[11].appId);
+        compare(list.count, 5);
+        compare(panel.y + panel.height / 2, l.height / 2);
+        l.query = "tool 5";
+        compare(l.firstResult, 0);
+        tryCompare(list, "count", 1);
+        tryVerify(function() { return panel.height < l.height; });
+        compare(panel.y + panel.height / 2, l.height / 2);
+        l.query = "zzz";
+        tryCompare(calls, "length", 1, 1000);
+        calls[0].cb(true, '{"query":"zzz","rows":[]}');
+        verify(find(l, "emptyText").visible);
+        compare(panel.y + panel.height / 2, l.height / 2);
     }
 
     // AT-16

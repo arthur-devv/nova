@@ -271,7 +271,6 @@ function eventTitle(e) {
 
 // The agenda pill's secondary line (spec CR-031 L3). Never throws.
 function agendaLine(events, needsSignIn, now, twelveHour) {
-    if (needsSignIn) return "Reconnect calendar"
     var list = Array.isArray(events) ? events : []
     var t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()
     var t1 = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime()
@@ -302,15 +301,15 @@ function agendaLine(events, needsSignIn, now, twelveHour) {
         return n.title + " · " + formatClock(new Date(n.start), twelveHour)
     }
     if (allDay.length) return allDay.sort(order)[0].title + " · today"
-    return "No more events today"
+    return ""
 }
 
 // Crowding (spec L10). available: window width. widths:
-//   left, right: group widths with every part shown; music: MusicBar width;
+//   left, right: group widths excluding music; music: MusicBar width;
 //   agendaLine, calendarWord, date: widths of the hideable right-hand parts;
 //   margin, gap: outer margin and spacing (optional, 0).
 // Parts are hidden in the order MusicBar, agenda line, "Calendar", date until
-// the right group clears the left group and the centred MusicBar.
+// the right group clears the left group.
 // Returns { music, agendaLine, calendarWord, date } where true means "hide".
 function crowdingPlan(available, widths) {
     var w = widths || {}
@@ -325,11 +324,8 @@ function crowdingPlan(available, widths) {
         if (hide.date) right -= num("date")
         var leftEdge = margin + num("left") + gap
         var rightEdge = available - margin - right - gap
+        if (!hide.music && num("music") > 0) rightEdge -= num("music") + gap
         if (leftEdge > rightEdge) return false
-        if (!hide.music && num("music") > 0) {
-            var half = num("music") / 2
-            if (leftEdge > available / 2 - half || rightEdge < available / 2 + half) return false
-        }
         return true
     }
     for (var i = 0; i < order.length && !fits(); i++) hide[order[i]] = true

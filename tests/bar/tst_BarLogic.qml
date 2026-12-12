@@ -127,10 +127,10 @@ TestCase {
 
     function test_AT03_agenda_line() {
         var A = Logic.agendaLine, n = noon
-        compare(A([], false, n, false), "No more events today")
-        compare(A(null, false, n, false), "No more events today")
-        // sign-in beats everything
-        compare(A([ev("X", "2026-12-12T11:00:00", "2026-12-12T13:00:00")], true, n, false), "Reconnect calendar")
+        compare(A([], false, n, false), "")
+        compare(A(null, false, n, false), "")
+        // sign-in warnings stay in calendar settings
+        compare(A([ev("X", "2026-12-12T11:00:00", "2026-12-12T13:00:00")], true, n, false), "X · now")
         // running: earliest start, ties by summary
         compare(A([ev("B", "2026-12-12T11:30:00", "2026-12-12T13:00:00"), ev("A", "2026-12-12T11:00:00", "2026-12-12T13:00:00")], false, n, false), "A · now")
         compare(A([ev("Zed", "2026-12-12T11:00:00", "2026-12-12T13:00:00"), ev("Alf", "2026-12-12T11:00:00", "2026-12-12T13:00:00")], false, n, false), "Alf · now")
@@ -143,11 +143,11 @@ TestCase {
         compare(A([ev("Call", "2026-12-12T15:05:00", "2026-12-12T16:00:00")], false, n, true), "Call · 3:05 PM")
         // running beats upcoming; tomorrow ignored; ended ignored
         compare(A([ev("Soon", "2026-12-12T12:10:00", "2026-12-12T12:20:00"), ev("Now", "2026-12-12T11:00:00", "2026-12-12T12:30:00")], false, n, false), "Now · now")
-        compare(A([ev("Old", "2026-12-12T08:00:00", "2026-12-12T09:00:00"), ev("Tmrw", "2026-12-13T08:00:00", "2026-12-13T09:00:00")], false, n, false), "No more events today")
+        compare(A([ev("Old", "2026-12-12T08:00:00", "2026-12-12T09:00:00"), ev("Tmrw", "2026-12-13T08:00:00", "2026-12-13T09:00:00")], false, n, false), "")
         // all-day
         compare(A([ev("Holiday", "2026-12-12", "2026-12-13", true)], false, n, false), "Holiday · today")
         compare(A([ev("Away", "2026-12-10", "2026-12-15", true)], false, n, false), "Away · today")
-        compare(A([ev("Yesterday", "2026-12-11", "2026-12-12", true)], false, n, false), "No more events today")
+        compare(A([ev("Yesterday", "2026-12-11", "2026-12-12", true)], false, n, false), "")
         compare(A([ev("Holiday", "2026-12-12", "2026-12-13", true), ev("Call", "2026-12-12T15:05:00", "2026-12-12T16:00:00")], false, n, false), "Call · 15:05")
         // empty summary
         compare(A([ev("", "2026-12-12T11:00:00", "2026-12-12T13:00:00")], false, n, false), "(no title) · now")
@@ -156,8 +156,8 @@ TestCase {
         var bad = [null, undefined, 5, "x", {}, { summary: "a" }, ev("b", "nonsense", "2026-12-12T13:00:00"),
             ev("c", "2026-12-12T11:00:00", "2026-31-99"), ev("d", "2026-02-31T11:00:00", "2026-12-12T13:00:00"),
             { summary: 7, start: 1, end: 2 }, ev("e", "2026-12-12T13:00:00", "2026-12-12T12:00:00")]
-        compare(A(bad, false, n, false), "No more events today")
-        compare(A("not a list", false, n, false), "No more events today")
+        compare(A(bad, false, n, false), "")
+        compare(A("not a list", false, n, false), "")
         compare(A(bad.concat([ev("Ok", "2026-12-12T11:00:00", "2026-12-12T13:00:00")]), false, n, false), "Ok · now")
         // extra fields tolerated; zoned timestamps accepted
         compare(A([{ summary: "Z", start: "2026-12-12T11:00:00", end: "2026-12-12T13:00:00", allDay: false, id: 1, extra: {} }], false, n, false), "Z · now")
@@ -180,7 +180,9 @@ TestCase {
         var W = { left: 300, right: 700, music: 300, agendaLine: 200, calendarWord: 90, date: 80, margin: 16, gap: 8 }
         function hid(avail) { var p = Logic.crowdingPlan(avail, W); return [p.music, p.agendaLine, p.calendarWord, p.date].map(function (b) { return b ? 1 : 0 }).join("") }
         compare(hid(2000), "0000")
-        // music is centred: needs 2*(max side)+music. left edge 324, right edge avail-16-700-8.
+        // The player adds its width and one gap to the right group.
+        compare(hid(1356), "0000")
+        compare(hid(1355), "1000")
         compare(hid(1300), "1000")           // music no longer fits, the rest does
         compare(hid(1100), "1000")
         compare(hid(1048), "1000")           // 324 <= 1048-724 = 324

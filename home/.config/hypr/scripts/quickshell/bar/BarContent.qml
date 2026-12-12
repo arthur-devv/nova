@@ -51,18 +51,19 @@ Item {
     // what is currently hidden, so the plan cannot feed back on itself.
     readonly property real pillGap: Shell.NovaScale.px(8)
     readonly property real lineWidth: Math.min(Shell.NovaScale.px(220), agendaMetrics.width)
-    readonly property real lineExtra: Shell.UiPreferences.showCalendar ? 2 * pillGap + 1 + lineWidth : 0
+    readonly property real lineExtra: Shell.UiPreferences.showCalendar && agendaText !== "" ? 2 * pillGap + 1 + lineWidth : 0
     readonly property real wordExtra: Shell.UiPreferences.showCalendar ? 2 * pillGap + 1 + calendarMetrics.width : 0
     readonly property real dateExtra: Shell.UiPreferences.showDate
-        ? Math.max(Shell.NovaScale.px(32), dateMetrics.width + 2 * Shell.NovaScale.px(6)) + Shell.NovaScale.space("small") : 0
+        ? dateLabel.implicitWidth + controlRow.spacing : 0
     readonly property real pillFull: timeMetrics.width + 2 * Shell.NovaScale.px(14) + lineExtra + wordExtra
     readonly property real rightFull: {
         var total = 0, n = 0
         var kids = rightGroup.children
         for (var i = 0; i < kids.length; i++) {
             var k = kids[i], w = 0
+            if (k === musicBar) continue // counted separately by crowdingPlan
             if (k === agendaPill) w = pillFull
-            else if (k === dateItem) w = Shell.UiPreferences.showDate ? dateItem.implicitWidth : 0
+            else if (k === controlItem) w = Math.max(Shell.NovaScale.px(32), sliders.width + 2 * controlItem.padding + dateExtra)
             else if (k.visible) w = k.width
             if (w > 0) { total += w; n++ }
         }
@@ -116,7 +117,6 @@ Item {
     TextMetrics { id: timeMetrics; text: root.twelveHour ? "12:59 PM" : "00:00"; font: timeText.font }
     TextMetrics { id: calendarMetrics; text: "Calendar"; font: calendarWord.font }
     TextMetrics { id: agendaMetrics; text: root.agendaText; font: agendaLineText.font }
-    TextMetrics { id: dateMetrics; text: root.dateText; font: dateLabel.font }
 
     // ---- left group -----------------------------------------------------
     Row {
@@ -168,24 +168,6 @@ Item {
         }
     }
 
-    // ---- centre group: only the media bar, centred on the window (L2) ----
-    Item {
-        id: centreGroup
-        objectName: "centreGroup"
-        width: musicBar.visible ? musicBar.width : 0
-        height: musicBar.height
-        x: Math.round((root.width - width) / 2)
-        anchors.verticalCenter: parent.verticalCenter
-        Music.MusicBar {
-            id: musicBar
-            objectName: "musicBar"
-            visible: root.musicWanted && !root.plan.music
-            availableWidth: root.musicWidth
-            selected: root.activeWidget === "music"
-            onOpenRequested: root.navigate("music")
-        }
-    }
-
     // ---- right group ----------------------------------------------------
     Row {
         id: rightGroup
@@ -195,13 +177,23 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         spacing: Shell.NovaScale.space("small")
 
+        Music.MusicBar {
+            id: musicBar
+            objectName: "musicBar"
+            anchors.verticalCenter: parent.verticalCenter
+            visible: root.musicWanted && !root.plan.music
+            availableWidth: root.musicWidth
+            selected: root.activeWidget === "music"
+            onOpenRequested: root.navigate("music")
+        }
+
         // L3 agenda pill
         BarItem {
             id: agendaPill
             objectName: "agendaPill"
             name: "Agenda, " + root.timeText + (Shell.UiPreferences.showCalendar ? ", " + root.agendaText : "")
             tooltipText: root.agendaText
-            selected: Logic.isActive(root.activeWidget, ["agenda", "clock"])
+            selected: Logic.isActive(root.activeWidget, ["agenda", "calendar", "monthcalendar", "clock"])
             anchors.verticalCenter: parent.verticalCenter
             padding: Shell.NovaScale.px(14)
             itemHeight: Shell.NovaScale.px(32)
@@ -210,7 +202,7 @@ Item {
             outlineColor: Shell.NovaColors.border
             onClicked: button => {
                 if (button === Qt.MiddleButton) root.navigate("clock")
-                else if (button === Qt.LeftButton) root.navigate("agenda")
+                else if (button === Qt.LeftButton) root.navigate("calendar")
             }
             Row {
                 spacing: root.pillGap
@@ -251,7 +243,7 @@ Item {
                     id: agendaLineText
                     objectName: "agendaLine"
                     anchors.verticalCenter: parent.verticalCenter
-                    visible: Shell.UiPreferences.showCalendar && !root.plan.agendaLine
+                    visible: Shell.UiPreferences.showCalendar && root.agendaText !== "" && !root.plan.agendaLine
                     width: Math.min(Shell.NovaScale.px(220), implicitWidth)
                     text: root.agendaText
                     textFormat: Text.PlainText
@@ -440,37 +432,35 @@ Item {
             color: Shell.NovaColors.border
         }
         BarItem {
-            id: dateItem
-            objectName: "dateItem"
-            visible: Shell.UiPreferences.showDate && !root.plan.date
-            name: "Date " + root.dateText
-            tooltipText: root.dateText
-            selected: root.activeWidget === "monthcalendar"
-            anchors.verticalCenter: parent.verticalCenter
-            onClicked: button => { if (button === Qt.LeftButton) root.navigate("monthcalendar") }
-            Text {
-                id: dateLabel
-                objectName: "dateText"
-                text: root.dateText
-                color: Shell.NovaColors.textPrimary
-                font.pixelSize: Shell.NovaScale.font(14)
-            }
-        }
-        BarItem {
             id: controlItem
             objectName: "controlCenterItem"
-            name: "Control centre"
-            tooltipText: "Control centre"
+            name: "Control Centre" + (dateLabel.visible ? ", " + root.dateText : "")
+            tooltipText: "Control Centre"
             selected: root.activeWidget === "controlcenter"
             anchors.verticalCenter: parent.verticalCenter
             onClicked: button => { if (button === Qt.LeftButton) root.navigate("controlcenter") }
-            SvgIcon {
-                objectName: "slidersIcon"
-                size: Shell.NovaScale.px(20)
-                color: Shell.NovaColors.textPrimary
-                // three lines, each with a round knob at a different position
-                body: '<path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke-width="1.8" stroke-linecap="round"/>'
-                    + '<circle cx="8" cy="6" r="2.6"/><circle cx="16" cy="12" r="2.6"/><circle cx="10" cy="18" r="2.6"/>'
+            Row {
+                id: controlRow
+                spacing: Shell.NovaScale.space("small")
+                Text {
+                    id: dateLabel
+                    objectName: "dateText"
+                    anchors.verticalCenter: parent.verticalCenter
+                    visible: Shell.UiPreferences.showDate && !root.plan.date
+                    text: root.dateText
+                    color: Shell.NovaColors.textPrimary
+                    font.pixelSize: Shell.NovaScale.font(14)
+                }
+                SvgIcon {
+                    id: sliders
+                    objectName: "slidersIcon"
+                    anchors.verticalCenter: parent.verticalCenter
+                    size: Shell.NovaScale.px(20)
+                    color: Shell.NovaColors.textPrimary
+                    // three lines, each with a round knob at a different position
+                    body: '<path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke-width="1.8" stroke-linecap="round"/>'
+                        + '<circle cx="8" cy="6" r="2.6"/><circle cx="16" cy="12" r="2.6"/><circle cx="10" cy="18" r="2.6"/>'
+                }
             }
         }
     }

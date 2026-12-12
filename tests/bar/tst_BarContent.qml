@@ -91,7 +91,7 @@ TestCase {
     function last() { return nav.calls[nav.calls.length - 1] }
 
     function test_AT02_dispatch_signals() {
-        bar.activateWorkspace("4")
+        clickItem("workspaceButton-4")
         compare(dispatched[0], "workspace 4")
         bar.activeWorkspaceId = 5
         bar.scrollWorkspaces(1)          // from 5, 7 present
@@ -165,9 +165,8 @@ TestCase {
     }
     function test_AT09_navigation() {
         var cases = [["novaButton", Qt.LeftButton, "toggle|controlcenter|"],
-            ["agendaPill", Qt.LeftButton, "toggle|agenda|"],
+            ["agendaPill", Qt.LeftButton, "toggle|calendar|"],
             ["agendaPill", Qt.MiddleButton, "toggle|clock|"],
-            ["dateItem", Qt.LeftButton, "toggle|monthcalendar|"],
             ["controlCenterItem", Qt.LeftButton, "toggle|controlcenter|"],
             ["batteryItem", Qt.LeftButton, "toggle|battery|"],
             ["notificationsItem", Qt.LeftButton, "toggle|notifications|"]]
@@ -181,7 +180,7 @@ TestCase {
         item("workspaceStrip").activateRequested("4"); compare(dispatched[0], "workspace 4")
         // selected state follows activeWidget
         statusStub.network = { available: true, state: "disconnected" }
-        var map = { controlcenter: "novaButton", monthcalendar: "dateItem", clock: "agendaPill", agenda: "agendaPill",
+        var map = { controlcenter: "novaButton", clock: "agendaPill", agenda: "agendaPill",
             network: "networkItem", volume: "soundItem",
             battery: "batteryItem", notifications: "notificationsItem" }
         for (var w in map) {
@@ -194,16 +193,17 @@ TestCase {
         compare(item("musicBar").selected, false)
     }
     function test_AT10_AT15_geometry() {
-        // AT-10: no clock in the centre group; MusicBar centred when present
+        setNow(2026, 11, 12, 14, 32)
+        calStub.events = [{summary:"Team meeting", start:"2026-12-12T14:00:00", end:"2026-12-12T15:00:00"}]
         bar.width = 1920
         bar.hasPlayer = true
-        var c = item("centreGroup"), l = item("leftGroup"), r = item("rightGroup")
-        verify(findChild(c, "clockItem") === null && findChild(c, "agendaPill") === null, "no clock in centre")
-        var m = item("musicBar")
+        var l = item("leftGroup"), r = item("rightGroup")
+        var m = item("musicBar"), agenda = item("agendaPill")
         compare(m.visible, true)
-        function musicCentred() { var p = m.mapToItem(bar, m.width / 2, 0); return Math.abs(p.x - bar.width / 2) <= 1 }
-        verify(musicCentred(), "music centred")
-        verify(m.x + c.x >= l.x + l.width && m.x + c.x + m.width <= r.x)
+        compare(m.parent, r)
+        function besideCalendar() { return agenda.x === m.x + m.width + r.spacing }
+        tryVerify(besideCalendar)
+        verify(r.x >= l.x + l.width)
         // AT-09: widen the left group; hide order music, line, word, date
         var seen = []
         var lastFit = 0
@@ -214,8 +214,8 @@ TestCase {
             note("music", !item("musicBar").visible)
             note("line", !item("agendaLine").visible)
             note("word", !item("agendaLabel").visible)
-            note("date", !item("dateItem").visible)
-            if (item("musicBar").visible) verify(musicCentred(), "centred at " + w)
+            note("date", !item("dateText").visible)
+            if (item("musicBar").visible) verify(besideCalendar(), "beside calendar at " + w)
             if (seen.length === 4 && w > lastFit + 10) break   // nothing left to hide: overlap is unavoidable
             if (l.x + l.width <= r.x) lastFit = w
             else verify(seen.length === 4, "no overlap at " + w)
@@ -229,7 +229,7 @@ TestCase {
         Shell.UiPreferences.showMedia = false
         compare(item("musicBar").visible, false)
         Shell.UiPreferences.showDate = false
-        compare(item("dateItem").visible, false)
+        compare(item("dateText").visible, false)
         bar.hasPlayer = false
         Shell.UiPreferences.showMedia = true
         compare(item("musicBar").visible, false)
@@ -257,7 +257,7 @@ TestCase {
         statusStub.network = { available: true, state: "disconnected" }
         expandTray()
         var names = ["novaButton", "agendaPill", "trayChevron", "keyboardItem", "networkItem",
-                     "soundItem", "batteryItem", "notificationsItem", "dateItem", "controlCenterItem", "trayItem-0"]
+                     "soundItem", "batteryItem", "notificationsItem", "controlCenterItem", "trayItem-0"]
         for (var i = 0; i < names.length; i++) {
             var o = item(names[i])
             verify(o.Accessible.name.length > 0, names[i] + " name")
@@ -267,7 +267,7 @@ TestCase {
         verify(item("workspaceStrip").height >= Shell.NovaScale.px(32))
         // Tab order, left to right, among the BarItems
         var order = ["novaButton", "agendaPill", "trayChevron", "trayItem-0", "keyboardItem", "networkItem",
-                     "soundItem", "batteryItem", "notificationsItem", "dateItem", "controlCenterItem"]
+                     "soundItem", "batteryItem", "notificationsItem", "controlCenterItem"]
         var seen = []
         var lastFit = 0
         bar.forceActiveFocus()
@@ -311,10 +311,10 @@ TestCase {
         compare(item("agendaPill").tooltipText, "Standup · now")
         verify(item("agendaLine").width <= Shell.NovaScale.px(220))
         calStub.needsSignIn = true
-        compare(item("agendaLine").text, "Reconnect calendar")
+        compare(item("agendaLine").text, "Standup · now")
         calStub.needsSignIn = false
         calStub.events = [{ summary: "A very long meeting title that surely does not fit into the pill at all, really", start: "2026-12-12T09:00:00", end: "2026-12-12T10:00:00", allDay: false }]
-        compare(item("agendaLine").text, "No more events today")
+        compare(item("agendaLine").text, "")
         calStub.events = [{ summary: "A very long meeting title that surely does not fit into the pill at all, really", start: "2026-12-12T14:40:00", end: "2026-12-12T15:00:00", allDay: false }]
         verify(item("agendaLine").width <= Shell.NovaScale.px(220))
         verify(item("agendaLine").truncated)
@@ -323,7 +323,7 @@ TestCase {
         compare(item("agendaLine").visible, false)
         compare(item("agendaDivider1").visible, false)
         compare(item("agendaTime").text, "14:32")
-        clickItem("agendaPill"); compare(last(), "toggle|agenda|")
+        clickItem("agendaPill"); compare(last(), "toggle|calendar|")
         clickItem("agendaPill", Qt.MiddleButton); compare(last(), "toggle|clock|")
         verify(item("agendaPill").height === Shell.NovaScale.px(32))
         compare(item("agendaPill").cornerRadius, item("agendaPill").height / 2)
@@ -357,12 +357,20 @@ TestCase {
     function test_AT08_date_and_control_centre() {
         setNow(2026, 11, 12, 10, 0)
         compare(item("dateText").text, "Sat, 12 Dec")
-        clickItem("dateItem"); compare(last(), "toggle|monthcalendar|")
-        clickItem("controlCenterItem"); compare(last(), "toggle|controlcenter|")
+        var control = item("controlCenterItem")
+        var fullWidth = control.width
+        verify(findChild(control, "dateText") !== null)
+        clickItem("dateText"); compare(last(), "toggle|controlcenter|")
+        clickItem("slidersIcon"); compare(last(), "toggle|controlcenter|")
+        compare(nav.calls.length, 2)
+        nav.activeWidget = "controlcenter"
+        verify(control.selected)
         verify(item("dateDivider").visible)
         Shell.UiPreferences.showDate = false
-        compare(item("dateItem").visible, false)
-        verify(item("controlCenterItem").visible)
+        compare(item("dateText").visible, false)
+        verify(control.visible)
+        tryVerify(function() { return control.width < fullWidth })
+        clickItem("slidersIcon"); compare(nav.calls.length, 3)
         compare(item("slidersIcon").body.split("<circle").length - 1, 3)
     }
 }

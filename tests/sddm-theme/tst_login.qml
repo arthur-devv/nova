@@ -51,7 +51,6 @@ Item {
         }
     }
     Component { id: kbStub; QtObject { property bool capsLock: false } }
-    Component { id: tcStub; QtObject { property string login: "Login" } }
     Component { id: loginComp; NovaLogin { anchors.fill: parent } }
 
     TestCase {
@@ -68,8 +67,7 @@ Item {
             var kb = createTemporaryObject(kbStub, host)
             var item = createTemporaryObject(loginComp, host, {
                 sddmApi: s, userModelApi: um, sessionModelApi: sm,
-                keyboardApi: kb, cfg: opts.cfg === undefined ? ({}) : opts.cfg,
-                textConstantsApi: createTemporaryObject(tcStub, host)
+                keyboardApi: kb, cfg: opts.cfg === undefined ? ({}) : opts.cfg
             })
             return { item: item, sddm: s, kb: kb }
         }
@@ -92,6 +90,23 @@ Item {
             var b = make({ three: true })
             compare(b.item.users.length, 3)
             compare(b.item.sessions.length, 3)
+        }
+
+        function test_lock_layout() {
+            var a = make()
+            var content = child(a.item, "lockContent")
+            var pw = child(a.item, "passwordField")
+            tryVerify(function() { return content.height > 200 })
+            compare(content.x + content.width / 2, host.width / 2)
+            verify(Math.abs(content.y + content.height / 2 - host.height / 2) <= 0.5)
+            compare(child(a.item, "clockText").font.pixelSize, 66)
+            compare(pw.parent.width, 320)
+            compare(pw.parent.height, 44)
+            verify(child(a.item, "sessionCombo").y > content.y + content.height)
+            pw.text = "clear me"
+            keyClick(Qt.Key_Escape)
+            compare(pw.text, "")
+            compare(a.sddm.loginCalls.length, 0)
         }
 
         function test_AT02_initial_state() {
@@ -122,6 +137,7 @@ Item {
             compare(a.sddm.loginCalls[0][0], "bob")
             compare(a.sddm.loginCalls[0][1], "sec")
             compare(a.sddm.loginCalls[0][2], 1)
+            compare(pw.text, "")
             verify(!pw.enabled)
             verify(!btn.enabled)
             a.item.doLogin()

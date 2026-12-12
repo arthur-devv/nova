@@ -9,9 +9,8 @@ Quickshell: a bottom bar, control centre, launcher, notification centre, lock
 screen, settings app and Guide, with matching theming for GTK, Qt, kitty and
 the file manager.
 
-> **Public beta (1.0.0-beta.1).** Nova is feature-complete and passes its full
-> test suite, but it has not yet been used on many machines. Try it in a test
-> user account or on a spare machine first. See [Beta limitations](#beta-limitations).
+**[Nova 1.0.0](https://github.com/arthur-devv/nova/releases/tag/v1.0.0)** is the first stable release.
+Try it in a test account first and review the [hardware limitations](#hardware-limitations).
 
 ![Nova desktop with the bottom bar](docs/screenshots/desktop.png)
 
@@ -58,6 +57,14 @@ Every default binding is listed in
 [home/.local/share/nova/keybindings.md](home/.local/share/nova/keybindings.md),
 and all of them can be changed in Settings → Keyboard & shortcuts.
 
+## Calendar
+
+Click **Calendar** on the bottom bar, choose a date and select **+ New event**.
+Personal, Work and Study calendars work offline. Select a local event to edit
+or delete it. Changes to a repeating event apply to the entire series.
+Local events stay on this computer. Google Calendar and iCalendar files are
+[optional](docs/installation.md#calendar).
+
 ## How Nova is configured
 
 - Your settings live in `~/.config/nova/settings.json` (format described in
@@ -85,7 +92,7 @@ and all of them can be changed in Settings → Keyboard & shortcuts.
 | `tests/` | test suites |
 | `docs/` | documentation and provenance records |
 
-## Beta limitations
+## Hardware limitations
 
 Tested: the automated suite (unit, QML and installer tests on every change) and
 a full session in an isolated nested Hyprland compositor (every panel, key

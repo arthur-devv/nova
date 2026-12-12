@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Layouts
+import QtQuick.Effects
 
 // Nova login screen. All SDDM objects are injected as properties so the item
 // can be tested headless with stubs (see tests/sddm-theme).
@@ -12,7 +12,6 @@ Item {
     property var sessionModelApi: null
     property var keyboardApi: null
     property var cfg: null
-    property var textConstantsApi: null
 
     // ---- configuration (strings from theme.conf, validated, defaults as in B9)
     function cfgValue(key) {
@@ -54,7 +53,7 @@ Item {
     }
 
     // ---- scaling
-    readonly property real u: Math.max(0.5, height / 1080)
+    readonly property real u: Math.max(0.6, Math.min(1, height / 540, width / 760))
     function px(v) { return Math.round(v * u) }
 
     // ---- state
@@ -114,7 +113,7 @@ Item {
         for (var i = 0; i < userRepeater.count; ++i) {
             var it = userRepeater.itemAt(i)
             if (!it) continue
-            var rn = String(it.realName || "")
+            var rn = String(it.realName || "").split(",")[0].trim()
             r.push({ name: String(it.name), label: rn !== "" ? rn : String(it.name) })
         }
         users = r
@@ -152,7 +151,9 @@ Item {
         }
         message = ""
         busy = true
-        sddmApi.login(name, passwordField.text, sessionIndex)
+        var password = passwordField.text
+        passwordField.clear()
+        sddmApi.login(name, password, sessionIndex)
     }
     function shake() {
         if (!animationsOn) return
@@ -213,20 +214,16 @@ Item {
     }
     SequentialAnimation {
         id: shakeAnim
-        NumberAnimation { target: root; property: "shakeX"; to: -root.px(14); duration: 45 }
-        NumberAnimation { target: root; property: "shakeX"; to: root.px(14); duration: 70 }
-        NumberAnimation { target: root; property: "shakeX"; to: -root.px(8); duration: 60 }
-        NumberAnimation { target: root; property: "shakeX"; to: root.px(8); duration: 60 }
-        NumberAnimation { target: root; property: "shakeX"; to: 0; duration: 45 }
+        NumberAnimation { target: root; property: "shakeX"; to: -root.px(12); duration: 50 }
+        NumberAnimation { target: root; property: "shakeX"; to: root.px(12); duration: 80 }
+        NumberAnimation { target: root; property: "shakeX"; to: -root.px(8); duration: 70 }
+        NumberAnimation { target: root; property: "shakeX"; to: 0; duration: 50 }
     }
 
     // ---- visuals
     Rectangle {
         anchors.fill: parent
-        gradient: Gradient {
-            GradientStop { position: 0.0; color: root.colorBase }
-            GradientStop { position: 1.0; color: root.colorBackdrop }
-        }
+        color: root.colorBase
     }
     Image {
         id: bgImage
@@ -234,15 +231,33 @@ Item {
         source: root.backgroundFile !== "" ? Qt.resolvedUrl(root.backgroundFile) : ""
         fillMode: Image.PreserveAspectCrop
         asynchronous: true
-        visible: status === Image.Ready
+        readonly property bool software: GraphicsInfo.api === GraphicsInfo.Software
+        visible: software
+        // Software rendering lacks shader blur. Upscale a small thumbnail instead.
+        sourceSize.width: software ? 32 : -1
+        layer.enabled: !software && status === Image.Ready
+    }
+    MultiEffect {
+        anchors.fill: parent
+        source: bgImage
+        visible: !bgImage.software && bgImage.status === Image.Ready
+        blurEnabled: true
+        blur: 1
+        blurMax: 64
+    }
+    Rectangle {
+        anchors.fill: parent
+        visible: bgImage.status === Image.Ready
+        color: "#9916181e"
+        opacity: 0.55
     }
 
+    // Match LockSurface at Nova's default scale, independent of monitor height.
     Column {
-        id: clockBox
-        anchors.horizontalCenter: parent.horizontalCenter
-        anchors.top: parent.top
-        anchors.topMargin: root.px(64)
-        spacing: root.px(4)
+        objectName: "lockContent"
+        anchors.centerIn: parent
+        width: root.px(320)
+        spacing: root.px(16)
         Text {
             objectName: "clockText"
             anchors.horizontalCenter: parent.horizontalCenter
@@ -250,7 +265,7 @@ Item {
                                : Qt.formatTime(root.now, "h:mm AP")
             color: root.colorText
             font.family: root.typeface
-            font.pixelSize: root.px(96)
+            font.pixelSize: root.px(66)
             font.weight: Font.Light
         }
         Text {
@@ -259,144 +274,153 @@ Item {
             text: Qt.formatDate(root.now, Qt.locale().dateFormat(Locale.LongFormat))
             color: root.colorMuted
             font.family: root.typeface
-            font.pixelSize: root.px(24)
+            font.pixelSize: root.px(17)
         }
-    }
-
-    Rectangle {
-        id: card
-        objectName: "card"
-        anchors.centerIn: parent
-        anchors.verticalCenterOffset: root.px(40)
-        width: Math.min(root.width * 0.9, root.px(460))
-        height: cardColumn.implicitHeight + 2 * root.px(28)
-        radius: root.px(20)
-        color: root.colorSurface
-        transform: Translate { x: root.shakeX }
-
-        ColumnLayout {
-            id: cardColumn
-            anchors.fill: parent
-            anchors.margins: root.px(28)
-            spacing: root.px(14)
-
-            Text {
-                objectName: "userText"
-                visible: root.userLabels.length <= 1
-                Layout.fillWidth: true
-                text: root.userLabels.length === 1 ? root.userLabels[0] : ""
-                color: root.colorText
-                font.family: root.typeface
-                font.pixelSize: root.px(22)
-                elide: Text.ElideRight
+        Item { width: 1; height: root.px(24) }
+        Text {
+            objectName: "userText"
+            visible: root.userLabels.length <= 1
+            width: parent.width
+            text: root.userLabels.length === 1 ? root.userLabels[0] : ""
+            color: root.colorText
+            font.family: root.typeface
+            font.pixelSize: root.px(22)
+            horizontalAlignment: Text.AlignHCenter
+            textFormat: Text.PlainText
+            elide: Text.ElideRight
+        }
+        NovaComboBox {
+            objectName: "userCombo"
+            visible: root.userLabels.length > 1
+            width: parent.width
+            u: root.u
+            fill: root.colorBase
+            fg: root.colorText
+            ring: root.colorAccent
+            fontName: root.typeface
+            model: root.userLabels
+            currentIndex: root.userIndex
+            enabled: !root.busy
+            onActivated: function (i) { root.userIndex = i }
+        }
+        TextField {
+            id: manualField
+            objectName: "manualUserField"
+            visible: root.manualSelected
+            width: parent.width
+            placeholderText: "User name"
+            enabled: !root.busy
+            color: root.colorText
+            placeholderTextColor: root.colorMuted
+            font.family: root.typeface
+            font.pixelSize: root.px(15)
+            implicitHeight: root.px(44)
+            leftPadding: root.px(12)
+            background: Rectangle {
+                radius: root.px(10)
+                color: root.colorBase
+                border.width: manualField.activeFocus ? Math.max(2, root.px(2)) : 1
+                border.color: manualField.activeFocus ? root.colorAccent : Qt.rgba(1, 1, 1, 0.12)
             }
-            NovaComboBox {
-                objectName: "userCombo"
-                visible: root.userLabels.length > 1
-                Layout.fillWidth: true
-                u: root.u
-                fill: root.colorBase
-                fg: root.colorText
-                ring: root.colorAccent
-                fontName: root.typeface
-                model: root.userLabels
-                currentIndex: root.userIndex
-                enabled: !root.busy
-                onActivated: function (i) { root.userIndex = i }
-            }
-            TextField {
-                id: manualField
-                objectName: "manualUserField"
-                visible: root.manualSelected
-                Layout.fillWidth: true
-                placeholderText: "User name"
-                enabled: !root.busy
-                color: root.colorText
-                placeholderTextColor: root.colorMuted
-                font.family: root.typeface
-                font.pixelSize: root.px(15)
-                implicitHeight: root.px(44)
-                leftPadding: root.px(12)
-                background: Rectangle {
-                    radius: root.px(10)
-                    color: root.colorBase
-                    border.width: manualField.activeFocus ? Math.max(2, root.px(2)) : 1
-                    border.color: manualField.activeFocus ? root.colorAccent : Qt.rgba(1, 1, 1, 0.12)
-                }
-                KeyNavigation.tab: passwordField
-                onAccepted: passwordField.forceActiveFocus()
-            }
-            TextField {
+            KeyNavigation.tab: passwordField
+            onAccepted: passwordField.forceActiveFocus()
+        }
+        Rectangle {
+            width: parent.width
+            height: root.px(44)
+            radius: root.px(10)
+            color: root.colorBackdrop
+            border.width: 1
+            border.color: passwordField.activeFocus ? root.colorAccent : "#454b59"
+            opacity: root.busy ? 0.6 : 1
+            transform: Translate { x: root.shakeX }
+
+            TextInput {
                 id: passwordField
                 objectName: "passwordField"
-                Layout.fillWidth: true
+                anchors.fill: parent
+                anchors.leftMargin: root.px(16)
+                anchors.rightMargin: loginButton.width
+                verticalAlignment: TextInput.AlignVCenter
                 focus: true
+                clip: true
                 echoMode: TextInput.Password
-                placeholderText: "Password"
+                passwordCharacter: "●"
                 enabled: !root.busy
                 color: root.colorText
-                placeholderTextColor: root.colorMuted
                 font.family: root.typeface
                 font.pixelSize: root.px(15)
-                implicitHeight: root.px(44)
-                leftPadding: root.px(12)
-                background: Rectangle {
-                    radius: root.px(10)
-                    color: root.colorBase
-                    border.width: passwordField.activeFocus ? Math.max(2, root.px(2)) : 1
-                    border.color: passwordField.activeFocus ? root.colorAccent : Qt.rgba(1, 1, 1, 0.12)
-                }
+                inputMethodHints: Qt.ImhSensitiveData | Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase
                 onAccepted: root.doLogin()
+                Keys.onEscapePressed: clear()
+                KeyNavigation.tab: loginButton
+            }
+            ToolButton {
+                id: loginButton
+                objectName: "loginButton"
+                anchors.right: parent.right
+                width: parent.height
+                height: parent.height
+                enabled: !root.busy
+                opacity: passwordField.length || hovered || activeFocus ? 1 : 0
+                Accessible.name: "Log in"
+                contentItem: Text {
+                    text: "→"
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
+                    font.pixelSize: root.px(20)
+                    color: loginButton.hovered || loginButton.activeFocus ? root.colorAccent : root.colorMuted
+                }
+                background: Item {}
+                onClicked: root.doLogin()
                 KeyNavigation.tab: sessionCombo
             }
+        }
+        Item {
+            width: parent.width
+            height: Math.max(caps.implicitHeight, error.implicitHeight)
             Text {
+                id: caps
                 objectName: "capsText"
-                visible: root.keyboardApi ? root.keyboardApi.capsLock === true : false
-                Layout.fillWidth: true
+                anchors.horizontalCenter: parent.horizontalCenter
+                visible: !root.message && root.keyboardApi ? root.keyboardApi.capsLock === true : false
                 text: "Caps Lock is on"
-                color: root.colorText
+                color: root.colorMuted
                 font.family: root.typeface
                 font.pixelSize: root.px(13)
             }
             Text {
+                id: error
                 objectName: "errorText"
+                anchors.horizontalCenter: parent.horizontalCenter
                 visible: root.message !== ""
-                Layout.fillWidth: true
                 text: root.message
                 color: root.colorError
                 font.family: root.typeface
-                font.pixelSize: root.px(15)
-                wrapMode: Text.WordWrap
+                font.pixelSize: root.px(13)
             }
-            NovaComboBox {
-                id: sessionCombo
-                objectName: "sessionCombo"
-                Layout.fillWidth: true
-                u: root.u
-                fill: root.colorBase
-                fg: root.colorText
-                ring: root.colorAccent
-                fontName: root.typeface
-                model: root.sessions
-                currentIndex: root.sessionIndex
-                enabled: !root.busy
-                onActivated: function (i) { root.sessionIndex = i }
-                KeyNavigation.tab: loginButton
-            }
-            NovaButton {
-                id: loginButton
-                objectName: "loginButton"
-                Layout.fillWidth: true
-                u: root.u
-                primary: true
-                fill: root.colorAccent
-                fg: root.colorBase
-                ring: root.colorText
-                fontName: root.typeface
-                text: "Log in"
-                enabled: !root.busy
-                onClicked: root.doLogin()
-            }
+        }
+    }
+
+    NovaComboBox {
+        id: sessionCombo
+        objectName: "sessionCombo"
+        anchors.left: parent.left
+        anchors.bottom: parent.bottom
+        anchors.margins: root.px(24)
+        width: Math.min(root.px(240), root.width - powerRow.width - root.px(72))
+        visible: root.sessions.length > 1
+        u: root.u
+        fill: root.colorBase
+        fg: root.colorText
+        ring: root.colorAccent
+        fontName: root.typeface
+        model: root.sessions
+        currentIndex: root.sessionIndex
+        enabled: !root.busy
+        onActivated: function (i) {
+            root.sessionIndex = i
+            passwordField.forceActiveFocus()
         }
     }
 

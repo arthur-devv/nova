@@ -56,9 +56,12 @@ class Metadata(unittest.TestCase):
             self.assertEqual(m[k], v, k)
         self.assertTrue(m["Description"].strip())
         g = theme_conf()
-        for k, v in {"background": "", "clock24": "true", "allowManualUser": "false",
-                     "animations": "true", "typeface": "Inter"}.items():
+        for k, v in {"background": "charcoal.png", "clock24": "true", "allowManualUser": "false",
+                     "animations": "true", "typeface": "Noto Sans"}.items():
             self.assertEqual(g[k], v, k)
+        with open(os.path.join(THEME, g["background"]), "rb") as image, open(
+                os.path.join(REPO, "assets/wallpapers/nova-charcoal-plain-3840x2160.png"), "rb") as original:
+            self.assertEqual(image.read(), original.read())
         pal = palette()
         for k, src in COLOR_MAP.items():
             self.assertRegex(g[k], r"^#[0-9a-fA-F]{6}$", k)
@@ -94,7 +97,7 @@ class Static(unittest.TestCase):
                 t = fh.read()
             for m in re.finditer(r"^\s*import\s+(\S+)(.*)$", t, re.M):
                 mod = m.group(1)
-                self.assertTrue(mod in ("QtQuick", "QtQuick.Controls", "QtQuick.Layouts")
+                self.assertTrue(mod in ("QtQuick", "QtQuick.Controls", "QtQuick.Effects")
                                 or mod.startswith('"'), "%s imports %s" % (f, mod))
             for bad in ("Process", "XMLHttpRequest", "Qt.openUrlExternally"):
                 self.assertNotIn(bad, t, f)

@@ -9,7 +9,7 @@ message instead of failing.
 | File | What it does |
 |---|---|
 | `profile.d/10-gaming-workspace.lua` | sends game launchers, emulators and Steam/Proton games to workspace 6, quietly, keeping their fullscreen requests. Edit `gaming_classes` for your own library |
-| `profile.d/20-cloud-gaming-sdr.lua` | keeps Amazon Luna in a Chrome window in SDR rather than automatic HDR when fullscreen |
+| `profile.d/20-cloud-gaming-sdr.lua` | keeps Amazon Luna in Chrome and the Chrome YouTube app in SDR when fullscreen |
 | `~/.local/bin/ps5-audio`, `ps5-audio.service` | loops a console's analogue line-in into the desktop audio output through PipeWire |
 
 **Hardware-specific:** `ps5-audio` matches the capture device

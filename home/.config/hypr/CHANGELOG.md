@@ -1,5 +1,18 @@
 # Nova release notes
 
+## 1.0.0 — first stable release
+
+- Create, edit and delete local calendar events offline. Choose Personal, Work
+  or Study, add reminders and repeat events daily, weekly, monthly or yearly.
+  Google Calendar is optional and read only. Calendar settings include .ics transfer.
+- The bar shows current and upcoming events without account warnings. Music sits
+  next to Calendar. The date and sliders open Control Centre together.
+- Workspace clicks now use the installed Hyprland helper.
+- Search opens as a centred field and animates to show up to five results at
+  once. Scroll or use the keyboard for more. Reduced Motion is respected.
+- The optional SDDM theme matches the default lock screen. The gaming profile
+  keeps the Chrome YouTube app in SDR on fullscreen entry.
+
 ## 1.0.0-beta.1 — first public beta
 
 Nova's first public release. Everything below works on a fresh installation;

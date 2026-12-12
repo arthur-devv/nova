@@ -25,8 +25,19 @@ from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 from pathlib import Path
 
-import icalendar
-import recurring_ical_events
+# Optional calendar dependencies may be installed in a private environment.
+venv = Path.home() / ".local/share/quickshell-gcal/venv"
+if (venv / "bin/python").is_file() and Path(sys.prefix) != venv:
+    os.execv(str(venv / "bin/python"), [str(venv / "bin/python"), *sys.argv])
+
+try:
+    import icalendar
+    import recurring_ical_events
+except ImportError:
+    if "--manage" in sys.argv or "--reconnect" in sys.argv:
+        subprocess.run(["zenity", "--info", "--no-markup",
+                        "--text=Install the optional calendar dependencies in Nova’s installation guide."])
+    sys.exit(1)
 import google_calendar as google
 
 os.umask(0o077)
@@ -400,7 +411,7 @@ def setup_ical():
     os.replace(tmp, CONF)
     events, errors, stale = collect(force=True)
     write_cache(events, errors, stale)
-    dialog("--info", "--title=Calendar linked", "--text=Your Google Calendar is linked. The top bar will update shortly. Click it to see upcoming events; right-click to refresh.")
+    dialog("--info", "--title=Calendar linked", "--text=Your Google Calendar is linked. Open Calendar → Settings → Refresh to see your events.")
 
 
 def setup():

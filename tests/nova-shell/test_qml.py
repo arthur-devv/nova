@@ -66,6 +66,7 @@ def run_harness(shell: Path, entry: str, home: Path, timeout=40):
             proc.wait(5)
         except subprocess.TimeoutExpired:
             proc.kill()
+        proc.stdout.close()
     return lines
 
 
@@ -76,6 +77,27 @@ def results(lines):
         if m and m.group(1) != "DONE":
             out[m.group(1)] = (m.group(2), m.group(3).strip())
     return out
+
+
+class WorkspaceDispatch(unittest.TestCase):
+    def test_installed_helper_path(self):
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory)
+            shell = home / ".config/hypr/scripts/quickshell"
+            shell.mkdir(parents=True)
+            shutil.copy(SHELL / "HyprDispatch.qml", shell)
+            (shell / "check.qml").write_text("""
+import QtQuick
+import Quickshell
+ShellRoot {
+    Component.onCompleted: {
+        console.log("RESULT DONE", JSON.stringify(HyprDispatch.argvFor(["workspace 2"])))
+    }
+}
+""")
+            lines = run_harness(shell, "check.qml", home, timeout=5)
+            wrapper = shell.parent / "hypr-compat/hyprctl"
+            self.assertIn(f'RESULT DONE ["{wrapper}","dispatch","workspace","2"]', "\n".join(lines))
 
 
 class QmlHarness:

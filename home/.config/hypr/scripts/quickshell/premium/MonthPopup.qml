@@ -3,6 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
 import "../"
+import Quickshell
 import "../calendar/DayAgenda.js" as DayAgenda
 Panel {
  id:root
@@ -13,6 +14,26 @@ Panel {
  property date month:new Date(today.getFullYear(),today.getMonth(),1)
  property date selected:today
  property var detail:null
+ property bool editing:false
+ property bool settingsOpen:false
+ function eventColor(e) {
+     if (!e.localId) return theme.subtext0
+     return e.calendar === "Work" ? theme.green : e.calendar === "Study" ? theme.mauve : theme.blue
+ }
+ function edit(item) {
+     editing = true
+     editor.begin(selected, item)
+ }
+ function eventsOn(d) {
+     let start = new Date(d.getFullYear(),d.getMonth(),d.getDate())
+     let end = new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)
+     return CalendarService.events.filter(e => new Date(e.start)<end && new Date(e.end)>start)
+ }
+ onMonthChanged: CalendarService.viewMonth(month)
+ headerActions: [
+     PanelButton { label:"Upcoming"; enabled:!root.editing; quiet:true; onClicked:root.open("agenda") },
+     PanelButton { label:"+ New event"; objectName:"newEvent"; accented:true; enabled:!root.editing; onClicked:{root.settingsOpen=false;root.edit(null)} }
+ ]
  subtitle:Qt.formatDateTime(today,"dddd, d MMMM yyyy")
  readonly property var selectedEvents:DayAgenda.ordered(CalendarService.events.filter(e=>new Date(e.start)<new Date(selected.getFullYear(),selected.getMonth(),selected.getDate()+1)&&new Date(e.end)>new Date(selected.getFullYear(),selected.getMonth(),selected.getDate())))
  readonly property var dayOverview:DayAgenda.overview(selectedEvents,today.getTime())
@@ -29,7 +50,7 @@ Panel {
  function shift(n){select(new Date(selected.getFullYear(),selected.getMonth(),selected.getDate()+n),true);}
  function moveMonth(n){select(new Date(month.getFullYear(),month.getMonth()+n,1),true);}
  function timeLabel(e){if(!e.allDay&&!sameDay(new Date(e.start),new Date(e.end)))return Qt.formatDateTime(new Date(e.start),"d MMM HH:mm")+" – "+Qt.formatDateTime(new Date(e.end),"d MMM HH:mm");return e.allDay?"All day":Qt.formatDateTime(new Date(e.start),"HH:mm")+" – "+Qt.formatDateTime(new Date(e.end),"HH:mm");}
- Component.onCompleted:CalendarService.refresh(false)
+ Component.onCompleted:{CalendarService.viewMonth(month);CalendarService.refresh(false)}
  Timer{interval:root.dashboardMode?1000:60000;running:root.visible;repeat:true;onTriggered:root.today=new Date()}
  RowLayout {
  anchors { top:parent.top;left:parent.left;right:parent.right }
@@ -53,7 +74,7 @@ Panel {
  id:calendarRow
  anchors.fill:parent;anchors.topMargin:root.dashboardMode?128:0;spacing:root.theme.spaceLarge
  ColumnLayout {
- objectName:"calendarMonth"
+ objectName:"calendarMonth";enabled:!root.editing
  Layout.preferredWidth:Math.max(260,calendarRow.width*0.45);Layout.minimumWidth:Layout.preferredWidth;Layout.maximumWidth:Layout.preferredWidth;Layout.fillHeight:true;spacing:root.theme.spaceMedium
  RowLayout {
  Layout.fillWidth:true;spacing:root.theme.spaceSmall
@@ -86,7 +107,13 @@ Panel {
  Keys.onPressed:event=>{if(event.key===Qt.Key_Home){root.select(root.today,true);event.accepted=true;}}
  contentItem:Item {
  Text{anchors.centerIn:parent;text:day.dayDate.getDate();font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;font.pixelSize:root.theme.typeBody;font.weight:day.chosen||day.currentDay?Font.DemiBold:Font.Normal;color:day.chosen?root.theme.onAccent:day.currentDay?root.calendarColor:day.dayDate.getMonth()!==root.month.getMonth()?root.theme.subtext1:root.theme.text}
- Rectangle{visible:day.currentDay;anchors.horizontalCenter:parent.horizontalCenter;anchors.bottom:parent.bottom;anchors.bottomMargin:1;width:4;height:4;radius:2;color:day.chosen?root.theme.onAccent:root.calendarColor}
+ Row {
+     anchors.horizontalCenter:parent.horizontalCenter; anchors.bottom:parent.bottom; spacing:3
+     Repeater {
+         model:root.eventsOn(day.dayDate).slice(0,3)
+         Rectangle { required property var modelData; width:5;height:5;radius:3;color:day.chosen?root.theme.onAccent:root.eventColor(modelData) }
+     }
+ }
  }
  background:Rectangle{radius:root.theme.radiusControl;color:day.chosen?root.theme.blue:day.hovered?root.theme.surface1:"transparent";border.width:day.visualFocus?2:day.currentDay&&!day.chosen?1:0;border.color:day.visualFocus?root.theme.focusRing:Qt.alpha(root.calendarColor,0.6);Behavior on color{ColorAnimation{duration:UiPreferences.reducedMotion?0:root.theme.motionFast}}}
  }
@@ -95,12 +122,51 @@ Panel {
  Item{Layout.fillHeight:true}
  RowLayout {
  Layout.fillWidth:true;spacing:root.theme.spaceSmall
- Text{Layout.fillWidth:true;text:CalendarService.busy?"Updating calendars…":CalendarService.status;wrapMode:Text.WordWrap;lineHeight:UiPreferences.lineHeight;color:root.theme.subtext0;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;font.pixelSize:root.theme.typeDetail}
- PanelButton{objectName:"calendarSettings";label:"Settings";quiet:true;Accessible.name:"Calendar settings";onClicked:root.open("desktopsettings","calendar")}
+ Text{Layout.fillWidth:true;text:CalendarService.localError || "Saved on this device";color:root.theme.subtext0;wrapMode:Text.WordWrap;font.pixelSize:13}
+ PanelButton{objectName:"calendarSettings";label:root.settingsOpen?"Done":"Settings";quiet:true;onClicked:root.settingsOpen=!root.settingsOpen}
  }
  }
  Rectangle{Layout.fillHeight:true;Layout.preferredWidth:1;color:root.theme.outline}
+ ScrollView {
+     visible:root.editing; Layout.fillWidth:true;Layout.fillHeight:true;clip:true;contentWidth:availableWidth
+     EventEditor {
+         id:editor
+         width:parent.width
+         onFinished: day => {
+             root.editing=false
+             root.detail=null
+             CalendarService.localError=""
+             if(day)root.select(new Date(day+"T12:00:00"),false)
+         }
+     }
+ }
  ColumnLayout {
+     visible:root.settingsOpen;Layout.fillWidth:true;Layout.fillHeight:true;spacing:14
+     Text {text:"Calendar settings";color:root.theme.text;font.pixelSize:20;font.bold:true}
+     Text {text:"Local calendars";color:root.theme.subtext0;font.pixelSize:14}
+     Repeater {
+         model:["Personal","Work","Study"]
+         RowLayout {
+             required property string modelData
+             Rectangle {width:10;height:10;radius:5;color:root.eventColor({localId:true,calendar:parent.modelData})}
+             Text {text:parent.modelData;color:root.theme.text;font.pixelSize:15}
+         }
+     }
+     RowLayout {
+         PanelButton {label:"Import .ics";onClicked:{Quickshell.execDetached(["python3",CalendarService.folder+"exchange.py","import"]);root.close()}}
+         PanelButton {label:"Export .ics";onClicked:{Quickshell.execDetached(["python3",CalendarService.folder+"exchange.py","export"]);root.close()}}
+     }
+     Text {text:"Google Calendar · read only";color:root.theme.text;font.pixelSize:16;font.bold:true}
+     Text {Layout.fillWidth:true;wrapMode:Text.WordWrap;text:CalendarService.busy?"Refreshing…":CalendarService.status;color:root.theme.subtext0}
+     RowLayout {
+         PanelButton {label:"Manage Google";onClicked:{Quickshell.execDetached(["python3",CalendarService.folder+"gcal.py","--manage"]);root.close()}}
+         PanelButton {label:"Refresh";enabled:!CalendarService.busy;onClicked:CalendarService.refresh(true)}
+     }
+     Item {Layout.fillHeight:true}
+ }
+ ColumnLayout {
+ visible:!root.editing&&!root.settingsOpen
+
  Layout.fillWidth:true;Layout.minimumWidth:0;Layout.fillHeight:true;spacing:root.theme.spaceMedium
  RowLayout {
  Layout.fillWidth:true
@@ -108,6 +174,7 @@ Panel {
  Rectangle{visible:!root.detail;implicitWidth:eventCount.implicitWidth+16;implicitHeight:28;radius:8;color:root.theme.iconWell
  Text{id:eventCount;anchors.centerIn:parent;text:root.selectedEvents.length+" event"+(root.selectedEvents.length===1?"":"s");color:root.theme.subtext0;font.family:UiPreferences.fontFamily;font.pixelSize:root.theme.typeDetail}
  }
+ PanelButton{visible:!!root.detail&&!!root.detail.localId;label:"Edit";onClicked:root.edit(root.detail)}
  PanelButton{objectName:"calendarEventBack";visible:!!root.detail;label:"Back";onClicked:root.detail=null}
  }
  ListView {
@@ -121,7 +188,7 @@ Panel {
  contentItem:Column {
  id:details;spacing:6
  Text{width:parent.width;text:eventCard.modelData.summary||"Event";textFormat:Text.PlainText;wrapMode:Text.WordWrap;lineHeight:UiPreferences.lineHeight;color:root.theme.text;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;font.pixelSize:root.theme.typeBody;font.weight:Font.DemiBold}
- Text{width:parent.width;text:eventCard.modelData.allDay?"All day":root.timeLabel(eventCard.modelData)+" · "+eventCard.eventState;wrapMode:Text.WordWrap;color:eventCard.eventState==="Now"?root.calendarColor:root.theme.subtext0;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;font.pixelSize:root.theme.typeDetail}
+ Text{width:parent.width;text:eventCard.modelData.allDay?"All day":root.timeLabel(eventCard.modelData)+" · "+eventCard.eventState;wrapMode:Text.WordWrap;color:root.eventColor(eventCard.modelData);font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;font.pixelSize:root.theme.typeDetail}
  Text{width:parent.width;visible:text.length>0;text:eventCard.modelData.location||eventCard.modelData.calendar||"";textFormat:Text.PlainText;elide:Text.ElideRight;color:root.theme.subtext0;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;font.pixelSize:root.theme.typeDetail}
  }
  padding:12
@@ -137,7 +204,7 @@ Panel {
  Text{Layout.fillWidth:true;text:root.detail?root.detail.summary:"";textFormat:Text.PlainText;wrapMode:Text.WordWrap;lineHeight:UiPreferences.lineHeight;color:root.theme.text;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;font.pixelSize:UiPreferences.fontSize(22);font.weight:Font.DemiBold}
  Text{Layout.fillWidth:true;text:root.detail?Qt.formatDateTime(new Date(root.detail.start),"dddd, d MMMM yyyy")+"\n"+root.timeLabel(root.detail):"";color:root.calendarColor;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;font.pixelSize:root.theme.typeBody;wrapMode:Text.WordWrap;lineHeight:UiPreferences.lineHeight}
  Text{Layout.fillWidth:true;text:root.detail?[root.detail.calendar,root.detail.location].filter(v=>!!v).join("\n"):"";textFormat:Text.PlainText;wrapMode:Text.WordWrap;lineHeight:UiPreferences.lineHeight;color:root.theme.subtext0;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;font.pixelSize:root.theme.typeBody}
- Text{Layout.fillWidth:true;text:root.detail?(root.detail.description||"No additional details"):"";textFormat:Text.PlainText;wrapMode:Text.WordWrap;lineHeight:UiPreferences.lineHeight;color:root.theme.text;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;font.pixelSize:root.theme.typeBody}
+ Text{Layout.fillWidth:true;text:root.detail?(root.detail.localId ? root.detail.repeat==="Never"?"Local event":"Repeats "+root.detail.repeat.toLowerCase() : root.detail.description||"Read-only calendar"):"";textFormat:Text.PlainText;wrapMode:Text.WordWrap;lineHeight:UiPreferences.lineHeight;color:root.theme.text;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;font.pixelSize:root.theme.typeBody}
  }
  }
  }

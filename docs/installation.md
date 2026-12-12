@@ -81,3 +81,30 @@ Disable the services above, then delete the files listed as NEW in your
 install's plan, or restore a backup from
 `~/.local/state/nova/install-backups/`. Your settings in `~/.config/nova/` are
 only removed if you delete them.
+
+## Calendar
+
+The built-in calendar works without an account or network. Local events live
+in `$XDG_DATA_HOME/nova/calendar/events.sqlite3` (by default under
+`~/.local/share`). Back up this file separately from settings. Local events
+use the computer's local time and span one day. Repeating events skip dates
+that don't exist, such as 31 February. Editing or deleting affects the series.
+Reminders use notify-send while the Nova shell is running. All-day events
+start at midnight.
+
+Google Calendar and .ics transfer are optional. Install Zenity and Python's
+virtual environment tools, then run these commands as your regular user.
+
+```sh
+python3 -m venv ~/.local/share/quickshell-gcal/venv
+~/.local/share/quickshell-gcal/venv/bin/python -m pip install icalendar recurring-ical-events
+```
+
+In **Calendar → Settings**, choose **Manage Google** and use a private iCal
+link for read-only access. Keep that link private. Google events are cached
+separately and never written back. Use **Refresh** after connecting.
+**Import .ics** and **Export .ics** transfer local events. Import supports
+single-day events and simple daily, weekly, monthly and yearly repeats.
+Unsupported rules and duplicate identifiers are skipped. Export requires a
+new filename. This is a transfer of the supported event fields, not a backup
+of an external calendar.

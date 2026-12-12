@@ -28,7 +28,7 @@ var PANELS = [
     row(["music"], "music/MusicPopup.qml", "corner", 440, 620),
     row(["musiceffects"], "music/MusicEffects.qml", "corner", 440, 620),
     row(["clock"], "premium/ClockPopup.qml", "corner", 380, 440),
-    row(["monthcalendar", "calendar"], "premium/MonthPopup.qml", "corner", 420, 500),
+    row(["monthcalendar", "calendar"], "premium/MonthPopup.qml", "centre", 880, 620),
     row(["agenda"], "calendar/Agenda.qml", "centre", 760, 620),
     row(["network"], "premium/NetworkPopup.qml", "corner", 440, 620, { argumentProperty: "initialMode" }),
     row(["bluetooth"], "premium/NetworkPopup.qml", "corner", 440, 620,

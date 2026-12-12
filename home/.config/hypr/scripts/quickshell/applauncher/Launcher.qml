@@ -11,14 +11,18 @@ import "LauncherSearch.js" as Search
 // One search box for apps, windows, settings, calculations, files, clipboard
 // items and the web. Row building and activation decisions live in
 // LauncherRows.js; this file only does the I/O.
-Panel {
+FocusScope {
     id: root
-    title: "Search"
+    readonly property string title: "Search"
+    readonly property bool hasQuery: query.trim().length > 0
 
     // ---- state exposed for tests and the host
     property string query: ""
     property var rows: []
     property int selectedIndex: -1
+    readonly property int pageSize: 5
+    property int firstResult: 0
+    readonly property var visibleRows: rows.slice(firstResult, firstResult + pageSize)
     property bool searching: false
     property bool searchFailed: false
     property string errorText: ""
@@ -45,10 +49,12 @@ Panel {
     // ---- rows
     function rebuild(keepSelection) {
         const previous = keepSelection && selectedIndex >= 0 && selectedIndex < rows.length ? rows[selectedIndex].appId : "";
-        const next = Rows.visibleRows(query, AppIndex.apps, WindowIndex.windows, backendRows);
+        const next = query.trim() ? Rows.visibleRows(query, AppIndex.apps, WindowIndex.windows, backendRows) : [];
+        if (!keepSelection) firstResult = 0;
         rows = next;
         let index = previous ? next.findIndex(r => r.appId === previous) : -1;
         selectedIndex = next.length ? Math.max(index, 0) : -1;
+        revealSelection();
     }
     onQueryChanged: {
         if (field.text !== query) field.text = query;
@@ -61,7 +67,19 @@ Panel {
         rebuild(false);
     }
     onBackendRowsChanged: rebuild(true)
-    onSelectedIndexChanged: if (selectedIndex >= 0) list.positionViewAtIndex(selectedIndex, ListView.Contain)
+    function revealSelection() {
+        firstResult = Math.max(0, Math.min(rows.length - pageSize, selectedIndex,
+            Math.max(firstResult, selectedIndex - pageSize + 1)));
+        if (selectedIndex >= 0)
+            list.positionViewAtIndex(selectedIndex - firstResult, ListView.Contain);
+    }
+    onSelectedIndexChanged: revealSelection()
+    function scrollResults(delta) {
+        const start = Math.max(0, Math.min(firstResult + delta, rows.length - pageSize));
+        if (start === firstResult) return;
+        firstResult = start;
+        selectedIndex = Math.max(start, Math.min(selectedIndex, start + pageSize - 1));
+    }
     Connections { target: AppIndex; function onAppsChanged() { root.lastLoadAt = root.clock(); root.rebuild(true); } }
     Connections { target: WindowIndex; function onWindowsChanged() { root.rebuild(true); } }
 
@@ -120,7 +138,7 @@ Panel {
     }
 
     // ---- activation
-    function closePanel() { root.close(); }
+    function closePanel() { panel.close(); }
     function activateRow(row) {
         const act = Rows.activation(row);
         if (act.kind === "app") {
@@ -150,8 +168,8 @@ Panel {
         let handled = true;
         if (event.key === Qt.Key_Down || (ctrl && event.key === Qt.Key_N)) moveSelection(1);
         else if (event.key === Qt.Key_Up || (ctrl && event.key === Qt.Key_P)) moveSelection(-1);
-        else if (event.key === Qt.Key_PageDown) moveSelection(5);
-        else if (event.key === Qt.Key_PageUp) moveSelection(-5);
+        else if (event.key === Qt.Key_PageDown) moveSelection(pageSize);
+        else if (event.key === Qt.Key_PageUp) moveSelection(-pageSize);
         else if (event.key === Qt.Key_Tab || event.key === Qt.Key_Backtab) {
             const target = Rows.nextSectionStart(rows, selectedIndex, event.key === Qt.Key_Backtab);
             if (target >= 0) selectedIndex = target;
@@ -163,11 +181,23 @@ Panel {
     }
 
     // ---- opening
+    readonly property bool motionEnabled: !UiPreferences.reducedMotion && !NovaScale.reducedMotionActive
+    property real reveal: 1
+    NumberAnimation {
+        id: entrance
+        target: root
+        property: "reveal"
+        from: 0
+        to: 1
+        duration: NovaScale.motion("panel")
+        easing.type: Easing.OutCubic
+    }
     function opened() {
         query = "";
         errorText = "";
         rebuild(false);
         field.forceActiveFocus();
+        if (motionEnabled) entrance.restart();
         if (clock() - lastLoadAt > staleAfterMs) AppIndex.refresh();
     }
     onVisibleChanged: if (visible) opened()
@@ -180,32 +210,83 @@ Panel {
         if (kind === "theme") return iconLookup ? String(iconLookup(icon) || "") : String(Quickshell.iconPath(icon, true) || "");
         return "";
     }
-    function rowItem(index) { return list.itemAtIndex(index); }
+    function rowItem(index) { return list.itemAtIndex(index - firstResult); }
+
+    FontMetrics { id: detailMetrics; font.pixelSize: NovaScale.type("detail") }
+    readonly property real sectionHeight: Math.ceil(detailMetrics.height) + NovaScale.space("small")
+    readonly property real rowHeight: iconSize + 2 * NovaScale.space("small")
+    readonly property real resultsHeight: visibleRows.length * rowHeight + Rows.sectionStarts(visibleRows).length * sectionHeight
 
     // ---- view
-    Item {
-        anchors.fill: parent
+    // The host centres the slot. Keep the whole visible panel centred inside it.
+    Panel {
+        id: panel
+        objectName: "searchPanel"
+        showHeader: false
+        sidebarLayout: true
+        width: parent.width
+        y: (root.height - height) / 2
+        opacity: root.motionEnabled ? root.reveal : 1
+        scale: root.motionEnabled ? 0.97 + 0.03 * root.reveal : 1
 
-        Rectangle {
+        // Animate only the results area, so opening never grows the field
+        // from zero and the panel stays centred even when typing rapidly.
+        property real expansion: root.hasQuery
+            ? Math.max(root.resultsHeight, empty.implicitHeight + NovaScale.space("large"))
+              + NovaScale.space("medium") + (errorLine.visible ? errorLine.implicitHeight : 0) : 0
+        Behavior on expansion {
+            enabled: root.motionEnabled
+            NumberAnimation { duration: NovaScale.motion("panel"); easing.type: Easing.OutCubic }
+        }
+        height: Math.min(root.height, fieldBox.height + expansion)
+        border.color: field.activeFocus ? NovaColors.focusRing : NovaColors.border
+
+        Item {
             id: fieldBox
             width: parent.width
-            height: NovaScale.px(44)
-            radius: NovaScale.radius("control")
-            color: NovaColors.surfaceSunken
-            border.width: 1
-            border.color: field.activeFocus ? NovaColors.focusRing : NovaColors.border
+            height: Math.max(NovaScale.px(60), field.implicitHeight + NovaScale.space("large"))
 
+            Rectangle {
+                id: lens
+                x: NovaScale.px(21)
+                anchors.verticalCenter: parent.verticalCenter
+                anchors.verticalCenterOffset: -NovaScale.px(2)
+                width: NovaScale.px(15)
+                height: width
+                radius: width / 2
+                color: "transparent"
+                border.width: NovaScale.px(2)
+                border.color: NovaColors.textSecondary
+                Rectangle {
+                    x: parent.width * 0.8
+                    y: parent.height * 0.8
+                    width: NovaScale.px(8)
+                    height: NovaScale.px(2)
+                    radius: height / 2
+                    color: NovaColors.textSecondary
+                    transformOrigin: Item.Left
+                    rotation: 45
+                }
+            }
+            Rectangle {
+                visible: root.hasQuery
+                anchors.bottom: parent.bottom
+                x: NovaScale.space("medium")
+                width: parent.width - 2 * x
+                height: 1
+                color: NovaColors.border
+            }
             TextInput {
                 id: field
                 objectName: "searchField"
                 anchors.fill: parent
-                anchors.leftMargin: NovaScale.space("medium")
+                anchors.leftMargin: NovaScale.px(54)
                 anchors.rightMargin: NovaScale.space("medium")
                 verticalAlignment: TextInput.AlignVCenter
                 color: NovaColors.textPrimary
                 selectionColor: NovaColors.accent
                 selectedTextColor: NovaColors.textOnAccent
-                font.pixelSize: NovaScale.type("body")
+                font.pixelSize: NovaScale.type("section")
                 clip: true
                 focus: true
                 Accessible.name: "Search"
@@ -216,7 +297,7 @@ Panel {
                     anchors.verticalCenter: parent.verticalCenter
                     text: "Search apps, windows and settings"
                     color: NovaColors.textMuted
-                    font.pixelSize: NovaScale.type("body")
+                    font.pixelSize: NovaScale.type("section")
                 }
             }
         }
@@ -224,12 +305,36 @@ Panel {
         ListView {
             id: list
             objectName: "resultList"
+            visible: root.hasQuery
+            opacity: root.hasQuery ? 1 : 0
+            Behavior on opacity {
+                enabled: root.motionEnabled
+                NumberAnimation { duration: NovaScale.motion("fast"); easing.type: Easing.OutQuad }
+            }
             anchors.top: fieldBox.bottom
             anchors.topMargin: NovaScale.space("small")
             anchors.bottom: errorLine.visible ? errorLine.top : parent.bottom
-            width: parent.width
+            anchors.bottomMargin: NovaScale.space("small")
+            x: NovaScale.space("small")
+            width: parent.width - 2 * x
             clip: true
-            model: root.rows
+            model: root.visibleRows
+            WheelHandler {
+                enabled: root.rows.length > root.pageSize
+                acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+                property real remainder: 0
+                onWheel: event => {
+                    if (event.angleDelta.y > 0 ? !list.atYBeginning : !list.atYEnd) {
+                        event.accepted = false;
+                        return;
+                    }
+                    remainder += event.pixelDelta.y ? event.pixelDelta.y / root.rowHeight : event.angleDelta.y / 120;
+                    const steps = Math.trunc(remainder);
+                    remainder -= steps;
+                    if (steps) root.scrollResults(-steps);
+                    event.accepted = true;
+                }
+            }
             boundsBehavior: Flickable.StopAtBounds
             reuseItems: false
 
@@ -237,8 +342,9 @@ Panel {
                 id: del
                 required property var modelData
                 required property int index
-                readonly property bool selected: index === root.selectedIndex
-                readonly property bool showLabel: index === 0 || root.rows[index - 1].sectionLabel !== modelData.sectionLabel
+                readonly property int resultIndex: root.firstResult + index
+                readonly property bool selected: resultIndex === root.selectedIndex
+                readonly property bool showLabel: index === 0 || root.visibleRows[index - 1]?.sectionLabel !== modelData.sectionLabel
                 readonly property string iconSource: root.iconSourceFor(modelData.icon)
                 readonly property bool hasImage: iconSource !== "" && iconImage.status !== Image.Error
                 property alias background: bg
@@ -252,7 +358,7 @@ Panel {
                 Text {
                     id: label
                     visible: del.showLabel
-                    height: visible ? implicitHeight + NovaScale.space("small") : 0
+                    height: del.showLabel ? root.sectionHeight : 0
                     verticalAlignment: Text.AlignBottom
                     leftPadding: NovaScale.space("small")
                     text: del.modelData.sectionLabel
@@ -265,14 +371,18 @@ Panel {
                     id: rowBox
                     y: label.height
                     width: parent.width
-                    height: root.iconSize + NovaScale.space("small") * 2
+                    height: root.rowHeight
                     radius: NovaScale.radius("control")
                     color: "transparent"
                     Rectangle {
                         id: bg
                         anchors.fill: parent
                         radius: parent.radius
-                        color: del.selected ? root.selectedColor : "transparent"
+                        color: del.selected ? root.selectedColor : Qt.alpha(NovaColors.accent, 0)
+                        Behavior on color {
+                            enabled: root.motionEnabled
+                            ColorAnimation { duration: NovaScale.motion("fast"); easing.type: Easing.OutQuad }
+                        }
                     }
                     Item {
                         id: iconBox
@@ -329,16 +439,17 @@ Panel {
                     MouseArea {
                         anchors.fill: parent
                         hoverEnabled: true
-                        onPositionChanged: root.selectedIndex = del.index
-                        onClicked: { root.selectedIndex = del.index; root.activateRow(del.modelData); }
+                        onPositionChanged: root.selectedIndex = del.resultIndex
+                        onClicked: { root.selectedIndex = del.resultIndex; root.activateRow(del.modelData); }
                     }
                 }
             }
         }
 
         Text {
+            id: empty
             objectName: "emptyText"
-            visible: root.rows.length === 0
+            visible: root.hasQuery && root.rows.length === 0
             anchors.top: fieldBox.bottom
             anchors.topMargin: NovaScale.space("large")
             width: parent.width
@@ -352,7 +463,8 @@ Panel {
         Text {
             id: errorLine
             objectName: "errorLine"
-            visible: root.errorText !== ""
+            visible: root.hasQuery && root.errorText !== ""
+            bottomPadding: NovaScale.space("small")
             anchors.bottom: parent.bottom
             width: parent.width
             wrapMode: Text.WordWrap

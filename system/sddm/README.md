@@ -4,6 +4,12 @@ An **optional** Nova-styled login screen for SDDM 0.21 with the Qt 6 greeter.
 It is not part of Nova's standard install, which never needs root. Installing
 the theme writes to system folders, so it needs root.
 
+The sign-in screen matches Nova’s default lock screen. It bundles the charcoal
+wallpaper so it works before your home directory is available. Changing your
+desktop wallpaper does not change the system login background. Press Enter to
+sign in or use the arrow in the password field. Session selection appears at
+the bottom left when multiple sessions are installed.
+
 ## Preview (no root)
 
     system/sddm/install-sddm-theme.sh preview

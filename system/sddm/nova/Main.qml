@@ -13,6 +13,5 @@ Item {
         sessionModelApi: sessionModel
         keyboardApi: keyboard
         cfg: config
-        textConstantsApi: textConstants
     }
 }

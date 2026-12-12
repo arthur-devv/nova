@@ -12,7 +12,8 @@ import Quickshell
 Singleton {
     id: root
 
-    readonly property string wrapper: _localPath(Qt.resolvedUrl("../hypr-compat/hyprctl"))
+    // Quickshell's virtual URL tree cannot resolve executables outside the shell.
+    readonly property string wrapper: Quickshell.env("HOME") + "/.config/hypr/scripts/hypr-compat/hyprctl"
 
     // Top-level hyprctl commands that are not dispatchers in Hyprland 0.57.
     readonly property var _commands: ["switchxkblayout"]
@@ -39,10 +40,5 @@ Singleton {
         }
         // Batches carry dispatchers only.
         return [wrapper, "--batch", list.map(function (c) { return "dispatch " + c }).join(" ; ")]
-    }
-
-    function _localPath(u) {
-        var s = String(u)
-        return s.indexOf("file://") === 0 ? decodeURIComponent(s.slice(7)) : s
     }
 }
