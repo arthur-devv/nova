@@ -1,0 +1,599 @@
+{
+  "version": 2,
+  "general": {
+    "workspaceCount": 5,
+    "showGuideAtStartup": true,
+    "showHelpButton": true
+  },
+  "interface": {
+    "scale": 1.0
+  },
+  "wallpaper": {
+    "folder": "~/Pictures/Wallpapers"
+  },
+  "keyboard": {
+    "layouts": [
+      "us"
+    ],
+    "options": []
+  },
+  "updates": {
+    "source": "",
+    "channel": "stable"
+  },
+  "keybindings": {
+    "mainModifier": "SUPER",
+    "list": [
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "Return",
+        "action": "exec",
+        "argument": "kitty",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "Space",
+        "action": "exec",
+        "argument": "nova panel toggle applauncher",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "V",
+        "action": "exec",
+        "argument": "nova panel toggle clipboard",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "comma",
+        "action": "exec",
+        "argument": "nova panel toggle settings",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "N",
+        "action": "exec",
+        "argument": "nova panel toggle notifications",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "A",
+        "action": "exec",
+        "argument": "nova panel toggle controlcenter",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "Tab",
+        "action": "exec",
+        "argument": "nova panel toggle windowoverview",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "E",
+        "action": "exec",
+        "argument": "nova-files",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "Q",
+        "action": "killactive",
+        "argument": "",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN",
+          "SHIFT"
+        ],
+        "key": "Space",
+        "action": "togglefloating",
+        "argument": "",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "F",
+        "action": "fullscreen",
+        "argument": "",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "P",
+        "action": "pin",
+        "argument": "",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN",
+          "SHIFT"
+        ],
+        "key": "E",
+        "action": "exit",
+        "argument": "",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "Left",
+        "action": "movefocus",
+        "argument": "l",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "Right",
+        "action": "movefocus",
+        "argument": "r",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "Up",
+        "action": "movefocus",
+        "argument": "u",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "Down",
+        "action": "movefocus",
+        "argument": "d",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN",
+          "SHIFT"
+        ],
+        "key": "Left",
+        "action": "movewindow",
+        "argument": "l",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN",
+          "SHIFT"
+        ],
+        "key": "Right",
+        "action": "movewindow",
+        "argument": "r",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN",
+          "SHIFT"
+        ],
+        "key": "Up",
+        "action": "movewindow",
+        "argument": "u",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN",
+          "SHIFT"
+        ],
+        "key": "Down",
+        "action": "movewindow",
+        "argument": "d",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "1",
+        "action": "workspace",
+        "argument": "1",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN",
+          "SHIFT"
+        ],
+        "key": "1",
+        "action": "movetoworkspace",
+        "argument": "1",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "2",
+        "action": "workspace",
+        "argument": "2",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN",
+          "SHIFT"
+        ],
+        "key": "2",
+        "action": "movetoworkspace",
+        "argument": "2",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "3",
+        "action": "workspace",
+        "argument": "3",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN",
+          "SHIFT"
+        ],
+        "key": "3",
+        "action": "movetoworkspace",
+        "argument": "3",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "4",
+        "action": "workspace",
+        "argument": "4",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN",
+          "SHIFT"
+        ],
+        "key": "4",
+        "action": "movetoworkspace",
+        "argument": "4",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "5",
+        "action": "workspace",
+        "argument": "5",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN",
+          "SHIFT"
+        ],
+        "key": "5",
+        "action": "movetoworkspace",
+        "argument": "5",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "6",
+        "action": "workspace",
+        "argument": "6",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN",
+          "SHIFT"
+        ],
+        "key": "6",
+        "action": "movetoworkspace",
+        "argument": "6",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "7",
+        "action": "workspace",
+        "argument": "7",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN",
+          "SHIFT"
+        ],
+        "key": "7",
+        "action": "movetoworkspace",
+        "argument": "7",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "8",
+        "action": "workspace",
+        "argument": "8",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN",
+          "SHIFT"
+        ],
+        "key": "8",
+        "action": "movetoworkspace",
+        "argument": "8",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "9",
+        "action": "workspace",
+        "argument": "9",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN",
+          "SHIFT"
+        ],
+        "key": "9",
+        "action": "movetoworkspace",
+        "argument": "9",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "bracketleft",
+        "action": "workspace",
+        "argument": "e-1",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "bracketright",
+        "action": "workspace",
+        "argument": "e+1",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "S",
+        "action": "togglespecialworkspace",
+        "argument": "magic",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN",
+          "SHIFT"
+        ],
+        "key": "S",
+        "action": "movetoworkspace",
+        "argument": "special:magic",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "mouse:272",
+        "action": "movewindow",
+        "argument": "",
+        "flags": [
+          "mouse"
+        ]
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "mouse:273",
+        "action": "resizewindow",
+        "argument": "",
+        "flags": [
+          "mouse"
+        ]
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "L",
+        "action": "exec",
+        "argument": "nova-lock",
+        "flags": []
+      },
+      {
+        "modifiers": [],
+        "key": "Print",
+        "action": "exec",
+        "argument": "nova-screenshot",
+        "flags": []
+      },
+      {
+        "modifiers": [],
+        "key": "XF86AudioRaiseVolume",
+        "action": "exec",
+        "argument": "nova-status volume sink up 5",
+        "flags": [
+          "locked",
+          "repeat"
+        ]
+      },
+      {
+        "modifiers": [],
+        "key": "XF86AudioLowerVolume",
+        "action": "exec",
+        "argument": "nova-status volume sink down 5",
+        "flags": [
+          "locked",
+          "repeat"
+        ]
+      },
+      {
+        "modifiers": [],
+        "key": "XF86AudioMute",
+        "action": "exec",
+        "argument": "nova-status mute sink toggle",
+        "flags": [
+          "locked"
+        ]
+      },
+      {
+        "modifiers": [],
+        "key": "XF86AudioMicMute",
+        "action": "exec",
+        "argument": "nova-status mute source toggle",
+        "flags": [
+          "locked"
+        ]
+      },
+      {
+        "modifiers": [],
+        "key": "XF86MonBrightnessUp",
+        "action": "exec",
+        "argument": "brightnessctl set 5%+",
+        "flags": [
+          "locked",
+          "repeat"
+        ]
+      },
+      {
+        "modifiers": [],
+        "key": "XF86MonBrightnessDown",
+        "action": "exec",
+        "argument": "brightnessctl set 5%-",
+        "flags": [
+          "locked",
+          "repeat"
+        ]
+      },
+      {
+        "modifiers": [],
+        "key": "XF86AudioPlay",
+        "action": "exec",
+        "argument": "playerctl play-pause",
+        "flags": [
+          "locked"
+        ]
+      },
+      {
+        "modifiers": [],
+        "key": "XF86AudioPause",
+        "action": "exec",
+        "argument": "playerctl play-pause",
+        "flags": [
+          "locked"
+        ]
+      },
+      {
+        "modifiers": [],
+        "key": "XF86AudioNext",
+        "action": "exec",
+        "argument": "playerctl next",
+        "flags": [
+          "locked"
+        ]
+      },
+      {
+        "modifiers": [],
+        "key": "XF86AudioPrev",
+        "action": "exec",
+        "argument": "playerctl previous",
+        "flags": [
+          "locked"
+        ]
+      }
+    ]
+  },
+  "startup": [
+    {
+      "command": "systemctl --user start nova-status.service nova-settings-watch.service",
+      "shell": false
+    },
+    {
+      "command": "awww-daemon",
+      "shell": false
+    },
+    {
+      "command": "nova-wallpaper restore",
+      "shell": false
+    },
+    {
+      "command": "nova-shell",
+      "shell": false
+    },
+    {
+      "command": "hypridle",
+      "shell": false
+    },
+    {
+      "command": "swayosd-server",
+      "shell": false
+    },
+    {
+      "command": "nova-clipboard-watch",
+      "shell": false
+    },
+    {
+      "command": "nova-guide startup",
+      "shell": false
+    }
+  ],
+  "monitors": []
+}

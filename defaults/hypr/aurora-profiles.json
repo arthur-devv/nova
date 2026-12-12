@@ -1,0 +1,17 @@
+{
+  "Work": {
+    "quiet": false,
+    "pausePopups": true,
+    "keepAwake": false
+  },
+  "Gaming": {
+    "quiet": false,
+    "pausePopups": true,
+    "keepAwake": true
+  },
+  "Quiet": {
+    "quiet": true,
+    "pausePopups": true,
+    "keepAwake": false
+  }
+}

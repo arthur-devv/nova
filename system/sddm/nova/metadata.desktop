@@ -1,0 +1,12 @@
+[SddmGreeterTheme]
+Name=Nova
+Description=Nova login screen: calm, readable, same palette as the Nova lock screen
+Type=sddm-theme
+Version=1.0.0
+Website=
+MainScript=Main.qml
+ConfigFile=theme.conf
+QtVersion=6
+Theme-Id=nova
+Theme-API=2.0
+License=MIT

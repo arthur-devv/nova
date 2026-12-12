@@ -1,0 +1,9 @@
+[Unit]
+Description=Weekly userspace housekeeping (caches, git upkeep, unsaved-work check)
+Documentation=file://@HOME@/.local/bin/maintain
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/maintain
+Nice=15
+IOSchedulingClass=idle

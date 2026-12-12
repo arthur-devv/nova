@@ -1,0 +1,67 @@
+# Maintainer change to original Nova files (not a clean-room replacement).
+id: CR-012
+component: consumer migration of original shell files to NovaColors / NovaScale
+licence: MIT   # project licence (LICENSE)
+status: verified
+replaces:
+  paths: []
+spec:
+  file: none — maintainer edit of original Nova files
+implementation:
+  sessions:
+    - id: maintainer
+      tool: Claude Code (maintainer session, outside the clean room)
+  notes: >
+    The removed upstream-derived MatugenColors and Scaler singletons are no
+    longer referenced. MenuTheme takes its palette from NovaColors' resolved
+    palette (theme file plus wallpaper override). The unreferenced legacy
+    ControlCenter.qml was later removed (premium/ControlPopup.qml is the
+    Control Centre). Calendar callers run Nova's
+    original gcal.py directly (the removed gcal.sh wrapper is gone); the
+    Control Centre lock button runs nova-lock; the clipboard watcher no longer
+    manages the removed settings_watcher.sh (nova-settings-watch.service does);
+    toggle-dnd.sh is a new maintainer script that flips the Do Not Disturb
+    flag file. MusicEffects.qml presets replaced with new Nova curves (the
+    previous table matched upstream values). The Weather settings category was
+    removed from AuroraCatalog.js and SettingsHome.qml (Nova has no weather
+    back end; the editor tab mapping no longer uses index 1). Mechanical
+    rewiring otherwise. aurora-appearance.py reads the wallpaper folder from
+    settings v2 and publishes the wallpaper pointer file; Panel.open no
+    longer special-cases wallpaper (the registry handles it).
+    nova-update-check.py reads updates.source/channel from settings v2.
+    Parity fixes from the nested-session test (2026-12-12): HyprDispatch.qml
+    (new) sends shell dispatches through the hypr-compat translator because
+    Hyprland 0.57 with a Lua configuration rejects classic dispatch strings;
+    WindowIndex and the CR-017 launcher use it. WindowOverview takes workspace ids
+    from Hyprland (the removed Config singleton is gone). NetworkPopup maps
+    its panel argument to the first tab and calls the CR-030 back ends
+    (bluetooth_state.py, ethernet_state.py) instead of the removed scripts. aurora-appearance.py gains a
+    restore action (wallpaper at sign-in) with the nova-wallpaper wrapper.
+    test_quickshell_imports.py guards the Quickshell import rules.
+    assets/wallpapers/README.md no longer mentions a generator that is not shipped.
+    packages/README.md names the AUR packages accurately (quickshell and awww
+    are in the official repositories now).
+files:
+  - home/.config/hypr/scripts/quickshell/MenuTheme.qml
+  - home/.config/hypr/scripts/quickshell/CalendarService.qml
+  - home/.config/hypr/scripts/quickshell/premium/DesktopSettings.qml
+  - home/.config/hypr/scripts/desktop-settings.py
+  - home/.config/hypr/scripts/aurora-clipboard-watchers.py
+  - home/.config/hypr/scripts/toggle-dnd.sh
+  - home/.config/hypr/scripts/quickshell/music/MusicEffects.qml
+  - home/.config/hypr/scripts/quickshell/AuroraCatalog.js
+  - home/.config/hypr/scripts/quickshell/settings/SettingsHome.qml
+  - home/.config/hypr/scripts/aurora-appearance.py
+  - home/.config/hypr/scripts/nova-update-check.py
+  - home/.config/hypr/scripts/quickshell/premium/Panel.qml
+  - home/.config/hypr/scripts/quickshell/HyprDispatch.qml
+  - home/.config/hypr/scripts/quickshell/WindowIndex.qml
+  - home/.config/hypr/scripts/quickshell/premium/WindowOverview.qml
+  - home/.config/hypr/scripts/quickshell/premium/NetworkPopup.qml
+  - home/.local/bin/nova-wallpaper
+  - tests/nova-shell/test_quickshell_imports.py
+  - assets/wallpapers/README.md
+  - packages/README.md
+verification: pass
+sign_off:
+  maintainer: pending

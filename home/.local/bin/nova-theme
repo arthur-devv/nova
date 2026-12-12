@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""nova-theme: inspect Nova colour roles (CR-007)."""
+
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)),
+                                "..", "lib", "nova"))
+import novatheme  # noqa: E402
+
+USAGE = """usage: nova-theme roles [--high-contrast]
+       nova-theme check FILE
+       nova-theme contrast [--high-contrast]
+"""
+
+
+def usage_error():
+    sys.stderr.write(USAGE)
+    return 2
+
+
+def main(argv):
+    if not argv:
+        return usage_error()
+    command, rest = argv[0], argv[1:]
+    if command in ("roles", "contrast") and all(a == "--high-contrast" for a in rest) and len(rest) <= 1:
+        full = novatheme.resolve_full(high_contrast=bool(rest))
+        roles = full["roles"]
+        if command == "roles":
+            print(json.dumps({"roles": roles, "adjusted": full["adjusted"]}, indent=2))
+        else:
+            for name in novatheme.TEXT_ROLES:
+                ratio = novatheme.contrast_ratio(roles[name], roles["background"])
+                print("%s on background: %.2f" % (name, ratio))
+        return 0
+    if command == "check" and len(rest) == 1:
+        problems = novatheme.check_palette_file(rest[0])
+        if problems:
+            sys.stderr.write("\n".join(problems) + "\n")
+            return 1
+        print("ok")
+        return 0
+    return usage_error()
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

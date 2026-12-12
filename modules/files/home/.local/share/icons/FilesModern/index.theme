@@ -1,0 +1,40 @@
+[Icon Theme]
+Name=Files Modern
+Comment=Crisp vector icons for Files
+Inherits=Adwaita,AdwaitaLegacy,hicolor
+Directories=scalable/places,scalable/mimetypes,scalable/devices,scalable/apps,scalable/status
+
+[scalable/places]
+Size=128
+Type=Scalable
+MinSize=16
+MaxSize=512
+Context=Places
+
+[scalable/mimetypes]
+Size=128
+Type=Scalable
+MinSize=16
+MaxSize=512
+Context=MimeTypes
+
+[scalable/devices]
+Size=128
+Type=Scalable
+MinSize=16
+MaxSize=512
+Context=Devices
+
+[scalable/apps]
+Size=128
+Type=Scalable
+MinSize=16
+MaxSize=512
+Context=Applications
+
+[scalable/status]
+Size=128
+Type=Scalable
+MinSize=16
+MaxSize=512
+Context=Status

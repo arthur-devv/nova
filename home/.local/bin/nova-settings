@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""nova-settings: check, migrate and read Nova's settings file."""
+
+import argparse
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "lib", "nova"))
+import novasettings as ns  # noqa: E402
+
+
+def print_diagnostics(diags, stream):
+    for d in diags:
+        print(f"{d['level']}: {d['pointer'] or '/'}: {d['message']}", file=stream)
+
+
+def dump(obj):
+    return json.dumps(obj, indent=2, ensure_ascii=False) + "\n"
+
+
+def cmd_check(args):
+    path = args.file or ns.default_path()
+    diags = ns.check_file(path)
+    print_diagnostics(diags, sys.stdout)
+    if ns.has_errors(diags):
+        return 1
+    if not diags:
+        print("ok")
+    return 0
+
+
+def cmd_migrate(args):
+    settings, diags = ns.migrate(dry_run=args.dry_run)
+    print_diagnostics(diags, sys.stderr)
+    if ns.has_errors(diags):
+        return 1
+    if args.dry_run:
+        sys.stdout.write(dump(settings))
+    elif not any("already exists" in d["message"] for d in diags):
+        print(f"wrote {ns.default_path()}")
+    return 0
+
+
+def cmd_get(args):
+    settings, diags = ns.load()
+    print_diagnostics([d for d in diags if d["level"] == "error"], sys.stderr)
+    value = settings
+    for part in args.key.split("."):
+        if isinstance(value, dict) and part in value:
+            value = value[part]
+        elif isinstance(value, list) and part.isdigit() and int(part) < len(value):
+            value = value[int(part)]
+        else:
+            print(f"nova-settings: no such setting: {args.key}", file=sys.stderr)
+            return 1
+    print(value if isinstance(value, str) else json.dumps(value, ensure_ascii=False))
+    return 0
+
+
+def cmd_defaults(args):
+    # Nova's shipped default settings (key bindings, start-up), else the built-in skeleton.
+    shipped = os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "share", "nova", "default-settings.json")
+    try:
+        with open(shipped, encoding="utf-8") as fh:
+            doc = json.load(fh)
+        if ns.has_errors(ns.validate(doc)):
+            raise ValueError("invalid")
+    except (OSError, ValueError):
+        doc = ns.DEFAULTS
+    sys.stdout.write(dump(doc))
+    return 0
+
+
+def cmd_compile(args):
+    import novacompile as nc
+    lua_text, diags = nc.compile_file(args.settings or ns.default_path())
+    failed = ns.has_errors(diags)
+    if args.dry_run:
+        print_diagnostics(diags, sys.stderr)
+        sys.stdout.write(lua_text)
+        return 1 if failed else 0
+    if not nc.write(lua_text, args.output or nc.default_output_path(), diags):
+        failed = True
+    print_diagnostics(diags, sys.stderr)
+    return 1 if failed else 0
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="nova-settings", description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    p = sub.add_parser("check", help="validate a settings file")
+    p.add_argument("file", nargs="?")
+    p.set_defaults(func=cmd_check)
+    p = sub.add_parser("migrate", help="convert the v1 settings file")
+    p.add_argument("--dry-run", action="store_true")
+    p.set_defaults(func=cmd_migrate)
+    p = sub.add_parser("get", help="print one setting")
+    p.add_argument("key")
+    p.set_defaults(func=cmd_get)
+    p = sub.add_parser("defaults", help="print the default settings file")
+    p.set_defaults(func=cmd_defaults)
+    p = sub.add_parser("compile", help="compile the settings to Hyprland Lua")
+    p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--output")
+    p.add_argument("--settings")
+    p.set_defaults(func=cmd_compile)
+    args = parser.parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

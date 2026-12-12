@@ -1,0 +1,30 @@
+# Repository infrastructure written for the public history (not a replacement).
+id: CR-000
+component: repository infrastructure
+licence: MIT   # project licence (LICENSE)
+status: verified
+replaces:
+  paths: []
+spec:
+  file: none — maintainer-authored infrastructure
+implementation:
+  sessions:
+    - id: maintainer
+      tool: Claude Code (maintainer session, outside the clean room)
+files:
+  - README.md
+  - NOTICE.md
+  - docs/installation.md
+  - docs/security.md
+  - docs/provenance/README.md
+  - docs/provenance/originals.tsv
+  - docs/provenance/CR-000-infrastructure.yml
+  - scripts/check-provenance.py
+  - scripts/ci.sh
+  - tests/monitor-identity/tst_monitor_identity.qml
+  - .github/workflows/ci.yml
+verification:
+  guard: pass
+  provenance: pass
+sign_off:
+  maintainer: pending

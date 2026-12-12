@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""nova - command line for the Nova desktop shell.
+
+Usage:
+  nova panel open NAME [ARG]
+  nova panel toggle NAME [ARG]
+  nova panel close
+  nova panel back
+  nova panel active
+  nova reload
+  nova ping
+
+Exit codes: 0 success, 1 shell not running or call failed, 2 usage error.
+"""
+import os
+import re
+import subprocess
+import sys
+
+NAME_PATTERN = re.compile(r"[a-z][a-z0-9-]{0,31}")
+CONTROL = re.compile(r"[\x00-\x1f\x7f]")
+MAX_ARG = 256
+TIMEOUT_SECONDS = 3
+SHELL_FILE = ".config/hypr/scripts/quickshell/Shell.qml"
+
+
+class UsageError(Exception):
+    pass
+
+
+def usage_text():
+    return __doc__.split("Exit codes")[0].rstrip() + "\n"
+
+
+def check_name(name):
+    if not NAME_PATTERN.fullmatch(name):
+        raise UsageError("invalid panel name")
+
+
+def check_arg(arg):
+    if len(arg) > MAX_ARG:
+        raise UsageError("argument too long (at most %d characters)" % MAX_ARG)
+    if CONTROL.search(arg):
+        raise UsageError("argument contains control characters")
+
+
+def build_call(argv):
+    """Returns (target, function, args) for the IPC call, or raises UsageError."""
+    if not argv:
+        raise UsageError("missing command")
+    head, rest = argv[0], argv[1:]
+    if head == "ping" and not rest:
+        return "main", "ping", []
+    if head == "reload" and not rest:
+        return "main", "forceReload", []
+    if head == "panel" and rest:
+        action, rest = rest[0], rest[1:]
+        if action in ("open", "toggle"):
+            if not 1 <= len(rest) <= 2:
+                raise UsageError("usage: nova panel %s NAME [ARG]" % action)
+            check_name(rest[0])
+            arg = rest[1] if len(rest) == 2 else ""
+            check_arg(arg)
+            return "panels", action, [rest[0], arg]
+        if action in ("close", "back", "active") and not rest:
+            return "panels", action, []
+    raise UsageError("unknown command")
+
+
+def shell_path():
+    return os.path.join(os.path.expanduser("~"), SHELL_FILE)
+
+
+def run_call(target, function, args):
+    cmd = ["quickshell", "-p", shell_path(), "ipc", "call", target, function] + args
+    try:
+        done = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True,
+                              text=True, timeout=TIMEOUT_SECONDS)
+    except subprocess.TimeoutExpired:
+        sys.stderr.write("nova: the shell did not answer in time\n")
+        return 1
+    except OSError:
+        sys.stderr.write("nova: cannot run quickshell\n")
+        return 1
+    if done.returncode != 0:
+        sys.stderr.write("nova: shell not running or call failed\n")
+        return 1
+    sys.stdout.write(done.stdout)
+    return 0
+
+
+def main(argv):
+    if argv and argv[0] in ("-h", "--help", "help"):
+        sys.stdout.write(usage_text())
+        return 0
+    try:
+        target, function, args = build_call(argv)
+    except UsageError as err:
+        sys.stderr.write("nova: %s\n\n%s" % (err, usage_text()))
+        return 2
+    return run_call(target, function, args)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

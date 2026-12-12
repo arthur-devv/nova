@@ -1,0 +1,10 @@
+singleton UiPreferences 1.0 UiPreferences.qml
+singleton DesktopNavigation 1.0 DesktopNavigation.qml
+singleton AuroraTheme 1.0 AuroraTheme.qml
+singleton NovaStatus 1.0 NovaStatus.qml
+singleton NovaColors 1.0 NovaColors.qml
+singleton NovaScale 1.0 NovaScale.qml
+AuroraIcon 1.0 AuroraIcon.qml
+AuroraToolTip 1.0 AuroraToolTip.qml
+AuroraStyle 1.0 AuroraStyle.qml
+MenuTheme 1.0 MenuTheme.qml

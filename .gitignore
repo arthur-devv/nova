@@ -1,0 +1,60 @@
+# Defence in depth: nothing matching these may ever be committed, even by hand.
+
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*.gpg
+.netrc
+*cookie*
+**/quickshell-gcal/
+
+# Machine-specific and generated Nova files (created per machine by the installer)
+home/.config/hypr/settings.json
+home/.config/hypr/colors.conf
+home/.config/hypr/config/settings.conf
+home/.config/hypr/config/keybindings.conf
+home/.config/hypr/config/autostart.conf
+home/.config/hypr/config/env.conf
+home/.config/hypr/config/monitors.conf
+home/.config/hypr/config/aurora-appearance.conf
+home/.config/hypr/config/orbit-workspaces.conf
+home/.config/hypr/displays.json
+home/.config/hypr/scripts/quickshell/qs_colors.json
+home/.config/hypr/aurora-appearance.json
+home/.config/hypr/aurora-audio.json
+home/.config/hypr/aurora-control.json
+home/.config/hypr/aurora-screenshot.json
+home/.config/hypr/desktop-menu.json
+home/.config/hypr/aurora-profiles.json
+home/.config/hypr/launcher-favourites.ini
+home/.config/hypr/wallpaper-search.ini
+home/.config/hypr/system-monitor-cache.ini
+
+# Build output and caches
+__pycache__/
+*.py[cod]
+*.so
+*.o
+build/
+home/.local/lib/nova-character/nova-idle
+*.log
+*.tmp
+*.swp
+
+# Ad-hoc backups
+*.bak
+*.bak-*
+*.backup
+*.backup-*
+*.before-*
+*.orig
+*.rej
+**/quickshell-backup-*/
+
+# Private runtime data
+**/cliphist/

@@ -1,0 +1,5 @@
+# Desktop unlock: require the local account password without failed-attempt lockout.
+auth requisite pam_shells.so
+auth requisite pam_nologin.so
+auth required pam_unix.so
+auth required pam_env.so

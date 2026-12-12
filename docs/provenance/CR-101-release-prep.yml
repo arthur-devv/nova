@@ -1,0 +1,54 @@
+# Maintainer change for the public release (not a clean-room replacement).
+id: CR-101
+component: release preparation (version file, installer rework)
+licence: MIT   # project licence (LICENSE)
+status: verified
+replaces:
+  paths: []
+spec:
+  file: none — maintainer work on Nova's own release files
+implementation:
+  sessions:
+    - id: maintainer
+      tool: Claude Code (maintainer session, outside the clean room)
+  notes: >
+    VERSION holds the first public release candidate number. The installer
+    (scripts/nova_install.py, recorded in CR-100) was reworked for the Lua
+    configuration: settings v2 via nova-default-settings / nova-settings
+    migrate, nova-base and nova-settings compile run in a clean staged
+    environment, a stub load of hyprland.lua replaces the old conversion
+    check, and the service list names nova-status and nova-settings-watch.
+    README.md and docs/installation.md (CR-000) were rewritten for the release
+    candidate; docs/settings.md documents the settings file (format section
+    taken from Nova's own settings v2 specification). docs/screenshots are
+    captures of the isolated nested test session (Nova's own wallpaper and
+    UI only; no personal data, metadata stripped). LICENSE (MIT, holder named
+    by the owner), CONTRIBUTING.md and the 1.0.0-beta.1 release notes were
+    written for the public beta.
+    Ownership review (2026-12-12): all 307 SVGs compared path by path with
+    68,369 installed system icons and 45,658 icons from nine public icon sets
+    (no matches; only the documented FilesModern symlinks into Adwaita);
+    wallpaper PNGs verified as renders of their SVG sources; no fonts or
+    sounds shipped. The owner confirmed authorship of the Nova logo and mark,
+    the app icon and the Nova Character artwork. ROADMAP.md, SECURITY.md and
+    the GitHub issue templates were written for the public repository.
+files:
+  - home/.config/hypr/VERSION
+  - LICENSE
+  - CONTRIBUTING.md
+  - ROADMAP.md
+  - SECURITY.md
+  - .github/ISSUE_TEMPLATE/config.yml
+  - .github/ISSUE_TEMPLATE/bug_report.yml
+  - .github/ISSUE_TEMPLATE/feature_request.yml
+  - home/.config/hypr/CHANGELOG.md
+  - docs/screenshots/calendar.png
+  - docs/screenshots/desktop.png
+  - docs/screenshots/guide.png
+  - docs/screenshots/lock-screen.png
+  - docs/screenshots/notification.png
+  - docs/screenshots/settings.png
+  - docs/settings.md
+verification: pass
+sign_off:
+  maintainer: pending

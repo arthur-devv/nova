@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nova.invalid/schemas/settings-v2.json",
+  "title": "Nova settings, version 2",
+  "type": "object",
+  "properties": {
+    "version": { "const": 2 },
+    "general": {
+      "type": "object",
+      "properties": {
+        "workspaceCount": { "type": "integer", "minimum": 1, "maximum": 20 },
+        "showGuideAtStartup": { "type": "boolean" },
+        "showHelpButton": { "type": "boolean" }
+      }
+    },
+    "interface": {
+      "type": "object",
+      "properties": { "scale": { "type": "number", "minimum": 0.5, "maximum": 3.0 } }
+    },
+    "wallpaper": {
+      "type": "object",
+      "properties": { "folder": { "type": "string", "pattern": "^(/|~/)[^\\u0000]*$" } }
+    },
+    "keyboard": {
+      "type": "object",
+      "properties": {
+        "layouts": {
+          "type": "array", "minItems": 1, "maxItems": 8,
+          "items": { "type": "string", "pattern": "^[a-z]{2,8}(\\([a-z0-9_-]+\\))?$" }
+        },
+        "options": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z0-9_]+:[a-z0-9_]+$" }
+        }
+      }
+    },
+    "updates": {
+      "type": "object",
+      "properties": {
+        "source": { "type": "string" },
+        "channel": { "enum": ["stable", "testing"] }
+      }
+    },
+    "keybindings": {
+      "type": "object",
+      "properties": {
+        "mainModifier": { "enum": ["SUPER", "ALT", "CTRL"] },
+        "list": { "type": "array", "maxItems": 500, "items": { "$ref": "#/$defs/binding" } }
+      }
+    },
+    "startup": { "type": "array", "maxItems": 100, "items": { "$ref": "#/$defs/startupEntry" } },
+    "monitors": { "type": "array", "maxItems": 16, "items": { "$ref": "#/$defs/monitor" } },
+    "legacy": { "type": "object" }
+  },
+  "$defs": {
+    "binding": {
+      "type": "object",
+      "required": ["modifiers", "key", "action"],
+      "properties": {
+        "modifiers": {
+          "type": "array", "uniqueItems": true,
+          "items": { "enum": ["MAIN", "SUPER", "ALT", "CTRL", "SHIFT"] }
+        },
+        "key": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[^\\s]+$" },
+        "action": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "argument": { "type": "string", "maxLength": 1024, "pattern": "^[^\\n\\u0000]*$" },
+        "flags": {
+          "type": "array", "uniqueItems": true,
+          "items": { "enum": ["repeat", "locked", "release", "mouse", "nonConsuming"] }
+        }
+      }
+    },
+    "startupEntry": {
+      "type": "object",
+      "required": ["command"],
+      "properties": {
+        "command": { "type": "string", "minLength": 1, "maxLength": 4096, "pattern": "^[^\\n\\u0000]+$" },
+        "shell": { "type": "boolean" }
+      }
+    },
+    "monitor": {
+      "type": "object",
+      "required": ["match"],
+      "properties": {
+        "match": {
+          "type": "object",
+          "oneOf": [
+            { "required": ["name"], "not": { "required": ["description"] } },
+            { "required": ["description"], "not": { "required": ["name"] } }
+          ],
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "description": { "type": "string", "minLength": 1 }
+          }
+        },
+        "mode": {
+          "oneOf": [
+            { "const": "preferred" },
+            {
+              "type": "object",
+              "required": ["width", "height", "refresh"],
+              "properties": {
+                "width": { "type": "integer", "minimum": 1, "maximum": 16384 },
+                "height": { "type": "integer", "minimum": 1, "maximum": 16384 },
+                "refresh": { "type": "number", "minimum": 1, "maximum": 1000 }
+              }
+            }
+          ]
+        },
+        "position": {
+          "oneOf": [
+            { "const": "auto" },
+            {
+              "type": "object",
+              "required": ["x", "y"],
+              "properties": { "x": { "type": "integer" }, "y": { "type": "integer" } }
+            }
+          ]
+        },
+        "scale": { "type": "number", "minimum": 0.25, "maximum": 4 },
+        "transform": { "type": "integer", "minimum": 0, "maximum": 7 },
+        "enabled": { "type": "boolean" }
+      }
+    }
+  }
+}

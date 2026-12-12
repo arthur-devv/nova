@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""nova-lock: start Nova's lock screen (one instance per user).
+
+  nova-lock           start the locker unless one is running; exit 0 at once
+  nova-lock --wait    block until unlocked; exit with the locker's status
+  nova-lock --status  print "locked" or "unlocked"
+
+Single instance: the locker's supervisor holds an exclusive flock on a file in
+the Nova runtime folder for its whole life.  The lock file descriptor is
+inherited by the supervisor, so there is no gap between "check" and "hold".
+"""
+import fcntl
+import os
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "lib", "nova"))
+import novapaths  # noqa: E402
+
+LOCK_NAME = "locker.lock"
+PRIVACY_PARTS = ("quickshell", "notification-privacy")
+
+
+def shell_dir():
+    base = os.environ.get("XDG_CONFIG_HOME", "")
+    if not base.startswith("/"):
+        base = os.path.join(os.path.expanduser("~"), ".config")
+    return os.path.join(base, "hypr", "scripts", "quickshell")
+
+
+def open_lock_file():
+    folder = novapaths.runtime("lock")
+    fd = os.open(os.path.join(str(folder), LOCK_NAME), os.O_RDWR | os.O_CREAT | os.O_CLOEXEC, 0o600)
+    return fd
+
+
+def try_lock(fd):
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return True
+    except BlockingIOError:
+        return False
+
+
+def try_lock_settled(fd, attempts=10, pause=0.02):
+    """try_lock with a short retry.  `--status` probes by briefly taking the
+    lock; a start racing with a probe must not mistake it for a running locker
+    (that would leave the session unlocked)."""
+    for attempt in range(attempts):
+        if try_lock(fd):
+            return True
+        if attempt + 1 < attempts:
+            time.sleep(pause)
+    return False
+
+
+def write_privacy(value):
+    """Atomically replace the state file read by AuroraControl."""
+    runtime = os.environ["XDG_RUNTIME_DIR"]
+    folder = os.path.join(runtime, *PRIVACY_PARTS)
+    os.makedirs(os.path.dirname(folder), mode=0o700, exist_ok=True)
+    os.makedirs(folder, mode=0o700, exist_ok=True)
+    os.chmod(folder, 0o700)
+    handle, tmp = tempfile.mkstemp(prefix=".state.", dir=folder)
+    try:
+        with os.fdopen(handle, "w") as out:
+            out.write(value)
+        os.chmod(tmp, 0o600)
+        os.replace(tmp, os.path.join(folder, "state"))
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def run_locker(log_file=None):
+    """Run the locker and return its exit status (negative = killed by signal)."""
+    entry = os.path.join(shell_dir(), "LockMain.qml")
+    try:
+        write_privacy("1")
+    except OSError as exc:
+        print(f"nova-lock: cannot write privacy state: {exc}", file=sys.stderr)
+    try:
+        child = subprocess.Popen(["quickshell", "-p", entry], stdin=subprocess.DEVNULL,
+                                 stdout=log_file or subprocess.DEVNULL,
+                                 stderr=subprocess.STDOUT if log_file else subprocess.DEVNULL,
+                                 close_fds=True)
+    except OSError as exc:
+        print(f"nova-lock: cannot start quickshell: {exc}", file=sys.stderr)
+        return 127
+
+    def forward(signum, _frame):
+        child.send_signal(signum)
+
+    for sig in (signal.SIGTERM, signal.SIGHUP, signal.SIGINT):
+        signal.signal(sig, forward)
+    status = child.wait()
+    if status == 0:
+        try:
+            write_privacy("0")
+        except OSError:
+            pass
+    return status
+
+
+def open_log():
+    try:
+        folder = novapaths.logs("lock")
+        return open(os.path.join(str(folder), "locker.log"), "wb")
+    except (OSError, ValueError):
+        return None
+
+
+def detach():
+    """Fork into the background; returns True in the parent."""
+    if os.fork() != 0:
+        return True
+    os.setsid()
+    devnull = os.open(os.devnull, os.O_RDWR)
+    for target in (0, 1, 2):
+        os.dup2(devnull, target)
+    return False
+
+
+def main(argv):
+    options = argv[1:]
+    if len(options) > 1 or (options and options[0] not in ("--wait", "--status")):
+        print("usage: nova-lock [--wait|--status]", file=sys.stderr)
+        return 2
+    mode = options[0] if options else ""
+
+    if mode != "--status" and not os.environ.get("WAYLAND_DISPLAY"):
+        print("nova-lock: not in a Wayland session (WAYLAND_DISPLAY is not set)", file=sys.stderr)
+        return 1
+
+    try:
+        fd = open_lock_file()
+    except (OSError, novapaths.PathsError) as exc:
+        print(f"nova-lock: cannot use the runtime folder: {exc}", file=sys.stderr)
+        return 1
+
+    if mode == "--status":
+        if try_lock(fd):
+            print("unlocked")
+        else:
+            print("locked")
+        return 0
+
+    if not try_lock_settled(fd):          # a locker is already running
+        if mode == "--wait":
+            fcntl.flock(fd, fcntl.LOCK_EX)
+        return 0
+
+    if mode == "--wait":
+        status = run_locker(open_log())
+        return status if 0 <= status < 256 else 1
+
+    log_file = open_log()
+    if detach():
+        return 0
+    status = run_locker(log_file)
+    os._exit(status if 0 <= status < 256 else 1)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

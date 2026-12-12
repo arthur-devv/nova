@@ -1,0 +1,4 @@
+[ColorScheme]
+active_colors=${text}, ${surface0}, ${surface2}, ${surface1}, ${mantle}, ${surface0}, ${text}, ${red}, ${text}, ${crust}, ${base}, ${crust}, ${blue}, ${onAccent}, ${blue}, ${mauve}, ${mantle}, ${base}, ${surface0}, ${text}, ${subtext1}
+disabled_colors=${overlay0}, ${surface0}, ${surface2}, ${surface1}, ${mantle}, ${surface0}, ${overlay0}, ${red}, ${overlay0}, ${crust}, ${base}, ${crust}, ${surface1}, ${overlay0}, ${blue}, ${mauve}, ${mantle}, ${base}, ${surface0}, ${text}, ${overlay0}
+inactive_colors=${text}, ${surface0}, ${surface2}, ${surface1}, ${mantle}, ${surface0}, ${text}, ${red}, ${text}, ${crust}, ${base}, ${crust}, ${selection}, ${text}, ${blue}, ${mauve}, ${mantle}, ${base}, ${surface0}, ${text}, ${subtext1}

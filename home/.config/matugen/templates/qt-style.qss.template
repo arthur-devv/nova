@@ -1,0 +1,58 @@
+/* Nova Qt stylesheet; complements Fusion */
+* {
+    font-family: "${fontFamily}";
+}
+QMenu {
+    background-color: ${surface0};
+    border: 1px solid ${border};
+    border-radius: ${radiusControl}px;
+    padding: 4px;
+}
+QMenu::item {
+    padding: 6px 16px;
+    border-radius: ${radiusControl}px;
+}
+QMenu::item:selected {
+    background-color: ${selection};
+    color: ${text};
+}
+QToolTip {
+    background-color: ${surface0};
+    color: ${text};
+    border: 1px solid ${border};
+}
+QScrollBar:vertical {
+    width: 8px;
+    background: transparent;
+    margin: 0;
+}
+QScrollBar:horizontal {
+    height: 8px;
+    background: transparent;
+    margin: 0;
+}
+QScrollBar::handle:vertical, QScrollBar::handle:horizontal {
+    background: ${surface2};
+    border-radius: 4px;
+    min-height: 24px;
+    min-width: 24px;
+}
+QScrollBar::handle:vertical:hover, QScrollBar::handle:horizontal:hover {
+    background: ${overlay0};
+}
+QScrollBar::add-line, QScrollBar::sub-line {
+    width: 0;
+    height: 0;
+    border: none;
+    background: none;
+}
+QLineEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus {
+    border: 1px solid ${blue};
+}
+QPushButton {
+    border-radius: ${radiusControl}px;
+}
+QPushButton:default {
+    background-color: ${blue};
+    color: ${onAccent};
+}

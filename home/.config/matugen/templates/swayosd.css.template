@@ -1,0 +1,14 @@
+/* Aurora compact keyboard indicators. */
+window, window#osd { background: transparent; border: none; box-shadow: none; }
+window#osd #container, window#osd-container {
+ background-color: ${panel}; border: 1px solid ${border};
+ border-radius: 999px; padding: 12px 18px; margin: 12px;
+ min-width: 250px; box-shadow: 0 4px 12px rgba(0,0,0,${shadowOpacity});
+}
+progressbar { background: transparent; border: none; }
+trough { background-color: ${surface2}; border-radius: 99px; border: none; min-height: 10px; min-width: 180px; }
+progress { background-image: none; background-color: ${text}; border-radius: 99px; border: none; min-height: 10px; margin: 0; padding: 0; min-width: 0; }
+label { color: ${text}; font-family: "${fontFamily}"; font-weight: 600; font-size: 14px; margin: 0; }
+image { color: ${text}; -gtk-icon-style: symbolic; min-width: 24px; min-height: 24px; }
+progressbar:disabled, image:disabled { opacity: 0.5; }
+* { transition-duration: ${motionFast}ms; }

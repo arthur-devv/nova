@@ -1,0 +1,22 @@
+/* Files: fluid scrolling. Rows are recycled while scrolling, so the global
+   transition and Files' per-icon shadow would otherwise run on every cell. */
+.nautilus-list-view *, .nautilus-grid-view * { transition-duration: 0ms; }
+.nautilus-image { filter: none; }
+
+/* Files: Nova type scale, calmer rows and readable secondary text. */
+.nautilus-window .navigation-sidebar label { font-size: ${typeBody}px; }
+.nautilus-window headerbar label { font-size: ${typeBody}px; }
+.nautilus-list-view .nautilus-view-cell label, .nautilus-grid-view .nautilus-view-cell label { font-size: ${typeBody}px; }
+.nautilus-list-view .nautilus-view-cell label.dim-label, .nautilus-grid-view .nautilus-view-cell label.dim-label { font-size: ${typeDetail}px; color: ${subtext0}; opacity: 1; }
+.nautilus-list-view columnview > header button label { font-size: ${typeDetail}px; color: ${subtext0}; }
+.nautilus-list-view columnview > listview { border-spacing: ${spaceUnit}px; padding-top: ${spaceSmall}px; }
+.nautilus-list-view columnview > listview > row { border-radius: ${radiusControl}px; }
+.nautilus-list-view columnview > listview > row:hover:not(:selected) { background-color: ${base}; }
+.nautilus-list-view columnview > listview > row:selected, .nautilus-grid-view gridview > child:selected { background-color: ${selection}; color: ${text}; }
+.nautilus-window .floating-bar { background-color: ${surface0}; border-radius: ${radiusControl}px; box-shadow: none; }
+
+/* Files: show Recent above Home. The order is fixed in Nautilus, so the first
+   two rows trade places visually; clicks follow, keyboard order does not.
+   The distance is one sidebar row and must change with row height. */
+.nautilus-window .navigation-sidebar row:nth-child(1) { transform: translateY(50px); }
+.nautilus-window .navigation-sidebar row:nth-child(2) { transform: translateY(-50px); }

@@ -1,0 +1,286 @@
+{
+  "uiScale": 1.25,
+  "openGuideAtStartup": false,
+  "topbarHelpIcon": false,
+  "workspaceCount": 8,
+  "wallpaperDir": "@HOME@/Pictures/Walls",
+  "language": "us,de",
+  "kbOptions": "grp:alt_shift_toggle,caps:escape",
+  "updateSource": "https://updates.nova.invalid/feed",
+  "updateChannel": "testing",
+  "monitors": [
+    {
+      "name": "DP-1",
+      "description": "Example Corp 27in ABC123",
+      "resW": 2560,
+      "resH": 1440,
+      "rate": 143.97,
+      "x": 0,
+      "y": 0,
+      "scale": 1,
+      "transform": 0
+    },
+    {
+      "name": "HDMI-A-1",
+      "description": "",
+      "resW": 1920,
+      "resH": 1080,
+      "rate": 60,
+      "x": 2560,
+      "y": 0,
+      "scale": 1.5,
+      "transform": 1
+    },
+    {
+      "name": "eDP-1",
+      "description": "",
+      "resW": 0,
+      "resH": 0,
+      "rate": 0,
+      "x": 0,
+      "y": 1440,
+      "scale": 2,
+      "transform": 0
+    }
+  ],
+  "keybinds": [
+    {
+      "type": "bind",
+      "mods": "$mainMod",
+      "key": "Return",
+      "dispatcher": "exec",
+      "command": "kitty"
+    },
+    {
+      "type": "bind",
+      "mods": "$MAINMOD SHIFT",
+      "key": "Q",
+      "dispatcher": "killactive",
+      "command": ""
+    },
+    {
+      "type": "bind",
+      "mods": "SUPER+ALT",
+      "key": "L",
+      "dispatcher": "exec",
+      "command": "hyprlock"
+    },
+    {
+      "type": "bind",
+      "mods": "super alt",
+      "key": "T",
+      "dispatcher": "exec",
+      "command": "foot"
+    },
+    {
+      "type": "bind",
+      "mods": "CONTROL ALT",
+      "key": "Delete",
+      "dispatcher": "exit",
+      "command": ""
+    },
+    {
+      "type": "bind",
+      "mods": "ctrl+shift",
+      "key": "Escape",
+      "dispatcher": "exec",
+      "command": "btop"
+    },
+    {
+      "type": "bind",
+      "mods": "MOD4",
+      "key": "D",
+      "dispatcher": "exec",
+      "command": "launcher"
+    },
+    {
+      "type": "bind",
+      "mods": "WIN SHIFT",
+      "key": "D",
+      "dispatcher": "togglefloating",
+      "command": ""
+    },
+    {
+      "type": "bind",
+      "mods": "LOGO",
+      "key": "E",
+      "dispatcher": "exec",
+      "command": "files"
+    },
+    {
+      "type": "bind",
+      "mods": "SHIFT_L",
+      "key": "F1",
+      "dispatcher": "exec",
+      "command": "help"
+    },
+    {
+      "type": "bind",
+      "mods": "SUPER_R",
+      "key": "F2",
+      "dispatcher": "fullscreen",
+      "command": "1"
+    },
+    {
+      "type": "bind",
+      "mods": "Alt_L+Control_R",
+      "key": "F3",
+      "dispatcher": "exec",
+      "command": "x"
+    },
+    {
+      "type": "bind",
+      "mods": "",
+      "key": "Print",
+      "dispatcher": "exec",
+      "command": "screenshot"
+    },
+    {
+      "type": "binde",
+      "mods": "$mainMod",
+      "key": "equal",
+      "dispatcher": "resizeactive",
+      "command": "10 0"
+    },
+    {
+      "type": "binde",
+      "mods": "",
+      "key": "XF86AudioRaiseVolume",
+      "dispatcher": "exec",
+      "command": "vol up"
+    },
+    {
+      "type": "bindl",
+      "mods": "",
+      "key": "XF86AudioMute",
+      "dispatcher": "exec",
+      "command": "vol mute"
+    },
+    {
+      "type": "bindr",
+      "mods": "SUPER",
+      "key": "Super_L",
+      "dispatcher": "exec",
+      "command": "menu"
+    },
+    {
+      "type": "bindm",
+      "mods": "$mainMod",
+      "key": "mouse:272",
+      "dispatcher": "movewindow",
+      "command": ""
+    },
+    {
+      "type": "bindm",
+      "mods": "$mainMod",
+      "key": "mouse:273",
+      "dispatcher": "resizewindow",
+      "command": ""
+    },
+    {
+      "type": "bindn",
+      "mods": "",
+      "key": "code:10",
+      "dispatcher": "exec",
+      "command": "noop"
+    },
+    {
+      "type": "bindel",
+      "mods": "",
+      "key": "XF86MonBrightnessUp",
+      "dispatcher": "exec",
+      "command": "bright up"
+    },
+    {
+      "type": "bindle",
+      "mods": "",
+      "key": "XF86MonBrightnessDown",
+      "dispatcher": "exec",
+      "command": "bright down"
+    },
+    {
+      "type": "bindlr",
+      "mods": "SUPER",
+      "key": "F9",
+      "dispatcher": "exec",
+      "command": "lr"
+    },
+    {
+      "type": "bindmn",
+      "mods": "ALT",
+      "key": "mouse:274",
+      "dispatcher": "movewindow",
+      "command": ""
+    },
+    {
+      "type": "bind",
+      "mods": "$mainMod",
+      "key": "1",
+      "dispatcher": "workspace",
+      "command": "1"
+    },
+    {
+      "type": "bind",
+      "mods": "$mainMod",
+      "key": "2",
+      "dispatcher": "workspace",
+      "command": "2"
+    },
+    {
+      "type": "bind",
+      "mods": "$mainMod",
+      "key": "3",
+      "dispatcher": "workspace",
+      "command": "3"
+    },
+    {
+      "type": "bind",
+      "mods": "$mainMod",
+      "key": "4",
+      "dispatcher": "workspace",
+      "command": "4"
+    },
+    {
+      "type": "bind",
+      "mods": "$mainMod",
+      "key": "5",
+      "dispatcher": "workspace",
+      "command": "5"
+    },
+    {
+      "type": "bind",
+      "mods": "$mainMod",
+      "key": "1",
+      "dispatcher": "workspace",
+      "command": "1x"
+    },
+    {
+      "type": "bind",
+      "mods": "$mainMod SHIFT",
+      "key": "1",
+      "dispatcher": "movetoworkspace",
+      "command": "1"
+    }
+  ],
+  "startup": [
+    {
+      "command": "waybar & disown"
+    },
+    {
+      "command": "nm-applet --indicator"
+    },
+    {
+      "command": "sh -c 'sleep 2; notify-send hi' && true"
+    },
+    {
+      "command": "FOO=bar app --opt \"a b\" | cat"
+    },
+    {
+      "command": "swayidle -w; echo done > /dev/null"
+    }
+  ],
+  "apiToken": "s3cret-token-value",
+  "extraNote": {
+    "a": 1
+  }
+}

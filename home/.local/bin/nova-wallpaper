@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# nova-wallpaper restore: show the saved wallpaper again (run at login).
+set -euo pipefail
+case "${1:-}" in
+  restore) exec python3 "$HOME/.config/hypr/scripts/aurora-appearance.py" restore ;;
+  *) echo "usage: nova-wallpaper restore" >&2; exit 2 ;;
+esac

@@ -1,0 +1,1 @@
+{"KDE-KIO-Protocols":{"filesrecent":{"Class":":local","Icon":"document-open-recent","input":"none","output":"filesystem","reading":true,"writing":false,"deleting":false,"moving":false,"linking":false,"makedir":false,"copyFromFile":false,"copyToFile":false,"maxInstances":1,"maxInstancesPerHost":1,"protocol":"filesrecent","listing":["Name","Type","Size","Date","Access","Link"]}}}

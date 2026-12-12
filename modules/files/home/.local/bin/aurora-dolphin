@@ -1,0 +1,6 @@
+#!/bin/sh
+# The Files appearance profile applies only to this file manager.
+systemctl --user start --no-block files-recents.service >/dev/null 2>&1
+python3 "$HOME/.local/share/dolphin/files-title.py" >/dev/null 2>&1 &
+systemctl --user start --no-block files-sidebar.service >/dev/null 2>&1
+exec env QT_PLUGIN_PATH="$HOME/.local/lib/files/plugins${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}" XDG_CONFIG_HOME="$HOME/.config/files-appearance" XDG_CONFIG_DIRS="$HOME/.config:/etc/xdg" QT_QPA_PLATFORMTHEME=qt6ct /usr/bin/dolphin --desktopfile org.kde.dolphin --qwindowtitle Files "$@"

@@ -1,0 +1,24 @@
+/* Aurora chrome; application content retains its own widget semantics. */
+headerbar { background-image: none; background-color: @headerbar_bg_color; border-bottom: 1px solid @borders; box-shadow: none; }
+popover > contents { background-image: none; background-color: @popover_bg_color; border: 1px solid @borders; border-radius: ${radiusCard}px; }
+button.text-button:not(.flat):not(.suggested-action):not(.destructive-action) {
+ background-image: none; background-color: @card_bg_color; border-radius: ${radiusControl}px; border-color: @borders; box-shadow: none;
+}
+button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):hover { background-image: none; background-color: ${surface1}; }
+button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):active { background-color: ${selection}; }
+button:focus-visible, entry:focus-visible { outline-color: ${sapphire}; outline-width: 2px; outline-offset: 2px; }
+button.text-button:disabled { background-image: none; box-shadow: none; color: ${subtext1}; }
+* { transition-duration: ${motionFast}ms; }
+
+/* Files: neutral surfaces and compact rounded navigation. */
+.nautilus-window headerbar { background-color: ${base}; padding: 6px; }
+.nautilus-window .navigation-sidebar { background-color: ${mantle}; }
+.nautilus-window .navigation-sidebar row { border-radius: 10px; margin: 2px 8px; padding: 5px 8px; }
+.nautilus-window .navigation-sidebar row:hover { background-color: ${surface0}; }
+.nautilus-window .navigation-sidebar row:selected { background-color: ${surface1}; color: ${text}; }
+.nautilus-window .navigation-sidebar row image { margin-right: 6px; }
+.nautilus-window headerbar button { border-radius: 10px; min-width: 28px; min-height: 28px; }
+.nautilus-window headerbar button:hover { background-color: ${surface0}; }
+.nautilus-window gridview child { border-radius: 12px; padding: 6px; margin: 3px; }
+.nautilus-window gridview child:selected, .nautilus-window columnview row:selected { background-color: ${surface1}; color: ${text}; }
+.nautilus-window entry { border-radius: 10px; }

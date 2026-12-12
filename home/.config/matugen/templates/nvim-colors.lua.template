@@ -1,0 +1,43 @@
+-- Nova fixed colours for Neovim (generated from aurora-theme.json; no placeholders)
+local c = {
+  base = "#23262e",
+  mantle = "#1b1e25",
+  crust = "#16181e",
+  text = "#eef0f6",
+  subtext0 = "#c2c7d3",
+  subtext1 = "#9fa6b5",
+  surface0 = "#2c3039",
+  surface1 = "#353a45",
+  surface2 = "#454b59",
+  overlay0 = "#aab0c0",
+  overlay1 = "#c2c6d2",
+  overlay2 = "#d6dae6",
+  blue = "#9db2e0",
+  sapphire = "#c9d6f5",
+  peach = "#d9b088",
+  green = "#7fc9a6",
+  red = "#e08f9b",
+  mauve = "#b4a0e0",
+  pink = "#c0a4c4",
+  yellow = "#dcb674",
+  maroon = "#cf8a96",
+  teal = "#84bfc4",
+}
+
+if vim and vim.api and vim.api.nvim_set_hl then
+  local set = function(name, spec) vim.api.nvim_set_hl(0, name, spec) end
+  set("Normal", { fg = c.text, bg = c.base })
+  set("NormalFloat", { fg = c.text, bg = c.surface0 })
+  set("FloatBorder", { fg = c.surface2, bg = c.surface0 })
+  set("CursorLine", { bg = c.mantle })
+  set("Visual", { bg = c.surface1 })
+  set("Search", { fg = c.crust, bg = c.yellow })
+  set("LineNr", { fg = c.overlay0 })
+  set("CursorLineNr", { fg = c.blue })
+  set("StatusLine", { fg = c.text, bg = c.mantle })
+  set("StatusLineNC", { fg = c.subtext1, bg = c.mantle })
+  set("Pmenu", { fg = c.text, bg = c.surface0 })
+  set("PmenuSel", { fg = c.crust, bg = c.blue })
+end
+
+return c

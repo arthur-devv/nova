@@ -1,0 +1,520 @@
+# path	sha256	class	review — files carried over from the private Nova repository after review (M0b).
+# Symlinks are hashed by target string. Any later change moves a file to a CR-*.yml record.
+.gitattributes	87d993e0b9a4a58ae53646329ce81086697326ef52f162dc55600647451f722c	original	M0b: hash, similarity, guard and history review passed
+.gitignore	0da5fde641684c0d91c363bf16de2be9787c73ca3dd3a30b8c0cd93670112d94	original-edited	M0b: original Nova file; removed references to excluded files and private docs
+assets/icon.svg	1b3ed6785285f67a0eedbc7015db061ed264dd7c5397bc8d9e440492677eb810	original	M0b: hash, similarity, guard and history review passed
+assets/wallpapers/nova-blue-3840x2160.png	08a68d2ff84ab389782af7e158543637bb79540ed7544343cfea9643c40b2a4a	original	M0b: hash, similarity, guard and history review passed
+assets/wallpapers/nova-blue-plain-3840x2160.png	926ddf3c0658290e3b638d89ca4b3c5609bf10abbe8129b9b8074de71f1aa830	original	M0b: hash, similarity, guard and history review passed
+assets/wallpapers/nova-blue-plain.svg	2c968032010212c9abb7b82fede1789449ca18063eaf60eaa116b94005ab6085	original	M0b: hash, similarity, guard and history review passed
+assets/wallpapers/nova-blue.svg	83a3f9c658970a4ceee1e2890b3121ed8f4989af7a284799d50477c809832679	original	M0b: hash, similarity, guard and history review passed
+assets/wallpapers/nova-charcoal-plain-3840x2160.png	d88f455c14fdaa9c9e167bba48aeedb00f551e8a267cf689e4e2a63fb6ec6a87	original	M0b: hash, similarity, guard and history review passed
+assets/wallpapers/nova-charcoal-plain.svg	d38f6347e4adda743b54108c66f72feb8f4949b5550eda6a639fa6151b03da1a	original	M0b: hash, similarity, guard and history review passed
+assets/wallpapers/nova-shards-3840x2160.png	617a0129500ee484a543ec95bf00413411d3bc2f8231db12dcad60e289d81f12	original	M0b: hash, similarity, guard and history review passed
+assets/wallpapers/nova-shards.svg	5ad9b336e64e6ecdbe2e66ac151902fe6f8f39eefa8cb38d8f61d85c6e15bdeb	original	M0b: hash, similarity, guard and history review passed
+defaults/README.md	7a37a3cf66949748b47495f0ad28c368093dae9d50e1c1389760c8dfe8c34086	original	M0b: hash, similarity, guard and history review passed
+defaults/hypr/aurora-appearance.json	3519b78e2b4fa86a0a30274b2d8ecf5d08621e2ec6289229a26bb3bbc38d0c5b	original	M0b: hash, similarity, guard and history review passed
+defaults/hypr/aurora-profiles.json	045582878a93facf28c64ccb27bae5ef8a705185cc5f25e6e47a3cfb3e7ef8e4	original	M0b: hash, similarity, guard and history review passed
+defaults/hypr/desktop-menu.json	da43aab93c3dfca8fb11149d7b8cac9565e2f76da3e67faa7ad2115886b3cb63	original	M0b: hash, similarity, guard and history review passed
+home/.config/gtk-3.0/gtk.css	6260336d72b0d2cf8fa419117a44b553f22fb7227778ac4375532288edd341fc	original	M0b: hash, similarity, guard and history review passed
+home/.config/gtk-4.0/gtk.css	6260336d72b0d2cf8fa419117a44b553f22fb7227778ac4375532288edd341fc	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/config/adhd-setup.conf	7677e90c7b8b482ffb2f9dbea198d048e569bd7ce76aa0014f9842e3025dac1e	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/config/cursor.conf	25096a9e784187a8b27365e38d31130f512457ea1cda4b36d7fa1f35571ff8af	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/config/floating-bounds.lua	198b59a4de2337cb9bde45f25bb7204b9abdb984de4aad6458174c3caaf2ccdb	original	M0b: hash, similarity, guard and history review passed
+profiles/gaming/home/.config/hypr/profile.d/10-gaming-workspace.lua	0c585687e981566796798cc87cbfaa269ece0f979de0c140399d37e5cf8e79c5	original	M0b: hash, similarity, guard and history review passed; moved unchanged into the optional gaming profile (CR-100)
+home/.config/hypr/config/nova-floating-bounds/bounds.cpp	110aaf1e92d63cb836175493a81fd66ebfaf3a5479f8882a06d7df9e8d26622c	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/config/nova-workspace-swipe/swipe.cpp	9e9cee471e5a051f1786209ed78a428178311ef1599dccdd621732a2d3dbb412	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/config/workspace-swipe.lua	794fb0b2ba05096bdd0faa457fe8ac701bebd67ac3d01993a71316ce7743a2ae	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/nova-logo-for-light.png	3de020c5b1bcc0438feb16ac40f1a2dd888e1f4c3e6ffdb216ea807db5d4da36	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/nova-logo-for-light.svg	f20cfa2c5330046954cc40cc591c43f235118344e37fd9df12a1eaba4cf1e604	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/nova-logo-on-dark.png	986e32a1f2698a18c4177674efece3867aaf2906186a0d07f5a410f92d4b35b3	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/nova-logo-on-dark.svg	7e05e2f6ff24b714fb95ad3e9c8b16d89a7ec3aa5553daa381825794e5939f70	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/nova-logo.png	1f00e769d9b6d1bef1949da1df436e9de6798fab34ce9eb0d2f946409d6aa589	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/nova-logo.svg	7749bd20af34a821765b3502ab2a696129a8235488ea291f3bfce08935ff4d29	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/nova-mark-for-light.png	9b36bd073d79ad46122a8b7c36c5ceccee822b1f1c53f271f4290d71adcd957d	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/nova-mark-for-light.svg	dac65b4cd87155323e79e2da6f2fde736109b1870f96a4092175b56d08f92619	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/nova-mark.png	9dae32e86dc21b7c86defcad5c2515cac03397255b16214ed136fc01c9099342	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/nova-mark.svg	422cbbf40e96ebac23ad0678457749cd1df5de260bc84009b71396c7db31a72b	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/aurora-appearance.py	01c3e5e2f8939f28de492a2fe6b131346748b80d9457366b9fa5b713363f2fba	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/aurora-clipboard-watchers.py	76581552fed227d6cd06d5c6d562b8547ef9aa09c7e74e0818ef0235075d2f75	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/aurora-clipboard.py	f352f5aed8dc6ac33868e371b1fc953b0997f1715a294fce1bacea994a223a77	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/aurora-command.py	932ec078528af690465dbff0f1de47f8626cb2f844cbc5e0b9d46e3be5865c27	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/aurora-control.py	d72ead276415a47ab15caa875a7621f64b748e6bcfc70c04862dfce903e67076	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/aurora-displays.py	25cfaee122058bd5ffdfe3eda775017e02eb92f47097aec5e7ccddcd39fa175f	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/aurora-files-actions.py	5bd57c5c4f83e4c790b2ef1a741a68c0cdce0c176180dd6a2e37ebdba1b6b249	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/aurora-integrations.py	8a8e922e2aab2c4e025d53c2e024339236a1e4476204f0a081ee9fc87dcdbee7	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/aurora-layouts.py	6ff925ec1d1c29e00ac56aea967c5e1413338e5227c7eb204768775b8624e444	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/aurora-media-output.py	7139054d4e8529e9a587bedd02054b463c181b47aa45ce3919563bb92756cf81	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/aurora-overview.py	4f4c88cdb6871ebf2661ffd935e7a7828cd871a59e0b1bac2964de3abb539d16	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/aurora-reading.py	2430bb76010648f5bd2b949be423c21d7f3476f462dbd4df0f0b7f9ddcb922c0	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/aurora-screenshot.py	f148fb98f758d56cfcce4834aaae05f17c455b9c36f0b6712a8c1b6bb2f32c71	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/aurora-sessions.py	4ade8164d77b38e3617bf77b3de88b5e95f7e8701629b3aa2a844be3bb351708	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/aurora-thumbnail.py	9986b64062265cc209af537a4f3d83cdf7ef8fe10bf64e06b074be842b481894	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/aurora.py	aaa210d65724de174ddb48cc59c4cac26b87f052324c3320d821d56230a810b6	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/aurora18lib.py	4055ee67e0e404524fe784c5deba38360999a452278915459eb7dcffced1ff8b	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/aurora_theme.py	7ce87ef637d54a4c858c5ed4698fbbec1e6e3c6abf6dd23c7de4a2f3af729af3	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/desktop-settings.py	4cba32c9485545fe9f78ecf4f437b141ec5d4fd7aafec2295099aa72629112d5	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/focus-mode.sh	f1b5df08bdb35e9bc793032828c25927c5dd0ee615727d133590490ccedcce7e	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/hypr-compat/hyprctl	6570097ec493d3e87485457d591da0d566cf16c6b9c5d167c25f2831e4490140	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/main-monitor.sh	b4a902c0a1db6a534d0c931c2aa5f128d4c334c76758307ac0a9de2043f1140d	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/nova-update-check.py	0543b8802bafd72becc3f7f4994fdc5409cbab2862d36bd46deb32bd5e6df4e3	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/now-task.sh	168be0b97bfa066b4539c0eadbc72f2dcdce3691cbbc87a346faf60b9b850d81	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/qs_bar.sh	f1d8053ae90daee79ff6ff433d7d97e6587c61f8c860d8c13a05b2980aed2840	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/AppIndex.qml	cd57ceb9aa1ccd16f31aaed19c9fd418719f61783e2ebbc174eae2f2aa5fcb0b	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/AudioService.qml	b9a5a3138a8e83189a7c1617202b09e897ac3dce3b6c9ebf8fb6b62331d54f5c	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/AuroraCatalog.js	56aa907cce334da15924d61e87f0cd715163203d88946659cc93406a579853ff	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/AuroraComboBox.qml	16fcbd6e69207ebf3deca6d3ab631611a7ee52e195220dd1af52b98ba39c8ea2	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/AuroraControl.qml	f9e2aa68610e6edd90b32f22438cb83c716df1c27ab3bf5b2beaf3f7c02ec919	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/AuroraDock.qml	f4f4b4e8450d470b0b90e467e522b63cebb39dc8cdf79d4c54e43f2c561fe4ec	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/AuroraFeedback.qml	31153924f6fc752eb9c54c5259d9d46a9bd0acb957b12aed6c5c6e49d1aa49af	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/AuroraIcon.qml	af270f13930035b4da3cd440a7f6f40244f406c7592ba373db7f0b407b73fad4	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/AuroraMark.svg	e934c6782ae508ac80b0da20a09a954b7011b910e07499a964549801757b1e94	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/AuroraMarkBar.svg	e934c6782ae508ac80b0da20a09a954b7011b910e07499a964549801757b1e94	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/AuroraMenu.qml	34db5665d9c3fe769d1abbdf731dc876bdafb2e39a4ef0e8ddc06c19d35e626a	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/AuroraMenuItem.qml	fdf69474217d972d318092c30000b0ceb5b6be31d72c80e522c71dba2686647b	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/AuroraSlider.qml	fe8cdcba9de175aa97467c26d9dcee886e745919a9c7d94e19feb541e2655324	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/AuroraStyle.qml	c0440cc3f2a5d44d583c54e3733421caa35fef32fa1ac04152c64452f973b470	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/AuroraTextField.qml	119bf745839880a2440c25b5d21040adcf911389f5479986755f83a3ed034673	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/AuroraTheme.qml	c2550fc2e476d9040a78e884b36f2d6fffe49d667afd533c51907a17f777c122	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/AuroraToolTip.qml	eead05ed97465229a755e8080731a56bb7b26e411c92040984c91b5de905a980	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/BarDisplay.qml	8c5d27ff1d7aea4571c0291e1655fe5e58b1fbd542b82b9d32c90c46edcaa5e2	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/BarHealth.qml	27b3dc778bb352f8dea960b6a5cee791743b288bf025e3dcd3e7e82e0f4a9ac7	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/BarStatusIcon.qml	14fb5e368112f4ae7e9b1727ba4037982e759dcc9b6a97132eb92f9c67d44f82	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/BarTooltip.qml	7d49c6c833d4e621ce9c55930814e1524aa8872b76958d48e1b6e8bdd9dc1b49	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/BluetoothAudio.qml	c8ddac5e5bf41fc504edfde1e891c4803abc3b972af574491a40a997b6718c4c	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/CalendarService.qml	ef87c5255792cc7a065d0d599831088be91e79248bbf7739d8cbabcf0cfc3fd8	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/CharacterStore.qml	310f8a42c1cd8cd07dab8b8b6b619cf8f3d485c6621784a0230301b589107574	original-edited	M0b: original Nova file; default character name made neutral
+home/.config/hypr/scripts/quickshell/ControllerService.qml	9cf116adc38217708077784e16fbee2bfe8d38ab79a1f8da4ed93573c997d1bf	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/DesktopNavigation.qml	da1376716e8c2541d1011edd66801f1cb581fcba4c3fe425adb280cffe256105	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/KeepAwake.qml	f3926359e9bd91dd855592560c08addb84821a846f59293154692bdfd2b7222d	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/MediaService.qml	31a8cfc739c3b32fc0c3a14c16cc06e4d87a11d691323673f5ebf329385093cd	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/MenuScrollBar.qml	53b08b507bbd00ad7585b48e07211b635e53955935b2a6b68134d248577fd585	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/MenuTheme.qml	d86494ade9851dcb94a1c29231e6d3613bee9a6fc44882e0a3effb8c90e8821b	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/MonitorIdentity.js	49ff0512f1884a6be93d7fbd8d65303cbcdd11d9e3c884ee6fd69ea1abc87a1d	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/NotificationActions.js	67e39aadf6eda081dac4a643f18a5e8c7338a16d0669de7da13396cafe039d70	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/NotificationHistory.qml	54a14867545cdd05486e1194918391e9fca0d844affbb060d8b643b64d944075	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/ScreenMode.qml	ba258fbe535e8f60537d41732e623e2e9217eb9cfc95ffb56be46a18d4b67e8c	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/UiPreferences.qml	daf6aefdc6238612f4eed29aba4bdd3bb2bacd900623dd39e0d2119efae9bcfb	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/VolumeWheel.qml	b6bc0c18d8a39e4945675977cd47b5e5431045266d5761666e615aebec496e3d	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/WorkspaceFollow.qml	8b9c07d96e8428787ee269218d8805a0d924e9d8eeed96ae3f8f097d4e839bdf	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/WorkspaceStrip.qml	98e060fd57f2463b7dae8c2ba5c2ac87d9878c5ffe34af4f5022219a0150bb01	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/applauncher/LauncherSearch.js	50ae5501d679bae01c29881471653d1b2e8b32d911c3558e9dd4ff100a6c895e	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/aurora-theme.json	e078b2d8516c771918c74e4e5d7c3dc738a39d757696531fd93d9d2d94f82394	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/calendar/Agenda.qml	b0a20966e7607225c85d61dad835f46939a3f5e25ad24106637e0cce7b02a92a	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/calendar/DayAgenda.js	530a580a19db227837fa3b576423d9af3a62a345656df04e71793fd12af5de9b	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/calendar/gcal.py	fd8f7716243c88b7c128f82076d04839242ff9dbd22363c62c0ea6dfad80cfab	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/calendar/google_calendar.py	19542ad27f0253f4fb800918a3066b8c0360ef6ba54898f5836adda27611a10f	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/character/CharacterAvatar.qml	046e35b7d4471581551b13aa4e8354edc199f20f8b5e935ecb4cda55ac3af70b	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/character/CharacterBar.qml	4d7c3ce6e511cb8573766fee02c53f011328d5a27dd9100186ef99c88fcd8605	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/character/CharacterDashboard.qml	7e32a57214bd112d8adcbda4775635d5039211ac8972adedd8cf24284954e339	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/character/CharacterGeometry.js	bcb37bb0cc51f411378e2b2a7ea8e881b7b7153680495a69d37c5595fc3560ed	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/character/CharacterPopover.qml	0bcb4a8699f123046b9f3ebc12cd8df1d998636d6c1607f3c1766530f0db38a8	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/character/CharacterPreferences.qml	3aa4d438bb5bd61f9fc9016200a777ecfe222018ae11307e735a49c18a5b758d	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/character/CharacterQuick.qml	d0a0445d88d637c67ffc944d11b7ed42f203257bcc4e6d1a7d5ea89e5f638fbf	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/character/CharacterSettings.qml	ecc0884d48efbad214b78dea64e7ee301e72cc821f36557c988f24d5de8c3468	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/character/NovaText.qml	6e5cc1f2d775e06d78c21533ae0cfdc8f7c3e32ad6fb77f7f63275e9b38256ea	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/character/ProgressCard.qml	242c41b3810da3985f066b1bf21921c842f11e68bedb44139c3ebe81c9851178	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/character/assets/body.svg	cc9787f9caa176dccc82880ffc78b6e1affc6698fc834007751ef3586abd6e60	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/character/assets/builder.svg	6c2ed91fb20031a498e278f11e4e41dbdd68a985e20d7092faeacd21045d46b2	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/character/assets/career.svg	f841d8fac5cca24c132aa2cf907beaf7ad42e61a9fab596c6174efe6337d5a2e	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/character/assets/character.svg	3ed768e57c28df7d38087f136067370b2a5cecfd59250ac5889bc47b785f00b6	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/character/assets/explorer.svg	ba29e982b2692752919437b74f8ef0afa91d8c2e63e9acf19c0788bf33ca9d6d	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/character/assets/life.svg	1bd18e81b1d0cc6d70f753257d445a752d9af30628d98a3782a58013f3f71675	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/character/assets/maker.svg	2b050a1c20db8485e931d166a763fc81296c97a2b14a724ac63d48c903bf8e98	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/character/assets/mind.svg	7681fc3bd2e3c899381953e54e5274ac09a2c959dbc023aae0effd5837f62c14	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/character/assets/social.svg	23a513073ac312fc6c28051b07127d827cff9528823601a00f756f6d96fe955e	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/clipboard/ClipboardManager.qml	d7aa65cc9ad26263b8e333a9a11381d718e8b6c6b8dffcf9b7cf565ea6e24ee0	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/controlcenter/QuietMode.qml	82d67597f3705da052a4f52f7e825ccfe60d8ad6ce98df9d195321d129c432de	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/controlcenter/state.sh	49946d8f4d04e903af710c7753ba29699be94013ca00b54b11b09bb210be08e6	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/about-accent.svg	846c672f60e176a6c21f5aa7f56062029217a1b841cf70003cf8e223d61f33a0	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/about-active.svg	5560969a01f3bd237dbe6acbf588c1737f9b018ce0fe261e38397f709760d8ee	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/about.svg	51845be065ae4ee5adbf9a76c428fc38cb21d0e167ec5da21d026b5b433fd99b	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/appearance-accent.svg	05e14afbc6ce23bef8e22245201e70fed9638dabbb40527540f51defad12de8a	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/appearance-active.svg	548ec997fc6fdbbe27e5244f012ce7f61f9aeb11ef117bd7308128f90c6083ef	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/appearance.svg	2826c2cf6cc8bdad01870d30025e06903e450287ce2e6f510a30419a2d2b8782	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/awake-accent.svg	53d1dfeadd33bf413a55fabb0ef2cfd4cd2a919f5939962d1ab0cbff814b14ef	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/awake-active.svg	35d8a4b9e2801f89f514c8b8d5ccc0886587d21f8a593b3511173a66b3c8edb8	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/awake.svg	ccfcdbe89d282221b7f50dbe373eaeaef8cf0bd7f1a26886bc6f79b0f3534869	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/bar-awake-active.svg	fa65d115a0ec28b6a74c65f9ec41dc063d6d13121338cc7d0ca1f25e19634968	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/bar-awake.svg	ccfcdbe89d282221b7f50dbe373eaeaef8cf0bd7f1a26886bc6f79b0f3534869	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/bar-chevron-down-active.svg	a9fe4d4b104fa7faa9c0d26a37fc12fd629b3de64d145984ae50447426ff4e6d	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/bar-chevron-down.svg	a195c3be70dcafb978c946f0ee74ebee6bf1793714241d68fcf5785f99b43fce	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/bar-chevron-up-active.svg	3e95effde7aa8ec3ad983c296c5076bdf792bd93c44b3de4c12034187ae1ffa0	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/bar-chevron-up.svg	a1a8eeffc93337a03c3458623cf4bf03e135933cb5f960a0b7ada323a4f7994a	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/bar-media-active.svg	28f678e435e3f80d5585015d5604b9ace97e792b7de52ccccf09a1f7911484ab	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/bar-media.svg	aba679d5e1275ecc23de946e678c5fedf636b7f1ec47f1900870f8c9410751a4	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/bar-notifications-active.svg	a9b1a88759d457b92dc16ac9072f042a97eb02ca450e6d87be4cffd10db5682c	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/bar-notifications-paused-active.svg	728edd75225843026eda331a22e0061a698ae9f1263d315b3f43257380d30a3c	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/bar-notifications-paused.svg	fe2846efb9753d16f8653de01dfc21e1d5d3d33f63baff20a4116fdea7384d06	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/bar-notifications.svg	e5e4eb5e0da762312616a1c64e0e8295bc0a59fc5293dd82b2bf5469699d562e	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/bar-quiet-active.svg	031bffd6e1f74fc4b0b0c5237d7b06b21ce2b208e4f3aef0b74434f68920ceff	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/bar-quiet-focus-active.svg	031bffd6e1f74fc4b0b0c5237d7b06b21ce2b208e4f3aef0b74434f68920ceff	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/bar-quiet-focus.svg	031bffd6e1f74fc4b0b0c5237d7b06b21ce2b208e4f3aef0b74434f68920ceff	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/bar-quiet.svg	031bffd6e1f74fc4b0b0c5237d7b06b21ce2b208e4f3aef0b74434f68920ceff	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/bar-recording-active.svg	aaca16aa609b7db96654d4c98c055e16261f2d15d9cc4c8858a9994ab32df62c	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/bar-recording.svg	3db64fdbfb7d2ee25908c2a704eb26a720c53345417d9571c398e6a4fcc6170b	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/bar-settings-active.svg	d92a60eef3a81d15ee470e23b99316c54937952e6a5eb1d5af8f733669da983d	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/bar-settings.svg	402227389dd124f03f7b9b70724c5a162fcf0f6ffb1a37c77a3d90e9f099ba1e	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/bar-sound-high-active.svg	f8c48b277ff70d49c0e4b7056432ed1d5507fa62692418bb450f19adeece4dff	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/bar-sound-high.svg	3f1c85bcbc6e54a920d0a7560807a95a9ad461e4b8f03e4630479c19a9abd4fb	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/bar-sound-low-active.svg	395041cfbf66fb29462daef48e5bd981d92f202bfc7d7636b87ed80cab2a19de	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/bar-sound-low.svg	0c17828be04b2732afc242f74de0fae73d224d96c97209e293bf2899da299bd4	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/bar-sound-muted-active.svg	6388bae128662ddf559489e2b79872ab97c868eba0ae627d7f1936b88e2d17af	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/bar-sound-muted.svg	8b134988e173aa63eb2adf222b8f866c1daf6f00321a96488e5877dfa0a382f8	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/bar-sound-off-active.svg	b158fd33aa0437eac0116e235e79017ad9146c816edb3b87cd74c15abef447c1	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/bar-sound-off.svg	69ec1142e03b9b90de035f42b329ae851af59b6dd47e4af3e2c28c920de8516e	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/bluetooth-accent.svg	f5ceb6ba50c890add7928944a1e534f10807293138fe51f1235347f86025c7ee	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/bluetooth-active.svg	16a01fe611858ea68962fc28e5766c11b43779e9a11b9293091b797a34833d11	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/bluetooth.svg	102b0c83cdde9f0a288a6925d2a3c2fa2967ca9cdd6e3c278f3f9fc24f233e2f	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/brightness-accent.svg	01286e0033970b5ed9032ad6a0c5b7ed5d75cfb3bb2bd8556849684e15c6c3f7	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/brightness-active.svg	1ea075ea57afcd614a62d6ccc4a85a1fac474609efed19fdad5632d8b9199ead	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/brightness.svg	0d4383878f54c37e50292c1e4e378f5c138e6f70064564c2c8291bbda2129f1f	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/calendar-accent.svg	89680b6e0f2f094efd64c1a8ec9b8725df9bc94e597dde3b4c6a7be6807743dd	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/calendar-active.svg	1f5d95c0fe2ec126a6aa6bd182c7490dc6b4eaa9f522e6d2c44fe7bd77679171	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/calendar.svg	e714294acfef3bd15912450949cddb1b4b8886d0b66806059eb441ae2111113d	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/character-accent.svg	c075de93b55ad6f801bb966b231f0fa1dc2539f2a05652583185060c86249510	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/character-active.svg	473ab1af8d556c9c512bdbf1fa45f82dc5d5a3f942e7b31f01d8ca0af3ce729a	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/character.svg	8f80e6993dc647e0c3584984f10e561879eb2240d128b977180bbd588884d944	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/clock-accent.svg	e859ec788b0429871d60ef3693e712d3616b7ce3e9d0b42a22fcea9b843e2d06	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/clock-active.svg	40836ad081b1883d3eb56feb52e9d8eb0036d62ac59c798a84f529c926d3946c	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/clock.svg	3308dc63a694f4708bdf1ff062f7f9fda9869857d44bbd99666b62a72c1ef10c	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/close-accent.svg	7bd432d26463b023a0becbecd886707dca52bfa6b1e8aa06843bdcd9c6187fc3	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/close-active.svg	136475fa56ea7f200ec559f584f01775f15e94a80b7fd038c474c20164ec9eeb	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/close.svg	940651cc5a18f0543a7e3c1f1ab19aed1446b1ba27c9d61e737bcbde1bb40a99	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/control-performance-accent.svg	814d0d2b4b3dd2fc3915815a2cc25475dc74e96b29a610f17dafb8cac7bf46ec	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/control-performance-active.svg	c322e597aacf40f799cf736eb2b577fa24bbad6a324ecc35c7a80d35b207c7a5	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/control-performance.svg	8a3b18e83fb397546d7e4fbe1e848eabe5e478b70ff1c494199efa5a6e740d9b	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/controller-accent.svg	2e3094a538650c05e2d747754d4d52fa0edbccd60ac5a4d59790f6b92c06ce5b	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/controller-active.svg	74657c134ae399f232eb1957ac5e335541d6a28ad69454276a98cf0f922ed864	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/controller.svg	4f00fd810877c24163d7d380e5a02121521ee47065c53cf40f79f26988710660	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/displays-accent.svg	5800a1a36e793d5d78c297aa7223fc54fbf0ff7ca756f2f27dfe9e710413a0be	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/displays-active.svg	78000540e6451f7c8c9bcbde693d3d40e40b45ff638186c0ea7e312395d324aa	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/displays.svg	9cbe125206118030dbd4510581b95058343b0f62443d8a57729475e794bf3aa4	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/ethernet-accent.svg	55e4b5d95091ea175fb359adf5a7defc4a38c248374ff5edc7006a57a896b4a3	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/ethernet-active.svg	4bf1f518baa51071b41f7f52767780748bf97f587c7cfb04fec529b9ccf3fcf4	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/ethernet.svg	39167652e33719b914517b3e1bd4bf433b393d1f1c031d266ea5859d7e9343b0	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/general-accent.svg	04f6aded598edd1a84f6c03a92a47e7ae75024980dba93b534ad9167fde78869	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/general-active.svg	0d2e32488d0ff37485d790c8c39c9d736400d248274629b127b251a384417c50	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/general.svg	9a3ec70dbf2d6022cc8abeacde8739d090a93d3e11a7becfad3cea6b1fc9b9d3	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/headphones-accent.svg	d2ecc1bf2dd762e88598b525bf9ef8954fccf4092731892634eb1e00108e15bc	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/headphones-active.svg	f8c5d07a280185c507cbcde752bfa7cdd47a6e3f40fa6fcdcfb25f1c391193b7	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/headphones.svg	8867651a9e39bf03b836ae34f46c0733e23b6912b9d661201fad4eb8577860a2	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/keyboard-accent.svg	3a3c8bac6fc4da496cf977fc2f96d6504b2d2e12dc7e1637a783af46c80d5cda	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/keyboard-active.svg	fe1040196bb307ea15657e2d45f50fd758380768d8e43ce8a0914a5c7f9af1d4	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/keyboard.svg	9e1f09a2b911b58cb044b06bdd067d1420b980508f9dca8a72d3d1b13c1983a7	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/launcher-accent.svg	3419a8431f64628b3de51ebd66f2a0a4c59a91327540e386b2a9227fbde9f6e6	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/launcher-active.svg	77003a8c4154d7bb2be6db04295dee89889a87b908dd68c975941cce72c7dcab	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/launcher.svg	1189be90bcd0cb40abe31de1d00eab849a9dd797ccbc8e8bfe42a39884bf5aa7	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/lock.svg	28513c3fff55e891522ad60f253093144d807c6ea1f457d5b6c8459e0c9e03cc	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/microphone-accent.svg	9fb9e46ad2cdee49ee924c1b01c7cf77c478c2844d62e825bffc74658db731eb	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/microphone-muted-accent.svg	2578c690663437aef9c33f033d14f2a35af7d916554716c0abea3465548585e6	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/microphone-muted.svg	4ee2eba7d1a3d4de0100b7c574a70ba03a4dc3694d5c00e28d43df54014e0027	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/microphone.svg	c0f176b60b313f4a7109aca149dd2d8549f079facb462ed57c3f5fe80d1e53dd	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/network-accent.svg	fdef78ec2a31061c96e95cea026c689432260f378979556fc59970e1cece4262	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/network-active.svg	d00fb0560934aaadda558c0e48be0205e3c11b45dcd81488d5c21d4e428d6983	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/network.svg	1843fd3c6e1639be3852c2ed2c39bbecbab2f742d518433e02dc52ed8652cbfa	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/notifications-accent.svg	0fbe4bb3bd21c98d71c64965fd49fc5a44e521c97efafd3057665b1b46091357	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/notifications-active.svg	8009b9b82673423c3f6418d881829ec317245eea171b49f0887b9d4c0431e2d6	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/notifications.svg	e5e4eb5e0da762312616a1c64e0e8295bc0a59fc5293dd82b2bf5469699d562e	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/overview-accent.svg	b5fb30eff977db70cf686c0ca5aab6304293f2dd879365ac3f0fbd7ee4d0e4be	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/overview-active.svg	f42f9b72d8b57da16aa14bb2bb3d14599734f5641f10a4833c4e9f60ef61bd41	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/overview.svg	222221efdb69300949d3fb385b07388fd84be45e2ab3563e5cc2c0c47707fb9b	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/power-accent.svg	66aa1e0b4e5310ab28143d7e9d18dcdb1f527f3ebcdcfe948af30ff2d5a819aa	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/power-active.svg	eeb203cecb6863b7d33636e1f8cc93f62574e9f2cfb90a2f12a16a8b94ba750f	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/power.svg	9c1937d3d70641b180f486c02efba80edee988a29245f2ebba92d5672b1642e0	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/profiles-accent.svg	818d43ee2b5f88a3ab855fc87dcbc5b322f0c39e77c9f07733972858afff555f	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/profiles-active.svg	84e0115375c3c2b67f4796c26353e62408179e32b8182c03e17eb8e726f0bf94	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/profiles.svg	654022e11e5cda1b6c8aa536f8b17daa06c37efe4caac4b2b3e8bf5771596933	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/quiet-accent.svg	46950055daf7424f39c943de3a17cd3127c54c3e655c71b1edf9c127725fa30b	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/quiet-active.svg	8919aef9d5df0f3bcb31ae325236a0b0f23162eafa9277d40421ed15a0801e8d	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/quiet.svg	5aa066cf83789bd5c459650e237cf9e21a2073a931289ae58be3b972677cd614	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/reading-accent.svg	28d796964bef71f3666ea4037d093487d50bf0f79bfb15617d756c638b10dc40	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/reading-active.svg	410c6d214fd8bbce178ce08761a9e572c4ede7bfb360f2e89f0bc22fc8ca2202	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/reading.svg	d0715fc2e01a08eb79197ab8d480f3e507acdf60053c07c4309004d1addca50b	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/recovery-accent.svg	8a408b75cb0bc34658d5420fa1c54f40fa5b508a5b9f6e7f90a0b6606be8c518	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/recovery-active.svg	ec877450d72a2353253258bc31d7b3f2c8eb4863b002420c3dfea378788307a2	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/recovery.svg	ef6b939db8266a1c9f97e5b2932ffec65335a7eb91cee44dd30dea98972927c6	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/repeat-accent.svg	0d2901f9d02b8bf7ac614939e9fbc93cb18e73479d84dda1f1aa48daaae81a58	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/repeat-one-accent.svg	f6f307c2a8bf07f8b47378838bd644688d1af0205f112ec48216ad6906b841b4	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/repeat-one.svg	99b9ffec5067a38dbb3961f9c9e25c2a76f3cd62f898a0f4422ad82254ace1cf	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/repeat.svg	01a585a75896e09578adda9ec16cacf24e6962daa929a3a85321936a32399ef1	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/restart.svg	7b3291c818ce9c3ed74ec9368595650b242f3628d545dabf01997ec1cc5e0e23	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/screenshot.svg	afd63eaa97020dd84e2417ca96ad72ae5cdd2267560d9efaf7f66a0f504421f3	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/settings-accent.svg	d92a60eef3a81d15ee470e23b99316c54937952e6a5eb1d5af8f733669da983d	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/settings-active.svg	11f1fac809b3d842e5f45c177653519ebd43ccfcd6deed495e595003758a9ae6	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/settings.svg	402227389dd124f03f7b9b70724c5a162fcf0f6ffb1a37c77a3d90e9f099ba1e	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/shuffle-accent.svg	e70a93ffafa1d3b8b9a0171d1c014b183b1484780877e2d99f6556bbfd05322c	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/shuffle.svg	3a1fc1a841ccc6d83cfe33198398354eab11d38139591d0a275677982ecef28c	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/sleep.svg	4878f12c0a1b5eb0c86a1f772e66ddaa657bf823cd10ca4f9dc4146a0ff79393	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/sound-accent.svg	ffea20282043a6f9e1a9c3bc60c9a4c94829942b3e9cee9ae552c3cc0ab459dd	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/sound-active.svg	aa53ddceb7f71ae14ad7ef12d2e534c7f0b450a082228d2ce597fc4b552c48eb	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/sound.svg	85e18ba92e6e9ab7af4d552ad2553b83cd3e27e0411c701ee2b7fd886e0f13de	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/startup-accent.svg	605fe9b79f6b3916f4c3ea8520965fa5c97b8188ddf6668a36b5c440fa2da49a	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/startup-active.svg	795e238875fee17c0646166692482ce8801cab544f080818e6bbc28918ee2b16	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/startup.svg	a8ce7d0d26958bf566df65e8993b858aaf3ebea9524de7d0b0266ab546800027	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/tools-accent.svg	3419a8431f64628b3de51ebd66f2a0a4c59a91327540e386b2a9227fbde9f6e6	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/tools-active.svg	77003a8c4154d7bb2be6db04295dee89889a87b908dd68c975941cce72c7dcab	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/tools.svg	1189be90bcd0cb40abe31de1d00eab849a9dd797ccbc8e8bfe42a39884bf5aa7	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/versions-accent.svg	90ae5cf734530209a92934e134151b01014439d0eeefec38159ce54d60db1d66	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/versions-active.svg	edcc36daaaa5256a2e28212e52249d340afc12665c221a41846456fca598ef10	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/versions.svg	2486c603c589012b6488d1c475e1b7fb4bab4a8abf008911d40e2990a2be9df7	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/weather-accent.svg	09c446512217915f523ead8efb92f5e5bcb116c57a48c3faabb9b8a73089efac	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/weather-active.svg	3c3948157ab9772dcc55035d1bc3d8369eda53ad41805a6fb49b218d9793b6d6	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/weather.svg	7b4f6c9abb0c631f9b7e863bfe79c082fa792fa25f06507f040a4be756f724b9	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/workflow-accent.svg	3419a8431f64628b3de51ebd66f2a0a4c59a91327540e386b2a9227fbde9f6e6	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/workflow-active.svg	77003a8c4154d7bb2be6db04295dee89889a87b908dd68c975941cce72c7dcab	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/icons/workflow.svg	1189be90bcd0cb40abe31de1d00eab849a9dd797ccbc8e8bfe42a39884bf5aa7	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/music/MusicBar.qml	dc6691c15aa300ddf10e76e067edc1c5cc14b654232ca4018337887f9a1aa8b3	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/music/MusicEffects.qml	9fb7fde201291591362f53350598e7cd674d1de7ce6b3bbc788fd77a98c5a8fa	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/music/MusicPopup.qml	a69686948f9d7907a59a64b40f19bff8134dea39bfa338074d92596884c3b208	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/music/bar-icons/next.svg	f9cfb20423359ce3d9d6f0b0f67806385e75f7664662c2804976458307400633	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/music/bar-icons/pause.svg	b3afa88334470431c9a32419604dbac546cc1e04a8d5d10143d338b21f7d6f66	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/music/bar-icons/play.svg	d3b532c872905ecfc75daf12df395631dfdbad088c44eeaee2b916d121fcdbe9	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/music/bar-icons/previous.svg	aac90b31991629b30b769788d57bb4fbeceec020faa8ae6f274504a6616206ec	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/network/wifi_state.py	b7884dd774b944ce61ee03755f4f29c315bed292897e739579e7d255b30f6927	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/pam/desktop-lock	8797e46ca082be45001fa0d68746a47a417dc7ebd9c659b960f14e3718137405	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/AppearancePreferences.qml	b89bc97e4eb71b8ba68942261f6ccba259f34a5fd09c10987b7053c2790ca7fd	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/AuroraPage.qml	79b0df921b3d0178dedf60327cbed32eb590c1b639ea524e5902a97a63da63b3	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/AuroraRequest.qml	f514f459369bdb350c9628b5f502c20082b2ea68efe1ed1d9203d492ae1907f3	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/ClockPopup.qml	a85784b487773ec18c8c9d72e43c5d21bd0d9cfdbe1fcc641a4dcc9aaeddcd75	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/ClockService.qml	f6658014c89576599fe9aee4258b875ec50b8064460851233c4ed7bfcfef4889	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/ControlCard.qml	c5f953d902718cca8efc976b384a8e6f23bf6f59e3a90bd20527db239630a5dd	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/ControlPopup.qml	de01f13a41d7a70787a226ef2ceab00a24b750e6c4d3fd712c3172170801d5de	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/ControllerCard.qml	4a1d21e5cdd62a43099c8bfd6abcbe0bf38610a056ec7fecd9ff8773abc429c6	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/DesktopSettings.qml	cf11c43cfac77850d27cbeeee2fe4de324788225ae2238596aabd00f14b80c2f	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/DisclosureButton.qml	dae6c3004a7a313d5d2f1bcdad9fee6e3a63d755c4215878715b0d9fa6835cf3	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/DisclosureContent.qml	44856530f3d13d76aea8fb4d9671099f88716664e8429144fc2e44edb87bd14b	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/DisplayManager.qml	83b171775e38e169456f96da423812769bbeecdbc6270f09a17d3e18c2d5aec2	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/IdentifyDisplays.qml	412f957f371b03816756af26676e7bb13de2ad6bd173703a0ff89bdfbe2ee192	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/LifeDashboard.qml	b30f607ce131c9969448fc2a479af74c50cd5cbae1970d16ec8d050d17f3183b	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/LinkedBrightness.qml	b61026b3bc9edae0bbc8d61cad5a93e0d662a1c01ab9a254c314d7cfa09cda37	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/MenuCard.qml	af3b85a6c8ef86525ae4d0a9815491604a8bc741e8891c9f8088f7c00f43a008	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/MenuEmptyState.qml	eea646e735b07c5ab236131a08425985af3e79e47082be23d55ca5631dcf0b5c	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/MonthPopup.qml	8f38a804d1019017538c7d5c8eeffd2d922f7055e7d1f1408a0dd9c4abfb476d	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/NavigationRow.qml	bf6d7aa9552dc8145205ce8416be13cb43c074b78ac60ea616761f64d583335b	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/NotificationActions.qml	621a03a4bde42897f39f93d48834629120f7aeb1034c1965f7a063a06305af4c	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/NotificationPreferences.qml	d5319f9eaf5d8d2c65a003b7afb61cc98ebd9d826e507baa1d840398bd132680	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/NotificationsPopup.qml	315222d5d72c23145ee5e6b4120a040008b37f8d7645d6c78e0b1bf7593ac5e3	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/Panel.qml	84c2cfc2cbd5fe16e559f0a88783ce1d1575d40b5b6c90b86a10888b9217c906	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/PanelButton.qml	737a180c8e638a0de0b8a15148db3ce7fe2dade1fa358a2591247a0fb21ddfd9	original	M0b: reviewed similarity exception: 2 of 8 identifiers coincide (accentColor, uiScale), both generic design-token names
+home/.config/hypr/scripts/quickshell/premium/PanelCheckBox.qml	0329206c631f82fbfb0345dd5d91d78468c6273e7cff1172c04cc09aa5066244	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/PanelNotice.qml	4ade0d7757891fdf8371041138b37b4e27dbe49262e3da5987c3913ee1128b60	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/PerformanceControl.qml	2abf8706a3379f2a05f6a2db4ef3637553572dd70d147eeb0da2c5457e69aead	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/PowerActions.qml	5dbb9cca5b256d1db7a52030b195c58c3eeec5bdf705a3257a40e494359c6107	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/PreferenceToggle.qml	e36e394bf90afd47c82be71bb10eb9bf020fb4ffc69e0522fe8c914b5937beb7	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/QuietControl.qml	c7bf2917a7a3bfb85a042687fbd92ba113d651370b8ba921c89973f0d5ac8db9	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/ReadingPreferences.qml	4e931f7e72ca1eb68cb5ee7289370df841162aa77977cc34f2773fb489814855	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/ScreenshotReview.qml	90e4f680bb4317289b6d091dd5c79159644a1a4b68ab9f1c1c229e0ef01c6e56	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/SectionLabel.qml	e977a5388cb29029279bb99e402049ed98c641b9fd9b8f1c797656e9abd58fc6	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/TrayPopup.qml	ec74d39cf148f79e70b63b6c632c82a967679836d2d8c245adcc7679e26ba327	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/WindowLayouts.qml	6656dc444ffe40447a20397eb4a79186a0df037a0f0ebf5203f795a9d7a5736b	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/premium/WorkspacePopup.qml	f8934d085cc3246fcbdff117c62ff9f489caeb200f093186a5548efa807c73bb	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/settings/SettingsHome.qml	a5d9404490d8c0957cafc597d6f05bb30d088441c36e7bc26927dd734ce40d74	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/settings/SettingsSearch.js	784bf07a2e1703663bb8c205536873f3e8e02f4c07f53d3da2e705c54478f4cc	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/volume/VolumePopup.qml	87331003d85d8f99be1a750247a4cf7b55a83bfee2dca5d220c87ce52ca4fc8e	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/quickshell/volume/audio_policy.py	d2a75fca85da5dce52f75966828cb83693d079bf4d55080a5275b162f131231d	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/restore-bar.sh	045eceefc198cd768ba08b3f7dcf774c139de3e9256cec1d6429b96aa09555d4	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/screenshot-current-monitor.sh	2f11d90b34bfd955ed7dc29cbae7aee90cf3465749af997a035201c3e2cd8f22	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/toggle-floating.sh	e6d5c16de78082d5edc540153a235919689e8299b50f42b9e8778202d574cc76	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/toggle-quiet-mode.sh	7f9dbecd40f9fcff07ecb8f5e18fd19610468d3ef841fc1f19fa283ed8116709	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/toggle-screen-mode.py	925b517e91fb36d4f709b82fe1d6981c6da38c052015072c1a72887b488d6eee	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/scripts/workspace-follow.py	1dc7a3695dc936d3a83521ea435b2695c8fc0611a08f17fd4c241b27e88e2996	original	M0b: hash, similarity, guard and history review passed
+home/.config/hypr/shaders/rounded_corners.frag	9073ea8424b408d8b57d489f79f8116a24d752c1d5012f9740b1a4add4789721	original	M0b: hash, similarity, guard and history review passed
+home/.config/matugen/templates/dolphin-style.qss.template	c158fd0c866e2c9a1c907e0c7265e1e8bd435faa63f23aee1d0f1347dacc43b3	original	M0b: hash, similarity, guard and history review passed
+home/.config/matugen/templates/gtk-polish.css.template	4270c1d7e185c4ad315c64ce6522dc6916c91e437cbe07dea18d8dd43d503ff2	original	M0b: hash, similarity, guard and history review passed
+home/.config/matugen/templates/gtk4-files.css.template	0c7ec90e72aee326701e38e6b206b88dda35bcd95621294b5a473c4f4124ee9a	original	M0b: hash, similarity, guard and history review passed
+home/.config/matugen/templates/hyprland.conf.template	9a1b281d615ea244cd5a17ffb8c4ae89c961311f501eaa90c405d4f4333077dd	original	M0b: hash, similarity, guard and history review passed
+home/.config/matugen/templates/kitty-colors.conf.template	07c4ee4c3c2651b95bd465d58fa496d62e245f14b88b2fa62a0e803b520fbc6b	original	M0b: hash, similarity, guard and history review passed
+home/.config/matugen/templates/qs_colors.json.template	204939183cfb8dac329466b2b21c4e2f7cfdc07a591891a6339176d3d9dc81cf	original	M0b: hash, similarity, guard and history review passed
+home/.config/matugen/templates/swayosd.css.template	cf1b839b713bce933914ea777dc5f8bc328f0ae23fb149328efe51703805d6ce	original	M0b: hash, similarity, guard and history review passed
+home/.config/qt6ct/qss/dolphin-close.svg	8530677af027899dbe7fba530b92260a9a67735c3c6260d7c99627c042b202be	original	M0b: hash, similarity, guard and history review passed
+home/.config/qt6ct/qt6ct.conf	a19f079b63c54def5dc1e6cb232a006b8bc28b19aaff46b27120f982b387ea1d	original	M0b: hash, similarity, guard and history review passed
+home/.config/swayosd/config.toml	af907ec3fdc88b2601c3f28ffd0d09d5e5dfabd205f7bbd8f78dbc1c0923f5f2	original	M0b: hash, similarity, guard and history review passed
+home/.config/systemd/user/maintain.service	8cbcc2724c8bb89068d0bdd8468579b0406dd50d971c364371faacea2afc411c	original	M0b: hash, similarity, guard and history review passed
+home/.config/systemd/user/maintain.timer	53090a33ac8878a8b7add1d113ff3b9f3d666e5276312e0801a8951a23f31b82	original	M0b: hash, similarity, guard and history review passed
+home/.config/systemd/user/nova-character.service	13fda919c50805337f94e92d2ca45d17a0baf2fd8f2302f822f2fc71b70a49b6	original	M0b: hash, similarity, guard and history review passed
+home/.local/bin/aurora-recovery	688cabba09b26cab4621bcc4dfef8958055255236bec13f4087bdb0be2477b0b	original	M0b: hash, similarity, guard and history review passed
+home/.local/bin/maintain	d69941f5fb37b3b27f93d6edda40b85f184d6366868867e16198da7557b14493	original	M0b: hash, similarity, guard and history review passed
+home/.local/bin/nova-character	84e70a58658168d723da1e97bea5b6facfcae80c69ad7bf70407202ca8889db6	original	M0b: hash, similarity, guard and history review passed
+home/.local/lib/nova-character/engine.py	3d8b6952afd80c5ae872623b253b8d8c2d2127b648f2d56f216785c0a321efe4	original-edited	M0b: original Nova file; default character name made neutral
+home/.local/lib/nova-character/idle-protocol.c	d570bb732d70141790bcf33e5912e9225f5fb2f932d8a47a9557dfb581fcf47e	third-party:MIT	M0b: generated by wayland-scanner from the ext-idle-notify-v1 protocol; MIT notice retained in the file
+home/.local/lib/nova-character/idle-protocol.h	799f4440a3a72064a3bd88e0be44e24b08c192f517b698efa7e246a2bed5b202	third-party:MIT	M0b: generated by wayland-scanner from the ext-idle-notify-v1 protocol; MIT notice retained in the file
+home/.local/lib/nova-character/idle.c	0ef4dfe1ce876cb7eb646b1c7a6daece901c9907a27de2ad95a2decf7231f435	original	M0b: hash, similarity, guard and history review passed
+home/.local/lib/nova-character/nova_character.py	821320a8decb6a36e3861ae1ee6cf8f47bbfe417664032484ee23f9b407cf4ff	original	M0b: hash, similarity, guard and history review passed
+home/.local/lib/nova-character/tests/test_engine.py	206319cc92fbdc461c32eba23503e9005ca28bf18a0f0fcbbb16ec5b86d30b95	original	M0b: hash, similarity, guard and history review passed
+home/.local/lib/nova-character/tests/test_profile.py	02e8c7047064580645d0983cedfbce769fbe8eeafd52f81ab90844caf32d5845	original-edited	M0b: original Nova file; test fixture names made neutral
+home/.local/lib/nova-character/tests/test_service.py	6f398f907a200f6d17911629e95b3e7f17e4792a37f84a64a11b0ceafa742286	original-edited	M0b: original Nova file; test expectation follows neutral default name
+home/.local/share/applications/nova-character.desktop	88b198bf89a924b5d4e1e5b6159f69093dc68513a86935cb4d8eaf5fc0915eab	original	M0b: hash, similarity, guard and history review passed
+home/.local/share/dolphin/clean-icons/back.svg	765bfe8b7ea1b78c89ca4a31639cb522fdeba5a8318b9dc5ac7a842637778a7e	original	M0b: hash, similarity, guard and history review passed
+home/.local/share/dolphin/clean-icons/documents.svg	88bc63e3a00c880d5c720552fd6cbdfec54755fe05addcd15ab2de9cb695af6b	original	M0b: hash, similarity, guard and history review passed
+home/.local/share/dolphin/clean-icons/downloads.svg	0dd2e4e4c9b47ad03a7a65d1cb3a9271a97e27a4dbd6a1cef0dce4c8396861a6	original	M0b: hash, similarity, guard and history review passed
+home/.local/share/dolphin/clean-icons/drive.svg	885066119bad4e007a566d4768fe616ecb0b6a315c4af534bdd4e76b28db6a0c	original	M0b: hash, similarity, guard and history review passed
+home/.local/share/dolphin/clean-icons/forward.svg	4ebe0dddb630256013d890c8000704cfdd51d41415bbd026b54dfc86f3606c03	original	M0b: hash, similarity, guard and history review passed
+home/.local/share/dolphin/clean-icons/grid.svg	d28430a92d524938dd6cca3eb89d1272ad826fdfab84aa114a7fea1936b91f20	original	M0b: hash, similarity, guard and history review passed
+home/.local/share/dolphin/clean-icons/home.svg	a8853419ca23e5b6694e2ae6625438eb5b2ed580457eb2dea61eca8a38fe7b40	original	M0b: hash, similarity, guard and history review passed
+home/.local/share/dolphin/clean-icons/menu.svg	3bf1dba3516a6d61ecee646bacb6202c94ac495570821016c666e44d90211bda	original	M0b: hash, similarity, guard and history review passed
+home/.local/share/dolphin/clean-icons/music.svg	0924b065d933e064175f145b414f7d2a02f97b8677f81c2f5ad92181255b6aae	original	M0b: hash, similarity, guard and history review passed
+home/.local/share/dolphin/clean-icons/navigation-chevron.svg	9dc6d59ee15ccf41ad95bc756bd072b61cea3fabd90dabd581c84f06f7d6edd0	original	M0b: hash, similarity, guard and history review passed
+home/.local/share/dolphin/clean-icons/network.svg	c90ea6698fa546f92c6f5dd1556da52498fa9c35f8e73eccae8651a17ec57fbc	original	M0b: hash, similarity, guard and history review passed
+home/.local/share/dolphin/clean-icons/pictures.svg	c570dac69ad6d72ca7a69302d3d5a6be753bb54e1ad73a3d860c99b698f5803a	original	M0b: hash, similarity, guard and history review passed
+home/.local/share/dolphin/clean-icons/preview.svg	560b1409d17fd5131c7ee4bd8c11d8ff90840bab953b31d281d5ece3e4f20ef3	original	M0b: hash, similarity, guard and history review passed
+home/.local/share/dolphin/clean-icons/recent.svg	be37b81379a1acc63dcb8da2da19351ddd48624acd4b3dcbe548536812eebfc5	original	M0b: hash, similarity, guard and history review passed
+home/.local/share/dolphin/clean-icons/search.svg	966237220212213b5e3d43510f89dcfc05138cb1467a764b82659e58c86b4475	original	M0b: hash, similarity, guard and history review passed
+home/.local/share/dolphin/clean-icons/trash.svg	bdb251e017cdbb0a64515b5ecd81c39d466deabc606f7f77e5377f8e14f30f4e	original	M0b: hash, similarity, guard and history review passed
+home/.local/share/icons/aurora-ui/check.svg	4b3f41f59027fe00764bf4aff597c86dcb5f295d3686829dc4bd070e2f1fc7f6	original	M0b: hash, similarity, guard and history review passed
+home/.local/share/icons/aurora-ui/chevron-up.svg	09805ad59d913fbdee21452413c5ffcba8d7678cb26c4722dac3b5c3dbb00ecc	original	M0b: hash, similarity, guard and history review passed
+home/.local/share/icons/aurora-ui/minus.svg	a5ca00a4ae5a6b1a4bbfba800127655485642f5b0ce846e407d1ec63fcff9108	original	M0b: hash, similarity, guard and history review passed
+home/.local/share/icons/hicolor/scalable/apps/nova-character.svg	c0734fe816fe61d48cbd45e098b36b8eb830d7e3aa510e507f229a0ee1d8e6c5	original	M0b: hash, similarity, guard and history review passed
+install.sh	54b86da7b5767944fabbcd602b8402007e340e727c2882115874e1ae50d5f67e	original-edited	M0b: original Nova file; removed personal profile example
+modules/files/README.md	681d0441f67b1fdeda8c9907cb7d0e0f227408a56ae727e277f75207ab086803	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.config/files-appearance/kdeglobals	2bf82be3cf074e724eaf328231b77760b70cca30c4c44d4bf14d84bd549fa886	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.config/files-appearance/qt6ct/qt6ct.conf	5393cf5383d831a0de47dcbfe23e470666eb9497fbee88a6d1ddba8a4aaf14be	original	M0b: reviewed similarity exception: qt6ct's fixed key names with the values needed to load a matugen palette; functional configuration, no creative expression
+modules/files/home/.config/systemd/user/files-recents.path	f3e252831d6999fe8acae2343c5fe4681e51b3abee7b20e88cc1cdc76daf110b	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.config/systemd/user/files-recents.service	9a24d08a0228b2c9ed16d290b69240b42376584777a1171523d350002b385271	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.config/systemd/user/files-sidebar.service	55f20ca87abd2af1dede24f06ad4f5f65dd6fd29054a2f6f6804887047dbeeb3	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.config/systemd/user/files-sidebar.timer	d6643066e4e36c54837c570cf9f6c4fa64781c75912df4bcedef580c28a4f26b	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/bin/aurora-dolphin	50f3b45ef002dd9bb0d72c8262aaa50a800609139809c1a602ff6a101b5a146a	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/bin/files	33e598cc26e608315b747c657b6844a97d08bad08da7c7f75bfd9c4473d84957	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/applications/org.kde.dolphin.desktop	7d196735cacded437db174eefd2ca68718c198d28d6eaa3cfc1cb7794deba5fd	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/dolphin/files-sidebar-status.py	c7ce61ce8dd58d2f3d1d01705f0b4c2a8a73150f830a8cb26b45ae013df476a2	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/dolphin/files-title.py	a7015155521725ea09b8e52e1e3657e066b6da916582391b130e43e8e117bb44	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/dolphin/sync-recents.py	947502abf6720aeee827b2fdd94e0ae215f857121be81af1af420a3554ed1783	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/dolphin/view_properties/global/.directory	ad5accff8048daaf06b910e2a1fe605339c808304e677f58e4b3243d1f9ede0b	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/index.theme	c81eacef4b3ee4b80a2bb08f6b286673383f8fdae8cc1a2d4afec6ecf730c484	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/devices/audio-headphones.svg	5cf57b2d7f8f51934788e0da59f4a010ac105f105a3cffa4342ca1932dd75b86	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/devices/audio-headset.svg	713371f14981e3047ccacf4d687c6129db9b142cdecc0a7744b3088844853ce6	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/devices/camera-web.svg	103ed43ff1b2c400fca8c43b5599be4d1317f1bb6874b959dd88aa83621aa886	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/devices/computer.svg	68360a1b9557b621ecd6a45fe8ffbab4304406bf6479906a772dbfa4ab71ca88	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/devices/drive-harddisk-solidstate.svg	885066119bad4e007a566d4768fe616ecb0b6a315c4af534bdd4e76b28db6a0c	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/devices/drive-harddisk-system.svg	885066119bad4e007a566d4768fe616ecb0b6a315c4af534bdd4e76b28db6a0c	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/devices/drive-harddisk.svg	885066119bad4e007a566d4768fe616ecb0b6a315c4af534bdd4e76b28db6a0c	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/devices/drive-multidisk.svg	f92ab176f09b50587140e551057e78a1f50f899eb94cb178db7ac4efb08b31b7	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/devices/drive-optical.svg	a826f647aa684e7a0eca78a32c2bc2c32c27ccc9811b84cc20b9c82de8fcde34	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/devices/drive-removable-media.svg	885066119bad4e007a566d4768fe616ecb0b6a315c4af534bdd4e76b28db6a0c	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/devices/ebook-reader.svg	48ddf47e3a4e48493a611ff97d5784cbbac54ec89c237a0d32be86954fcf3db9	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/devices/input-gaming.svg	1f955431ed00d50471630a727ab441d75205f319c33404ec9aaca4e98388b80a	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/devices/input-keyboard.svg	4363b05a3cdd6407d4ee4512e45ebb2c445a8053e4521d77f4eff0f8dbdbdca7	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/devices/input-mouse.svg	e750780ad5c2f209d57be94f56cf5b3657b15c14367fa5cb80c1f7ba12bf7a9c	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/devices/input-tablet.svg	121e5fcd81de39477d7da47dd6f91e9f1a610dd6b37a76abdd88c6544fe7f10b	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/devices/media-flash.svg	343b59ea09b231a34d5a254be34c7a7b3b31c6f7869b3c3aaa405ba6af10f6ce	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/devices/media-optical.svg	bb7f6ffb541f66087fd751ff769f2706b82b56794105212713fec1453c92a9c2	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/devices/media-removable.svg	946ab5a81d6a04a2644fa41496be1b4eaeb144244abd0ca79dbc4bc6b1bc1706	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/devices/microphone.svg	2335dd5eb5b107a36f2da7c3ec67750758bc45cc55d9a034de38b53a383b7627	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/devices/phone.svg	1433d159efef262c2e07da52f165fc0a230ff2e073ad57693c144ee0c591dc4b	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/devices/printer-network.svg	db9b41340f190f8a736c3fbddcb4c4c8222e232ee3d74651e37d2e5bcbff17f0	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/devices/printer.svg	2ad01349539fb2647c284a054f8d19909ae1fcef916cb53397eb5ecfcd27861f	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/devices/scanner.svg	f3b161f6a6178651ff2262c77469d8d48ba302fe9e5a107995eeb564d3bbbc75	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/devices/video-display.svg	ea6163c835b0fabc3a6d82af7e8b95d0bdba292421a60207f4a85ac6009a091c	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/application-certificate.svg	16725fa3e2f1d5762afc91ca29a132ec5b1c55f4c4327510f2ad64dfa5cc0c69	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/application-gzip.svg	6fb0a1f66cbb861c87c8e2f169dd0c267ffeb5a42187c17d11d45923540198f7	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/application-javascript.svg	41effae7a9d7510b1fadf6627bd48f2027944584db82f54a85cdc16385fce28d	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/application-json.svg	41effae7a9d7510b1fadf6627bd48f2027944584db82f54a85cdc16385fce28d	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/application-msword.svg	b1e6d5cddef631648a58224364247eb1fa94a5b79351be21c0426dbfcd897dba	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/application-pdf.svg	3604a70e07b6fb12c86edf3d3442cc942eca97b5a35a538aa214a110bcfce993	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/application-vnd.ms-excel.svg	2d5f2796678661459dfbd4bb1ff06ace9b0968a4caea9404bb73439af1502a99	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/application-vnd.oasis.opendocument.spreadsheet.svg	2d5f2796678661459dfbd4bb1ff06ace9b0968a4caea9404bb73439af1502a99	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/application-vnd.oasis.opendocument.text.svg	b1e6d5cddef631648a58224364247eb1fa94a5b79351be21c0426dbfcd897dba	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/application-vnd.openxmlformats-officedocument.spreadsheetml.sheet.svg	2d5f2796678661459dfbd4bb1ff06ace9b0968a4caea9404bb73439af1502a99	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/application-vnd.openxmlformats-officedocument.wordprocessingml.document.svg	b1e6d5cddef631648a58224364247eb1fa94a5b79351be21c0426dbfcd897dba	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/application-vnd.rar.svg	6fb0a1f66cbb861c87c8e2f169dd0c267ffeb5a42187c17d11d45923540198f7	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/application-x-7z-compressed.svg	6fb0a1f66cbb861c87c8e2f169dd0c267ffeb5a42187c17d11d45923540198f7	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/application-x-addon.svg	8324cbfea3afa296c1a6e22515c45abf19d20b9bb5322ba1f5f1a57a9161f1a0	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/application-x-appimage.svg	7a20faec42f3dab024c5f12c8079cf079007218fd9c42d6c91a5d88eaece9815	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/application-x-archive.svg	6fb0a1f66cbb861c87c8e2f169dd0c267ffeb5a42187c17d11d45923540198f7	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/application-x-compressed-tar.svg	6fb0a1f66cbb861c87c8e2f169dd0c267ffeb5a42187c17d11d45923540198f7	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/application-x-executable.svg	7a20faec42f3dab024c5f12c8079cf079007218fd9c42d6c91a5d88eaece9815	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/application-x-firmware.svg	8189541008f1354965e55662c022b683cd9f5cdf3226b54b8e6a3b215ef24b06	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/application-x-generic.svg	9e6558e145840617a6e71ed2c513ad9dc6da4e3204026b468e6b05d661242fac	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/application-x-gzip.svg	6fb0a1f66cbb861c87c8e2f169dd0c267ffeb5a42187c17d11d45923540198f7	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/application-x-rar.svg	6fb0a1f66cbb861c87c8e2f169dd0c267ffeb5a42187c17d11d45923540198f7	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/application-x-sharedlib.svg	7a20faec42f3dab024c5f12c8079cf079007218fd9c42d6c91a5d88eaece9815	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/application-x-shellscript.svg	41effae7a9d7510b1fadf6627bd48f2027944584db82f54a85cdc16385fce28d	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/application-x-tar.svg	6fb0a1f66cbb861c87c8e2f169dd0c267ffeb5a42187c17d11d45923540198f7	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/application-x-zip.svg	6fb0a1f66cbb861c87c8e2f169dd0c267ffeb5a42187c17d11d45923540198f7	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/application-zip.svg	6fb0a1f66cbb861c87c8e2f169dd0c267ffeb5a42187c17d11d45923540198f7	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/audio-flac.svg	ce3370a1c49c077538d3d13c062f3a6491d4c37dcb10dc9d3d189ce36c4849e7	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/audio-mpeg.svg	ce3370a1c49c077538d3d13c062f3a6491d4c37dcb10dc9d3d189ce36c4849e7	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/audio-ogg.svg	ce3370a1c49c077538d3d13c062f3a6491d4c37dcb10dc9d3d189ce36c4849e7	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/audio-x-generic.svg	ce3370a1c49c077538d3d13c062f3a6491d4c37dcb10dc9d3d189ce36c4849e7	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/audio-x-mp3.svg	ce3370a1c49c077538d3d13c062f3a6491d4c37dcb10dc9d3d189ce36c4849e7	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/audio-x-wav.svg	ce3370a1c49c077538d3d13c062f3a6491d4c37dcb10dc9d3d189ce36c4849e7	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/font-x-generic.svg	390a4d449e698d5d6312381edacdf714c0a7bc2bff498267296578f43230b617	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/image-x-generic.svg	22a7a6defaf4f677d45862f16155977ce7525cc607b65b3624dfde6a7c89b315	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/inode-directory.svg	e0d325b3800ea6f7c24a121f2e9a77ac67ec88b6ca7b088a70684573f95428c3	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/inode-symlink.svg	267c5e860bcd726cb4f4577f5b2a659bd7c426afd638e81bbb44bf376de821fc	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/model.svg	8450f904261ffe102936b922f307c6e5e5ad067f4f72410829eec917a90d137c	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/package-x-generic.svg	b0fd3bdab98fb5c55c28f159f48dbcc513a56680cd3b2aeaac6f59e39bc78b8d	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/text-csv.svg	2d5f2796678661459dfbd4bb1ff06ace9b0968a4caea9404bb73439af1502a99	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/text-html.svg	41effae7a9d7510b1fadf6627bd48f2027944584db82f54a85cdc16385fce28d	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/text-plain.svg	b1e6d5cddef631648a58224364247eb1fa94a5b79351be21c0426dbfcd897dba	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/text-x-c++src.svg	41effae7a9d7510b1fadf6627bd48f2027944584db82f54a85cdc16385fce28d	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/text-x-csrc.svg	41effae7a9d7510b1fadf6627bd48f2027944584db82f54a85cdc16385fce28d	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/text-x-generic.svg	b1e6d5cddef631648a58224364247eb1fa94a5b79351be21c0426dbfcd897dba	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/text-x-javascript.svg	41effae7a9d7510b1fadf6627bd48f2027944584db82f54a85cdc16385fce28d	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/text-x-preview.svg	6f22d0a4dfcb02b8368ea26d3692dc5e1f9f471a5cfd3d8aa0e8c5711fad74a9	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/text-x-python.svg	41effae7a9d7510b1fadf6627bd48f2027944584db82f54a85cdc16385fce28d	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/text-x-script.svg	41effae7a9d7510b1fadf6627bd48f2027944584db82f54a85cdc16385fce28d	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/text-x-shellscript.svg	41effae7a9d7510b1fadf6627bd48f2027944584db82f54a85cdc16385fce28d	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/text-x-source.svg	41effae7a9d7510b1fadf6627bd48f2027944584db82f54a85cdc16385fce28d	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/video-mp4.svg	6ab8539e74708fac1e55530ec2250a3de8a883b19452a8284b46277f86a98b19	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/video-webm.svg	6ab8539e74708fac1e55530ec2250a3de8a883b19452a8284b46277f86a98b19	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/video-x-generic.svg	6ab8539e74708fac1e55530ec2250a3de8a883b19452a8284b46277f86a98b19	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/video-x-matroska.svg	6ab8539e74708fac1e55530ec2250a3de8a883b19452a8284b46277f86a98b19	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/x-office-addressbook.svg	29b5219b05ea053b5461a63e241fd87ce628a04f2d4d00aaec57376fc00a5a3c	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/x-office-document-template.svg	2ba522d2dc66cdd8a6179272a432466ad0ab67d8df29d7050fc0c21e18ce51d4	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/x-office-document.svg	052fd6c523add834a90cba2a7c100242dd72b3f5af67109d2c79779cfc464bae	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/x-office-drawing.svg	8163da39d275462713bd39c9571169c27fd16c807d68d972a9eaa58d5b54dc7d	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/x-office-presentation-template.svg	f05212676fed68e1f428598a2db77313fa5ab787eec645ffbd417b72cd6ced8f	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/x-office-presentation.svg	8a9e181fcfb38c2d3ea036e33a0f555ae6d74a0ea977b880c8c036f77714a7e1	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/x-office-spreadsheet-template.svg	c2b42eb3af0aee84c8f6d0e4385cb23b8f94ceaccddbd4daf1d8e6b9c51bcaea	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/x-office-spreadsheet.svg	5a6b99a57e68d736714660df944eac0809ba55f64f2b2de628cd6e36b870e785	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/mimetypes/x-package-repository.svg	91e3292f722ece4582e900dc3d5d15484d32d68814d2fdfc6616799cd7be2080	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/places/files-home-applications.svg	0ed7ba620ee8d6faa5d2d94f5afd6208d49dbbb0e3825c19b3524da594583f1a	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/places/files-home-backups.svg	11851eb2ccaa2157fe51de9ec42b4e30ab6a730dbe8d8e9a9650b7466792dc6f	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/places/files-home-desktop.svg	dd799705c0a3218323faeac8cce51b5a84442a836a0eb067bc4208b630bc52d3	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/places/files-home-development.svg	c48c79e35dcc514f17c74289be27c906a65ed8ea7e5905ee2ed3e602b721a238	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/places/files-home-documents.svg	a1b61b1390f523cd4923b4a675a02f8fbf432379e83fefa96010f5af28c713bd	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/places/files-home-downloads.svg	38b1aef4291e05e39dccf71434c5490e8cf9447fda5b909b1d83dfbbf4a824e7	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/places/files-home-homeserver.svg	708f1614a2aa96571c17ee619a3c34f027458f51ec2f6648239f29163d081957	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/places/files-home-music.svg	f95b0d1711ba528561670c644d8ecc5850e40983439625633ac878d8190625b3	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/places/files-home-pictures.svg	47d9893b63e651941f8b439c7266f34bb6b8e4ed0d87bd94adabbd3b5117b234	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/places/files-home-projects.svg	6875a7ea5d75d2b54eaf96fbe2b7cf6840262c4ada417883669f335d2a710b7c	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/places/files-home-public.svg	90cbaf927fa53c0ba22376b30851bd3f9b7a1fb43227a5bf1653efe84c7b841e	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/places/files-home-templates.svg	324459b7cca8cf830260efa8d08e2d3e6ea7a353e967baee09863e66564ac07a	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/places/files-home-videos.svg	840e6b3be8888c639b5936f8f00fe9f2f670497135e6e2e844b2f24434e8ad0c	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/places/folder-documents.svg	32504b9775392396f7c265535ee8ef949e146454b1edf0da84aa31ba52f67b87	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/places/folder-download.svg	257f59cbdfec699ab35fa1068d3ec93df8d172985e2741524e27d5e67fc22ae9	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/places/folder-drag-accept.svg	d75fb0839884910f99dd841f9791942d57f8b5e7f90dae7a368ea5cc6ecf38ec	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/places/folder-music.svg	bfe44b608f444eeafc20141c4c59b978a3c0d2becb764477e5737ed790c5eeec	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/places/folder-pictures.svg	2390fc5ae137c4998d1cfbb99e8fb869706ec4262021a7fc5beed31889915096	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/places/folder-publicshare.svg	e058eeca01b48190fe812659f2869371d225e73b08e49235459d6ae01a6c420e	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/places/folder-remote.svg	c90ea6698fa546f92c6f5dd1556da52498fa9c35f8e73eccae8651a17ec57fbc	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/places/folder-templates.svg	375792bc49c9599d22849323db971d82242fb8b8229bbf74d3c0ac278638b8e7	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/places/folder-videos.svg	87dbc5867cdc9b55670c930ad8faa650e137b583d60a7cf15f4b517b5957ea2c	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/places/folder.svg	d95b830f32cc4a5d8ccf5e063c438be7b9ab8d257d04c33137ed0bfed8214c62	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/places/network-server.svg	c90ea6698fa546f92c6f5dd1556da52498fa9c35f8e73eccae8651a17ec57fbc	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/places/network-workgroup.svg	c291954f158dcd171fc09f1fa4d5f0c71b1e80a23b58d4e56a63e4e988c7d2ce	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/places/user-bookmarks.svg	e5fb032c9cea6dbfc1fdc264e151a99e993a92728dc07a9b0183e9aac37556d5	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/places/user-desktop.svg	e9ae17114e336d745796af1db6a9a3eba4b61c49e899d83a45d327582e41415a	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/places/user-home.svg	a6fb60699cad95a3def6f3eaeaaeba7f1ebd56daa9fccc20fe780d2c6c44f06d	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/places/user-trash-full.svg	bdb251e017cdbb0a64515b5ecd81c39d466deabc606f7f77e5377f8e14f30f4e	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/places/user-trash.svg	bdb251e017cdbb0a64515b5ecd81c39d466deabc606f7f77e5377f8e14f30f4e	original	M0b: hash, similarity, guard and history review passed
+modules/files/home/.local/share/icons/FilesModern/scalable/status/avatar-default.svg	6cc069f2bc474361c9a44f125eb9baf169036ffdc3aa3171ffc83fe22f092423	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/status/folder-open.svg	e808576b3dc0acc2e9ecb998e81b6ccd1dd878663404a4806f7729ae3e3b4cbc	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/status/image-loading.svg	a740989b43ec65dde08de7abda05ec32755e9da34060c7719050ca306c0792f0	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/status/image-missing.svg	6598b95e245929333639a43fd00d5460ab479e55067e5c821d217b18f276b33b	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/home/.local/share/icons/FilesModern/scalable/status/user-trash-full.svg	ee621ad81ab938093848f686bc23c5157d579700fe7fb70a918393c50f602d10	original	M0b: symlink into the system Adwaita icon theme; no icon content shipped
+modules/files/src/filesmedia/CMakeLists.txt	3c33beb93c1352a920b1c5ef9298d63f84039319350346c14b7ce1954e221cf4	original	M0b: hash, similarity, guard and history review passed
+modules/files/src/filesmedia/check.cpp	b3b8ec42644942f529c6f7f080cff1b1b4dfb2fccc8b2b981f06490046fbc8d8	original	M0b: hash, similarity, guard and history review passed
+modules/files/src/filesmedia/filesmedia.cpp	3db2f3dafa5de85187c8373b829ce83044c9cadb69edbacfc63df5586fe8e5ff	original	M0b: hash, similarity, guard and history review passed
+modules/files/src/filesmedia/filesmedia.json	296dd465e3d06cf569f9d3a10f70378c1b1ee7e561ca3e9e38ada3cc11a2419a	original	M0b: hash, similarity, guard and history review passed
+modules/files/src/filesrecent/CMakeLists.txt	5263f9c0c16240217960802aed3ff93786696c8b8bab8bbc46a5f94433ad5aa6	original	M0b: hash, similarity, guard and history review passed
+modules/files/src/filesrecent/filesrecent.cpp	2e9e11229b0131b8048f066f98171b7210d5725234641e18346648535d5db9ee	original	M0b: hash, similarity, guard and history review passed
+modules/files/src/filesrecent/filesrecent.json	3f3d05b6c92256170555f025b6bafb86d5c7e12129b097c75afc34285e83c3c0	original	M0b: hash, similarity, guard and history review passed
+profiles/gaming/home/.config/systemd/user/ps5-audio.service	a70b13391f3f75fd62a1a1e1b4baefbf252d09f92006f9ec2a4f8f0fdc6eab56	original	M0b: hash, similarity, guard and history review passed; moved unchanged into the optional gaming profile (CR-100)
+profiles/gaming/home/.local/bin/ps5-audio	ecf012b6a66bc077b9c388e1593d65bd97d5c7a0b5a1b15bbda8e2416a9cd8b2	original	M0b: hash, similarity, guard and history review passed; moved unchanged into the optional gaming profile (CR-100)
+modules/terminal/README.md	28b35806b88134e631fe7551f0ede99eafc17fc8e9e734506f43901692fdbe1b	original-edited	M0b: original Nova file; rewritten for the components that ship
+modules/terminal/home/.config/starship.toml	53affae2f4e8117548ea26fa344984c7d4213fff5e262f058cab9961df47fb19	original	M0b: hash, similarity, guard and history review passed
+scripts/build.sh	5ba477095f5aaeb21416a1061a7a2dc86252ea74602cd27bc861dd5ad8d5d142	original	M0b: hash, similarity, guard and history review passed
+scripts/scan-gitleaks.sh	05bee69c03faf05d51379aa25c42282aef6ba2346ce3b285419e129686f4875b	original	M0b: hash, similarity, guard and history review passed
+tests/nova-base/fixtures/aurora-theme.json	e078b2d8516c771918c74e4e5d7c3dc738a39d757696531fd93d9d2d94f82394	original	CR-005: unchanged copy of an original Nova file, used as a test fixture
+tests/nova-base/fixtures/aurora-appearance.json	3519b78e2b4fa86a0a30274b2d8ecf5d08621e2ec6289229a26bb3bbc38d0c5b	original	CR-005: unchanged copy of an original Nova file, used as a test fixture

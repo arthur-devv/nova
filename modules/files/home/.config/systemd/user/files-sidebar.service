@@ -1,0 +1,6 @@
+[Unit]
+Description=Refresh Files Homeserver connection label
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/.local/share/dolphin/files-sidebar-status.py
+TimeoutStartSec=8

@@ -1,0 +1,7 @@
+[Unit]
+Description=Refresh Files recent-file shortcuts
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/.local/share/dolphin/sync-recents.py
+UMask=0077

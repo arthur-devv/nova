@@ -1,0 +1,3 @@
+#!/bin/sh
+# Aurora Files: native GNOME Files, using the desktop appearance.
+exec /usr/bin/nautilus --new-window "$@"

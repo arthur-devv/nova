@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Character
+Comment=Personal progress, meaningful activities and quests
+Exec=@HOME@/.local/bin/nova-character
+Icon=nova-character
+Terminal=false
+Categories=Utility;
+Keywords=Nova;Character;XP;Quests;Skills;Progress;
+StartupNotify=false

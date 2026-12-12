@@ -1,0 +1,45 @@
+# Nova dependencies, checked by install.sh (never installed by it).
+# Columns (tab-separated): layer	package	check	purpose
+# check: a command name, or an absolute path that must exist.
+# layer: core | files | terminal | build | optional | profile:gaming
+core	hyprland	/usr/bin/hyprctl	Wayland compositor
+core	quickshell	quickshell	Nova shell (QML)
+core	python	python3	service layer
+core	jq	jq	settings generation
+core	inotify-tools	inotifywait	settings and bar watchers
+core	awww	awww	wallpaper daemon
+core	kitty	kitty	terminal (Super+T)
+core	wl-clipboard	wl-paste	clipboard
+core	cliphist	cliphist	clipboard history
+core	hypridle	hypridle	idle management
+core	swayosd	swayosd-server	volume and brightness overlay
+core	playerctl	playerctl	media controls
+core	brightnessctl	brightnessctl	brightness
+core	grim	grim	screenshots
+core	slurp	slurp	region selection
+core	xdg-user-dirs	xdg-user-dir	Pictures and Videos folders
+core	libnotify	notify-send	notifications from scripts
+core	qt6ct	qt6ct	Qt 6 theming
+core	qt5ct	qt5ct	Qt 5 theming
+core	libpulse	pactl	audio control
+core	networkmanager	nmcli	network panel
+core	bluez-utils	bluetoothctl	Bluetooth panel
+core	papirus-icon-theme	/usr/share/icons/Papirus-Dark	Qt icon theme (must stay Papirus-Dark)
+core	inter-font	/usr/share/fonts/inter	interface font
+optional	matugen-bin	matugen	terminal palettes on wallpaper change (install.sh does not need it)
+optional	ddcutil	ddcutil	monitor input detection (PS5 relocation)
+optional	github-cli	gh	release checks against a private GitHub repository
+files	dolphin	dolphin	Aurora Files (Dolphin profile)
+files	nautilus	nautilus	Files launcher (Super+E)
+files	adwaita-icon-theme	/usr/share/icons/Adwaita	FilesModern icon targets
+profile:gaming	libpulse	pactl	PS5 line-in loopback (gaming profile)
+terminal	starship	starship	prompt
+terminal	fastfetch	fastfetch	terminal summary
+terminal	cava	/usr/bin/cava	audio visualiser
+build	gcc	g++	native components
+build	cmake	cmake	Files plugins
+build	pkgconf	pkg-config	build flags
+build	libei	/usr/include/libei-1.0/libeis.h	Hyprland input capture headers for workspace swipe
+build	kio	/usr/include/KF6/KIOCore	Files plugins
+build	wayland	wayland-scanner	nova-idle
+optional	satty	satty	screenshot annotation

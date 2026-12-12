@@ -1,0 +1,2 @@
+$$active_border = rgba(${blueHex}aa)
+$$inactive_border = rgba(${borderHex}66)

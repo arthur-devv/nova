@@ -1,0 +1,110 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# Obsidian — deep-black ground, one blue accent (#7aa2f7), muted everything else.
+# Matches the Hyprland/Quickshell rice. Two lines: context on top, prompt below.
+
+format = """
+$directory\
+$git_branch\
+$git_status\
+$cmd_duration\
+$line_break\
+$character"""
+
+add_newline = true
+# Language modules removed from the format above: each one makes starship scan the
+# current directory, and in $HOME that stats the dead ~/Homeserver sshfs automount,
+# costing ~3s per prompt. Re-add "$nodejs$rust$python$golang\\" once that mount is fixed.
+command_timeout = 800
+
+[directory]
+style = "bold #7aa2f7"
+truncation_length = 3
+truncate_to_repo = true
+truncation_symbol = "…/"
+read_only = "  "
+read_only_style = "#f7768e"
+format = "[$path]($style)[$read_only]($read_only_style) "
+
+[directory.substitutions]
+"~/Development" = " dev"
+"~/Documents" = " docs"
+"~/Downloads" = " dl"
+
+[character]
+success_symbol = "[❯](bold #7aa2f7)"
+error_symbol = "[❯](bold #f7768e)"
+vimcmd_symbol = "[❮](bold #9ece6a)"
+
+[git_branch]
+symbol = " "
+style = "#565f89"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "#e0af68"
+format = '([$all_status$ahead_behind]($style)) '
+conflicted = "="
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+untracked = "?${count}"
+stashed = "*${count}"
+modified = "!${count}"
+staged = "+${count}"
+renamed = "»${count}"
+deleted = "✘${count}"
+
+[cmd_duration]
+min_time = 2000
+style = "#565f89"
+format = "[ $duration]($style) "
+
+# ── language versions: only shown inside a relevant project ────────
+[nodejs]
+symbol = " "
+style = "#565f89"
+format = "[$symbol($version)]($style) "
+detect_files = ["package.json", ".node-version"]
+
+[rust]
+symbol = " "
+style = "#565f89"
+format = "[$symbol($version)]($style) "
+
+[python]
+symbol = " "
+style = "#565f89"
+format = '[$symbol($version)(\($virtualenv\))]($style) '
+
+[golang]
+symbol = " "
+style = "#565f89"
+format = "[$symbol($version)]($style) "
+
+[docker_context]
+# Docker isn't installed here and this module cost ~1.4s on every prompt.
+disabled = true
+symbol = " "
+style = "#565f89"
+format = "[$symbol$context]($style) "
+only_with_files = true
+
+# ── deliberately off: noise that doesn't earn its place ────────────
+[package]
+disabled = true
+
+[hostname]
+ssh_only = true
+style = "#f7768e"
+format = "[$hostname]($style) "
+
+[username]
+show_always = false
+style_user = "#565f89"
+format = "[$user]($style)@"
+
+[aws]
+disabled = true
+[gcloud]
+disabled = true

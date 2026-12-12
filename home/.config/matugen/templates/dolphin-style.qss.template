@@ -1,0 +1,126 @@
+/* Dolphin-only appearance matched to the user's Files reference. */
+DolphinMainWindow, DolphinMainWindow QWidget { font-family: "${fontFamily}"; font-size: ${applicationFontPoints}pt; }
+/* Spacious navigation with stable focus/hover geometry. */
+DolphinMainWindow QToolBar#mainToolBar {
+    background: ${base};
+    border: none;
+    border-bottom: 1px solid ${surface1};
+    spacing: 6px;
+    padding: 8px 12px;
+}
+DolphinMainWindow QToolBar#mainToolBar QToolButton {
+    min-width: 28px;
+    min-height: 28px;
+    padding: 6px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: ${subtext0};
+}
+DolphinMainWindow QToolBar#mainToolBar QToolButton:hover { background: ${surface1}; }
+DolphinMainWindow QToolBar#mainToolBar QToolButton:pressed { background: ${surface2}; }
+DolphinMainWindow QToolBar#mainToolBar QToolButton:checked { background: ${selection}; border-color: ${hoverBorder}; }
+DolphinMainWindow QToolBar#mainToolBar QToolButton:focus { border-color: ${blue}; }
+DolphinMainWindow QToolBar#mainToolBar QToolButton:disabled { color: ${subtext1}; }
+DolphinMainWindow QToolButton::menu-button { border: none; background: transparent; width: 12px; }
+DolphinMainWindow KUrlNavigator {
+    min-height: 46px;
+    max-height: 46px;
+    background: ${surface0};
+    border: 1px solid ${border};
+    border-radius: 12px;
+    padding: 1px 10px;
+}
+DolphinMainWindow KUrlNavigator QAbstractButton {
+    min-height: 30px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 3px 8px;
+    font-size: 11pt;
+    color: ${text};
+}
+DolphinMainWindow KUrlNavigator QAbstractButton:hover { background: ${surface1}; color: ${text}; }
+DolphinMainWindow KUrlNavigator QAbstractButton:focus { border-color: ${blue}; }
+DolphinMainWindow KUrlNavigator QComboBox {
+    min-height: 38px;
+    max-height: 38px;
+    background: ${surface0};
+    border: 1px solid ${border};
+    border-radius: 12px;
+    padding: 1px 12px;
+    color: ${text};
+    font-size: 12pt;
+}
+DolphinMainWindow KUrlNavigator QComboBox:focus { border-color: ${blue}; }
+DolphinMainWindow KUrlNavigator QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 28px;
+    border: none;
+    background: transparent;
+}
+DolphinMainWindow KUrlNavigator QComboBox::down-arrow {
+    image: url(@HOME@/.local/share/dolphin/clean-icons/navigation-chevron.svg);
+    width: 12px;
+    height: 12px;
+}
+DolphinMainWindow KUrlNavigator QLineEdit {
+    min-height: 30px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    padding: 3px 2px;
+    font-size: 12pt;
+    color: ${text};
+    selection-background-color: ${selection};
+    selection-color: ${text};
+}
+DolphinMainWindow Search--Bar QLineEdit {
+    min-height: 34px;
+    background: ${surface0};
+    border: 1px solid ${border};
+    border-radius: 12px;
+    padding: 6px 14px;
+    font-size: 12pt;
+    color: ${text};
+    selection-background-color: ${selection};
+}
+DolphinMainWindow Search--Bar QLineEdit:focus { border-color: ${blue}; }
+DolphinMainWindow QTabBar { background: ${mantle}; }
+DolphinMainWindow QTabBar::tab { min-height: 24px; padding: 4px 12px; margin: 3px 2px; border: none; border-radius: 7px; background: transparent; color: ${subtext1}; }
+DolphinMainWindow QTabBar::tab:selected { background: ${surface0}; color: ${text}; }
+DolphinMainWindow QTabBar::tab:hover:!selected { background: ${surface0}; }
+DolphinMainWindow QTabBar::close-button { image: url(@HOME@/.config/qt6ct/qss/dolphin-close.svg); width: 10px; height: 10px; }
+DolphinMainWindow QDockWidget#placesDock { min-width: 220px; background: ${mantle}; border: none; }
+DolphinMainWindow QDockWidget#placesDock QAbstractItemView { background: ${mantle}; color: ${subtext1}; border: none; padding: 8px; outline: none; }
+DolphinMainWindow QDockWidget#placesDock QAbstractItemView::item { padding: 5px 8px; margin: 2px 0; border-radius: 7px; }
+DolphinMainWindow QDockWidget#placesDock QAbstractItemView::item:selected { background: ${selection}; color: ${text}; }
+DolphinMainWindow QDockWidget#placesDock QAbstractItemView::item:hover:!selected { background: ${surface1}; }
+DolphinMainWindow QDockWidget#infoDock { min-width: 260px; }
+DolphinMainWindow QStatusBar { background: ${mantle}; border: none; padding: 2px 8px; color: ${subtext1}; }
+DolphinMainWindow QMenu { background: ${base}; color: ${text}; border: 1px solid ${border}; border-radius: 12px; padding: 7px; }
+DolphinMainWindow QMenu::item { padding: 9px 26px; border-radius: 8px; }
+DolphinMainWindow QMenu::item:selected { background: ${selection}; }
+DolphinMainWindow QScrollBar:vertical { background: transparent; width: 8px; margin: 2px; }
+DolphinMainWindow QScrollBar::handle:vertical { background: ${surface2}; min-height: 32px; border-radius: 3px; }
+DolphinMainWindow QScrollBar::add-line:vertical, DolphinMainWindow QScrollBar::sub-line:vertical { height: 0; }
+DolphinMainWindow QScrollBar::add-page:vertical, DolphinMainWindow QScrollBar::sub-page:vertical { background: transparent; }
+DolphinMainWindow QLineEdit { background: ${surface0}; color: ${text}; border: 1px solid ${border}; border-radius: 7px; padding: 4px 8px; selection-background-color: ${selection}; }
+DolphinMainWindow QHeaderView::section { background: ${mantle}; color: ${subtext0}; border: none; padding: 7px 10px; }
+
+
+
+/* Clear media seeking and consistent file dialogs. */
+DolphinMainWindow QDockWidget#infoDock QSlider::groove:horizontal { height: 7px; border-radius: 3px; background: ${surface2}; }
+DolphinMainWindow QDockWidget#infoDock QSlider::sub-page:horizontal { background: ${blue}; border-radius: 3px; }
+DolphinMainWindow QDockWidget#infoDock QSlider::handle:horizontal { background: ${text}; border: 1px solid ${blue}; width: 16px; margin: -5px 0; border-radius: 8px; }
+DolphinMainWindow QDockWidget#infoDock QSlider::handle:horizontal:hover { background: ${sapphire}; }
+DolphinMainWindow QDialog, DolphinMainWindow KFileWidget { background: ${base}; color: ${text}; font-family: "${fontFamily}"; }
+DolphinMainWindow QDialog QPushButton { min-height: 26px; padding: 6px 14px; border: 1px solid ${border}; border-radius: 8px; background: ${surface1}; color: ${text}; }
+DolphinMainWindow QDialog QPushButton:hover { background: ${surface2}; }
+DolphinMainWindow QDialog QPushButton:focus { border-color: ${blue}; }
+DolphinMainWindow QDialog QLineEdit { padding: 8px 12px; border: 1px solid ${border}; border-radius: 8px; background: ${surface0}; color: ${text}; }
+DolphinMainWindow QDialog QLineEdit:focus { border-color: ${blue}; }
+DolphinMainWindow QProgressBar { min-height: 6px; border: none; border-radius: 3px; background: ${surface1}; }
+DolphinMainWindow QProgressBar::chunk { background: ${blue}; border-radius: 3px; }

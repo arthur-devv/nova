@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    timeout-minutes: 40
+    steps:
+      - name: Install tools and Nova's runtime dependencies
+        run: |
+          pacman -Syu --noconfirm --needed git python lua nodejs dbus \
+            qt6-declarative qt6-svg wayland pkgconf shellcheck gitleaks \
+            quickshell hyprland jq inotify-tools awww kitty wl-clipboard \
+            cliphist hypridle swayosd playerctl brightnessctl grim slurp \
+            xdg-user-dirs libnotify qt6ct qt5ct libpulse networkmanager \
+            bluez-utils papirus-icon-theme inter-font dolphin nautilus \
+            adwaita-icon-theme starship fastfetch cava
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run checks as an unprivileged user
+        run: |
+          useradd -m ci
+          chown -R ci: "$GITHUB_WORKSPACE"
+          runuser -u ci -- env CI_STRICT=1 scripts/ci.sh

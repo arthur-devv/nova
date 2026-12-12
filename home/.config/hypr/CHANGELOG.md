@@ -1,0 +1,55 @@
+# Nova release notes
+
+## 1.0.0-beta.1 — first public beta
+
+Nova's first public release. Everything below works on a fresh installation;
+please report anything that does not (see CONTRIBUTING.md in the repository).
+
+### What is included
+- **Bar** along the bottom of the main display: workspaces, Nova Character
+  progress, media, a clock-and-agenda pill, system tray, keyboard layout,
+  connection warnings, sound, battery, notifications, date and a
+  control-centre button.
+- **Panels** opened from the bar, key bindings or `nova panel open NAME`:
+  control centre, launcher (applications, windows and settings in one
+  search), notification centre, calendar and agenda, clock and timer, media
+  and audio effects, sound devices, network (Wi-Fi, Bluetooth, Ethernet),
+  battery and power profiles, clipboard history, window overview, workspace
+  sessions, displays, screenshot review and the Guide.
+- **Settings**: a settings app for everyday choices and an advanced editor for
+  `~/.config/nova/settings.json` (workspaces, interface scale, wallpaper
+  folder, keyboard layouts, key bindings, start-up programs, displays,
+  updates). Changes are validated, compiled to Hyprland Lua and applied live.
+- **Lock screen** (`nova-lock`) with PAM authentication, plus idle locking and
+  screen blanking through hypridle.
+- **Notifications** with popups, history, Do Not Disturb and quiet mode.
+- **Theming** shared by the shell, GTK, Qt, kitty and the file manager, with
+  Nova's own wallpapers. The wallpaper is restored at every sign-in.
+- **Guide**: welcome page, key reference and optional update notices
+  (update checks are off until you choose a source).
+- **Installer** (`./install.sh`): dry run by default, backs up everything it
+  replaces, never uses `sudo`, never installs packages and is idempotent.
+- **Optional modules**: terminal (fastfetch and cava), file manager styling,
+  and an SDDM login theme that you install separately with root rights
+  (`system/sddm/README.md`).
+
+### Requirements
+Arch Linux, Hyprland 0.57 or newer with a Lua configuration, Quickshell 0.3,
+Qt 6 and the packages listed in `docs/installation.md`.
+
+### Known limitations
+- Tested by the automated suite and in an isolated nested Hyprland session,
+  not yet on many machines.
+- Not yet tested on real hardware: laptop batteries, brightness keys and
+  power profiles; Bluetooth pairing and Ethernet changes; switching Wi-Fi
+  networks; audio with real devices; unlocking with a password on a real
+  seat; the optional SDDM theme on a real greeter; larger multi-monitor and
+  HiDPI set-ups; NVIDIA graphics.
+- The bar appears on the main display only.
+- Nova's user services start through `systemd --user`; sessions without a
+  user manager need to start `nova-status` and `nova-settings-watch`
+  themselves.
+- Existing settings files keep their own start-up list; add
+  `nova-wallpaper restore` to it to get the wallpaper restored at sign-in.
+- If your Quickshell package was built against an older Qt, Quickshell prints
+  a warning on start; rebuild the package to silence it.

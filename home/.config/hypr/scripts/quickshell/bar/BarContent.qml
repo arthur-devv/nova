@@ -1,0 +1,477 @@
+import QtQuick
+import QtQuick.Layouts
+import "../" as Shell
+import "../character" as Character
+import "../music" as Music
+import "BarLogic.js" as Logic
+
+// The bar's content. Everything it needs from the outside is a property or a
+// signal, so it can be instantiated in a plain window with stub objects.
+Item {
+    id: root
+    objectName: "barContent"
+
+    // ---- inputs ---------------------------------------------------------
+    property var status: Shell.NovaStatus                // network, bluetooth, ...
+    property var navigation: Shell.DesktopNavigation     // navigate(), activeWidget
+    property var notifModel: null                        // store model (B10)
+    property var workspaces: []                          // [{id, name, windows}] on this monitor
+    property var activeWorkspaceId: null
+    property var trayItems: []                           // Quickshell tray items
+    property var hostWindow: null                        // window for tray menus
+    property bool hasPlayer: true                        // a media player exists
+    property var clockNow: function () { return new Date() }
+    property var calendar: Shell.CalendarService         // events, needsSignIn (stub-able)
+    property bool trayExpanded: false                    // inline tray icons; not saved
+    property bool twelveHour: Logic.is12Hour(Qt.locale().timeFormat(Locale.ShortFormat))
+
+    // ---- outputs --------------------------------------------------------
+    signal hyprDispatch(string command)
+
+    // ---- derived state --------------------------------------------------
+    readonly property string activeWidget: navigation ? navigation.activeWidget : "hidden"
+    readonly property var net: Logic.networkInfo(status ? status.network : null)
+    readonly property var kb: Logic.keyboardInfo(status ? status.keyboard : null)
+    readonly property var audio: status ? status.audio : null
+    readonly property bool audioVisible: !!audio && audio.available !== false
+    readonly property var battery: Logic.batteryInfo(status ? status.power : null)
+    readonly property bool unread: Logic.hasUnread(notifModel)
+    readonly property var wsEntries: Logic.buildWorkspaces(workspaces, activeWorkspaceId)
+    readonly property int wsActiveIndex: Logic.activeIndex(wsEntries)
+    property date now: clockNow()
+    readonly property string timeText: Logic.formatClock(now, twelveHour)
+    readonly property string dateText: Qt.formatDate(now, "ddd, d MMM")
+    readonly property string agendaText: Logic.agendaLine(calendar ? calendar.events : [],
+        calendar ? !!calendar.needsSignIn : false, now, twelveHour)
+    readonly property string soundText: Logic.soundText(audio)
+    readonly property bool trayWanted: Shell.UiPreferences.showTray && !!trayItems && trayItems.length > 0
+    readonly property bool musicWanted: Shell.UiPreferences.showMedia && hasPlayer
+
+    // crowding (L10): widths of every part when all are shown, independent of
+    // what is currently hidden, so the plan cannot feed back on itself.
+    readonly property real pillGap: Shell.NovaScale.px(8)
+    readonly property real lineWidth: Math.min(Shell.NovaScale.px(220), agendaMetrics.width)
+    readonly property real lineExtra: Shell.UiPreferences.showCalendar ? 2 * pillGap + 1 + lineWidth : 0
+    readonly property real wordExtra: Shell.UiPreferences.showCalendar ? 2 * pillGap + 1 + calendarMetrics.width : 0
+    readonly property real dateExtra: Shell.UiPreferences.showDate
+        ? Math.max(Shell.NovaScale.px(32), dateMetrics.width + 2 * Shell.NovaScale.px(6)) + Shell.NovaScale.space("small") : 0
+    readonly property real pillFull: timeMetrics.width + 2 * Shell.NovaScale.px(14) + lineExtra + wordExtra
+    readonly property real rightFull: {
+        var total = 0, n = 0
+        var kids = rightGroup.children
+        for (var i = 0; i < kids.length; i++) {
+            var k = kids[i], w = 0
+            if (k === agendaPill) w = pillFull
+            else if (k === dateItem) w = Shell.UiPreferences.showDate ? dateItem.implicitWidth : 0
+            else if (k.visible) w = k.width
+            if (w > 0) { total += w; n++ }
+        }
+        return total + Math.max(0, n - 1) * Shell.NovaScale.space("small")
+    }
+    readonly property var plan: Logic.crowdingPlan(width, {
+        left: leftGroup.width, right: rightFull,
+        music: musicWanted ? musicWidth : 0,
+        agendaLine: lineExtra, calendarWord: wordExtra, date: dateExtra,
+        margin: Shell.NovaScale.space("medium"), gap: Shell.NovaScale.space("small") })
+    readonly property real musicWidth: 300
+    readonly property alias clockTimer: clockTimer
+
+    function navigate(widget) { if (navigation) navigation.navigate("toggle", widget, "") }
+
+    function scrollWorkspaces(direction) {
+        var target = Logic.scrollTarget(wsEntries, wsActiveIndex, direction)
+        if (target !== null) activateWorkspace(target)
+    }
+    function activateWorkspace(id) {
+        var cmd = Logic.workspaceDispatch(id)
+        if (cmd !== "") hyprDispatch(cmd)
+    }
+
+    function syncWorkspaces() {
+        var entries = wsEntries
+        for (var i = 0; i < entries.length; i++) {
+            if (i < wsModel.count) wsModel.set(i, entries[i])
+            else wsModel.append(entries[i])
+        }
+        while (wsModel.count > entries.length) wsModel.remove(wsModel.count - 1)
+    }
+    onWsEntriesChanged: syncWorkspaces()
+    Component.onCompleted: { syncWorkspaces(); tickClock() }
+
+    ListModel { id: wsModel }
+
+    // ---- clock ----------------------------------------------------------
+    function tickClock() {
+        now = clockNow()
+        clockTimer.interval = Logic.msToNextMinute(now)
+        clockTimer.restart()
+    }
+    Timer {
+        id: clockTimer
+        objectName: "clockTimer"
+        repeat: false
+        running: false
+        onTriggered: root.tickClock()
+    }
+    TextMetrics { id: timeMetrics; text: root.twelveHour ? "12:59 PM" : "00:00"; font: timeText.font }
+    TextMetrics { id: calendarMetrics; text: "Calendar"; font: calendarWord.font }
+    TextMetrics { id: agendaMetrics; text: root.agendaText; font: agendaLineText.font }
+    TextMetrics { id: dateMetrics; text: root.dateText; font: dateLabel.font }
+
+    // ---- left group -----------------------------------------------------
+    Row {
+        id: leftGroup
+        objectName: "leftGroup"
+        x: Shell.NovaScale.space("medium")
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: Shell.NovaScale.space("small")
+
+        BarItem {
+            objectName: "novaButton"
+            name: "Nova menu"
+            tooltipText: "Nova"
+            selected: root.activeWidget === "controlcenter"
+            anchors.verticalCenter: parent.verticalCenter
+            onClicked: root.navigate("controlcenter")
+            Image {
+                source: Qt.resolvedUrl("../AuroraMarkBar.svg")
+                sourceSize: Qt.size(Shell.NovaScale.px(40), Shell.NovaScale.px(40))
+                width: Shell.NovaScale.px(20); height: width
+                fillMode: Image.PreserveAspectFit
+            }
+        }
+        Shell.WorkspaceStrip {
+            id: strip
+            objectName: "workspaceStrip"
+            anchors.verticalCenter: parent.verticalCenter
+            workspaceModel: wsModel
+            activeIndex: root.wsActiveIndex
+            onActivateRequested: id => root.activateWorkspace(id)
+            onMenuRequested: id => root.navigate("workspaces")
+            WheelHandler {
+                id: stripWheel
+                property real remainder: 0
+                acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+                onWheel: event => {
+                    remainder += event.angleDelta.y
+                    var steps = Math.trunc(remainder / 120)
+                    remainder -= steps * 120
+                    if (steps !== 0) root.scrollWorkspaces(steps < 0 ? 1 : -1)
+                }
+            }
+        }
+        Character.CharacterBar {
+            id: characterBar
+            objectName: "characterBar"
+            anchors.verticalCenter: parent.verticalCenter
+            onOpenRequested: root.navigate("character")
+        }
+    }
+
+    // ---- centre group: only the media bar, centred on the window (L2) ----
+    Item {
+        id: centreGroup
+        objectName: "centreGroup"
+        width: musicBar.visible ? musicBar.width : 0
+        height: musicBar.height
+        x: Math.round((root.width - width) / 2)
+        anchors.verticalCenter: parent.verticalCenter
+        Music.MusicBar {
+            id: musicBar
+            objectName: "musicBar"
+            visible: root.musicWanted && !root.plan.music
+            availableWidth: root.musicWidth
+            selected: root.activeWidget === "music"
+            onOpenRequested: root.navigate("music")
+        }
+    }
+
+    // ---- right group ----------------------------------------------------
+    Row {
+        id: rightGroup
+        objectName: "rightGroup"
+        anchors.right: parent.right
+        anchors.rightMargin: Shell.NovaScale.space("medium")
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: Shell.NovaScale.space("small")
+
+        // L3 agenda pill
+        BarItem {
+            id: agendaPill
+            objectName: "agendaPill"
+            name: "Agenda, " + root.timeText + (Shell.UiPreferences.showCalendar ? ", " + root.agendaText : "")
+            tooltipText: root.agendaText
+            selected: Logic.isActive(root.activeWidget, ["agenda", "clock"])
+            anchors.verticalCenter: parent.verticalCenter
+            padding: Shell.NovaScale.px(14)
+            itemHeight: Shell.NovaScale.px(32)
+            cornerRadius: height / 2
+            baseColor: Shell.NovaColors.surfaceRaised
+            outlineColor: Shell.NovaColors.border
+            onClicked: button => {
+                if (button === Qt.MiddleButton) root.navigate("clock")
+                else if (button === Qt.LeftButton) root.navigate("agenda")
+            }
+            Row {
+                spacing: root.pillGap
+                Text {
+                    id: timeText
+                    objectName: "agendaTime"
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: root.timeText
+                    color: Shell.NovaColors.textPrimary
+                    font.pixelSize: Shell.NovaScale.font(15)
+                    font.weight: Font.DemiBold
+                }
+                Rectangle {
+                    objectName: "agendaDivider1"
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: 1; height: Shell.NovaScale.px(16)
+                    color: Shell.NovaColors.border
+                    visible: Shell.UiPreferences.showCalendar && (calendarWord.visible || agendaLineText.visible)
+                }
+                Text {
+                    id: calendarWord
+                    objectName: "agendaLabel"
+                    anchors.verticalCenter: parent.verticalCenter
+                    visible: Shell.UiPreferences.showCalendar && !root.plan.calendarWord
+                    text: "Calendar"
+                    color: Shell.NovaColors.textPrimary
+                    font.pixelSize: Shell.NovaScale.font(15)
+                    font.weight: Font.DemiBold
+                }
+                Rectangle {
+                    objectName: "agendaDivider2"
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: 1; height: Shell.NovaScale.px(16)
+                    color: Shell.NovaColors.border
+                    visible: calendarWord.visible && agendaLineText.visible
+                }
+                Text {
+                    id: agendaLineText
+                    objectName: "agendaLine"
+                    anchors.verticalCenter: parent.verticalCenter
+                    visible: Shell.UiPreferences.showCalendar && !root.plan.agendaLine
+                    width: Math.min(Shell.NovaScale.px(220), implicitWidth)
+                    text: root.agendaText
+                    textFormat: Text.PlainText
+                    elide: Text.ElideRight
+                    color: Shell.NovaColors.textMuted
+                    font.pixelSize: Shell.NovaScale.font(14)
+                }
+            }
+        }
+
+        // L4 tray: chevron, then the icons inline when expanded
+        Row {
+            id: trayGroup
+            objectName: "trayGroup"
+            visible: root.trayWanted
+            spacing: Shell.NovaScale.px(2)
+            anchors.verticalCenter: parent.verticalCenter
+            BarItem {
+                id: trayChevron
+                objectName: "trayChevron"
+                name: root.trayExpanded ? "Hide tray icons" : "Show tray icons"
+                tooltipText: name
+                anchors.verticalCenter: parent.verticalCenter
+                onClicked: button => { if (button === Qt.LeftButton) root.trayExpanded = !root.trayExpanded }
+                SvgIcon {
+                    objectName: "trayChevronIcon"
+                    size: Shell.NovaScale.px(18)
+                    color: Shell.NovaColors.textPrimary
+                    body: root.trayExpanded
+                        ? '<path d="M6 15l6-6 6 6" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+                        : '<path d="M6 9l6 6 6-6" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+                }
+            }
+            Row {
+                id: tray
+                objectName: "tray"
+                visible: root.trayExpanded
+                spacing: Shell.NovaScale.px(2)
+                anchors.verticalCenter: parent.verticalCenter
+                Repeater {
+                    id: trayRepeater
+                    model: root.trayItems
+                    BarItem {
+                        id: trayEntry
+                        required property var modelData
+                        required property int index
+                        objectName: "trayItem-" + index
+                        name: modelData.title || modelData.id || "Tray item"
+                        tooltipText: modelData.tooltipTitle || modelData.title || ""
+                        onClicked: button => {
+                            if (button === Qt.LeftButton) modelData.activate()
+                            else if (button === Qt.MiddleButton) modelData.secondaryActivate()
+                            else if (button === Qt.RightButton && modelData.hasMenu) {
+                                var p = trayEntry.mapToItem(null, 0, 0)   // the menu opens at the item's top edge
+                                modelData.display(root.hostWindow, p.x, p.y)
+                            }
+                        }
+                        Image {
+                            source: trayEntry.modelData.icon
+                            width: Shell.NovaScale.px(18); height: width
+                            sourceSize: Qt.size(width * 2, height * 2)
+                            fillMode: Image.PreserveAspectFit
+                        }
+                    }
+                }
+            }
+        }
+
+        BarItem {
+            objectName: "keyboardItem"
+            visible: root.kb.visible
+            name: "Keyboard layout " + root.kb.tooltip
+            tooltipText: root.kb.tooltip
+            anchors.verticalCenter: parent.verticalCenter
+            onClicked: button => { if (button === Qt.LeftButton) root.hyprDispatch("switchxkblayout current next") }
+            Text {
+                text: root.kb.text
+                color: Shell.NovaColors.textPrimary
+                font.pixelSize: Shell.NovaScale.font(14)
+                font.weight: Font.DemiBold
+            }
+        }
+        // L6: only when there is no connection
+        BarItem {
+            objectName: "networkItem"
+            visible: Logic.networkOffline(root.net)
+            name: "Network, " + root.net.tooltip
+            tooltipText: root.net.tooltip
+            selected: root.activeWidget === "network"
+            anchors.verticalCenter: parent.verticalCenter
+            onClicked: button => { if (button === Qt.LeftButton) root.navigate("network") }
+            NetworkIcon {
+                icon: root.net.icon; bars: root.net.bars; badge: root.net.badge
+                size: Shell.NovaScale.px(20)
+                color: Shell.NovaColors.textPrimary
+            }
+        }
+        // L7: icon and volume text
+        BarItem {
+            id: soundItem
+            objectName: "soundItem"
+            visible: root.audioVisible
+            name: "Sound " + root.soundText
+            tooltipText: Logic.soundTooltip(root.audio)
+            selected: root.activeWidget === "volume"
+            anchors.verticalCenter: parent.verticalCenter
+            onClicked: button => {
+                if (button === Qt.MiddleButton) root.status.setMute("sink", "toggle")
+                else if (button === Qt.LeftButton) root.navigate("volume")
+            }
+            Row {
+                spacing: Shell.NovaScale.px(4)
+                Shell.BarStatusIcon {
+                    kind: "sound"
+                    anchors.verticalCenter: parent.verticalCenter
+                    volume: root.audio ? Logic.volumePercent(root.audio.volume) : 0
+                    muted: root.audio ? !!root.audio.muted : false
+                    foreground: Shell.NovaColors.textPrimary
+                    accent: Shell.NovaColors.accent
+                    width: Shell.NovaScale.px(20); height: width
+                }
+                Text {
+                    objectName: "soundText"
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: root.soundText
+                    color: Shell.NovaColors.textPrimary
+                    font.pixelSize: Shell.NovaScale.font(14)
+                }
+            }
+            Shell.VolumeWheel {}
+        }
+        BarItem {
+            objectName: "batteryItem"
+            visible: root.battery.visible
+            name: "Battery " + root.battery.text
+            tooltipText: root.battery.tooltip
+            selected: root.activeWidget === "battery"
+            anchors.verticalCenter: parent.verticalCenter
+            onClicked: button => { if (button === Qt.LeftButton) root.navigate("battery") }
+            Row {
+                spacing: Shell.NovaScale.px(4)
+                BatteryIcon {
+                    objectName: "batteryIcon"
+                    anchors.verticalCenter: parent.verticalCenter
+                    percent: root.battery.percent
+                    charging: root.battery.charging
+                    size: Shell.NovaScale.px(20)
+                    color: Shell.NovaColors.textPrimary
+                    fillColor: batteryText.color
+                }
+                Text {
+                    id: batteryText
+                    objectName: "batteryText"
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: root.battery.text
+                    color: root.battery.band === "error" ? Shell.NovaColors.danger
+                         : root.battery.band === "warning" ? Shell.NovaColors.warning
+                         : Shell.NovaColors.textPrimary
+                    font.pixelSize: Shell.NovaScale.font(14)
+                }
+            }
+        }
+        BarItem {
+            objectName: "notificationsItem"
+            name: root.unread ? "Notifications, unread" : "Notifications"
+            tooltipText: root.unread ? "Unread notifications" : "Notifications"
+            selected: root.activeWidget === "notifications"
+            anchors.verticalCenter: parent.verticalCenter
+            onClicked: button => { if (button === Qt.LeftButton) root.navigate("notifications") }
+            Shell.BarStatusIcon {
+                objectName: "notificationsIcon"
+                kind: "notifications"
+                unread: root.unread
+                foreground: Shell.NovaColors.textPrimary
+                accent: Shell.NovaColors.accent
+                surface: Qt.color(Shell.NovaColors.surface)
+                width: Shell.NovaScale.px(20); height: width
+            }
+        }
+
+        // L9: divider, date, control centre
+        Rectangle {
+            objectName: "dateDivider"
+            anchors.verticalCenter: parent.verticalCenter
+            width: 1; height: Shell.NovaScale.px(20)
+            color: Shell.NovaColors.border
+        }
+        BarItem {
+            id: dateItem
+            objectName: "dateItem"
+            visible: Shell.UiPreferences.showDate && !root.plan.date
+            name: "Date " + root.dateText
+            tooltipText: root.dateText
+            selected: root.activeWidget === "monthcalendar"
+            anchors.verticalCenter: parent.verticalCenter
+            onClicked: button => { if (button === Qt.LeftButton) root.navigate("monthcalendar") }
+            Text {
+                id: dateLabel
+                objectName: "dateText"
+                text: root.dateText
+                color: Shell.NovaColors.textPrimary
+                font.pixelSize: Shell.NovaScale.font(14)
+            }
+        }
+        BarItem {
+            id: controlItem
+            objectName: "controlCenterItem"
+            name: "Control centre"
+            tooltipText: "Control centre"
+            selected: root.activeWidget === "controlcenter"
+            anchors.verticalCenter: parent.verticalCenter
+            onClicked: button => { if (button === Qt.LeftButton) root.navigate("controlcenter") }
+            SvgIcon {
+                objectName: "slidersIcon"
+                size: Shell.NovaScale.px(20)
+                color: Shell.NovaColors.textPrimary
+                // three lines, each with a round knob at a different position
+                body: '<path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke-width="1.8" stroke-linecap="round"/>'
+                    + '<circle cx="8" cy="6" r="2.6"/><circle cx="16" cy="12" r="2.6"/><circle cx="10" cy="18" r="2.6"/>'
+            }
+        }
+    }
+}

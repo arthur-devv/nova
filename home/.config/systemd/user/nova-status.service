@@ -1,0 +1,15 @@
+[Unit]
+Description=Nova Status service (battery, power profile, system figures)
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/nova-status run
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=%t/nova
+
+[Install]
+WantedBy=default.target

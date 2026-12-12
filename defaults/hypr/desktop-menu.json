@@ -1,0 +1,15 @@
+{
+  "reducedMotion": false,
+  "highContrast": false,
+  "dockEnabled": false,
+  "showMedia": true,
+  "textScale": 1.0,
+  "fontFamily": "Inter",
+  "readingSpace": false,
+  "colorfulControls": true,
+  "extraReadingTime": false,
+  "showCalendar": true,
+  "showTray": true,
+  "showDate": true,
+  "density": "comfortable"
+}

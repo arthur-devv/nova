@@ -1,0 +1,17 @@
+[Unit]
+Description=Nova Character local activity suggestions
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/.local/lib/nova-character/nova_character.py daemon
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+RestrictAddressFamilies=AF_UNIX
+Nice=10
+
+[Install]
+WantedBy=default.target

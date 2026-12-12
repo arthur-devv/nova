@@ -1,0 +1,185 @@
+#!/usr/bin/python3
+"""Aurora's existing settings/commands translated to Hyprland 0.57 Lua.
+Not a general Hyprlang parser: unknown constructs fail visibly, never disappear.
+The original templates and settings remain the single source of truth.
+"""
+import json, os, re, subprocess, sys
+from pathlib import Path
+
+def lua(v):
+    if isinstance(v, bool): return str(v).lower()
+    if isinstance(v, (int, float)): return str(v)
+    if isinstance(v, dict): return '{' + ', '.join('['+lua(k)+']='+lua(x) for k,x in v.items()) + '}'
+    if isinstance(v, list): return '{' + ', '.join(map(lua,v)) + '}'
+    return json.dumps(str(v), ensure_ascii=False)
+
+def value(s):
+    s=s.strip()
+    if s in ('true','yes','on'): return True
+    if s in ('false','no','off'): return False
+    if re.fullmatch(r'-?\d+',s): return int(s)
+    if re.fullmatch(r'-?\d+\.\d+',s): return float(s)
+    if s.startswith('"') and s.endswith('"'): return s[1:-1]
+    return s
+
+def call(name, arg=None):
+    return 'hl.'+name+'('+('' if arg is None else lua(arg))+')'
+
+def dispatcher(name, arg='', mouse=False):
+    arg=arg.strip()
+    direction={'l':'left','r':'right','u':'up','d':'down'}
+    if name.startswith('hl.'): return name + (' '+arg if arg else '')
+    if name in ('exec','exec-once'): return call('dsp.exec_cmd',arg.removeprefix('-- ').strip())
+    if name in ('killactive','exit','togglefloating','centerwindow'):
+        return call({'killactive':'dsp.window.close','exit':'dsp.exit','togglefloating':'dsp.window.float','centerwindow':'dsp.window.center'}[name], {'action':'toggle'} if name=='togglefloating' else None)
+    if name=='submap': return call('dsp.submap',arg)
+    if name in ('workspace','focusmonitor','focuswindow','movefocus'):
+        key={'workspace':'workspace','focusmonitor':'monitor','focuswindow':'window','movefocus':'direction'}[name]
+        return call('dsp.focus',{key:direction.get(arg,arg) if key=='direction' else arg})
+    if name=='movewindow':
+        return call('dsp.window.drag') if mouse else call('dsp.window.move',{'direction':direction.get(arg,arg)})
+    if name=='resizewindow' and mouse: return call('dsp.window.resize')
+    if name=='resizeactive':
+        parts=arg.split(); exact=parts[0]=='exact'
+        if exact: parts=parts[1:]
+        if any('%' in p for p in parts):
+            def dimension(v,axis):
+                return 'math.floor(m.size.'+axis+'*'+str(float(v[:-1])/100)+')' if v.endswith('%') else str(float(v))
+            return 'function() local m=hl.get_active_monitor(); if m then hl.dispatch(hl.dsp.window.resize({x='+dimension(parts[0],'x')+', y='+dimension(parts[1],'y')+', relative='+lua(not exact)+'})) end end'
+        return call('dsp.window.resize',{'x':value(parts[0]),'y':value(parts[1]),'relative':not exact})
+    if name in ('movetoworkspace','movetoworkspacesilent'):
+        parts=arg.split(',',1); opts={'workspace':parts[0], 'follow':name=='movetoworkspace'}
+        if len(parts)>1: opts['window']=parts[1]
+        return call('dsp.window.move',opts)
+    if name=='moveworkspacetomonitor':
+        ws,monitor=arg.split(maxsplit=1)
+        return call('dsp.workspace.move',{'workspace':ws,'monitor':monitor})
+    if name=='fullscreen':
+        parts=arg.split()
+        return call('dsp.window.fullscreen',{'mode':'maximized' if parts and parts[0]=='1' else 'fullscreen','action':parts[1] if len(parts)>1 else 'toggle'})
+    if name=='movecursor':
+        x,y=arg.split(); return call('dsp.cursor.move',{'x':value(x),'y':value(y)})
+    if name=='dpms':
+        parts=arg.split(); opts={'action':{'off':'disable','on':'enable','toggle':'toggle'}[parts[0]]}
+        if len(parts)>1: opts['monitor']=parts[1]
+        return call('dsp.dpms',opts)
+    raise ValueError('Unsupported Aurora dispatcher: '+name)
+
+def keyword(name,arg):
+    parts=[x.strip() for x in arg.split(',')]
+    if name=='monitor':
+        opts={'output':parts[0]}
+        if parts[1]=='disable': opts['disabled']=True
+        else:
+            opts.update(mode=parts[1],position=parts[2],scale=value(parts[3]))
+            for i in range(4,len(parts),2): opts[parts[i]]=value(parts[i+1])
+        return call('monitor',opts)
+    if name=='workspace':
+        opts={'workspace':parts[0]}
+        for p in parts[1:]:
+            k,v=p.split(':',1); opts[k]=value(v)
+        return call('workspace_rule',opts)
+    if ':' in name or '.' in name: return call('config',{name.replace(':','.'):value(arg)})
+    raise ValueError('Unsupported Aurora keyword: '+name)
+
+class Converter:
+    def __init__(self): self.variables={}; self.out=[]; self.start=[]; self.stack=[]; self.rule=None; self.sources=[]
+    def expand(self,s):
+        return re.sub(r'\$([A-Za-z_][A-Za-z_0-9]*)',lambda m:self.variables.get(m[1],m[0]),s)
+    def read(self,path):
+        path=Path(os.path.expanduser(str(path))).resolve(); self.sources.append(str(path))
+        for n,raw in enumerate(path.read_text().splitlines(),1):
+            line=raw.strip()
+            if not line or line.startswith('#'): continue
+            try: self.line(line)
+            except Exception as e: raise ValueError(f'{path}:{n}: {e}') from e
+    def line(self,line):
+        if line.endswith('{'):
+            key=line[:-1].strip()
+            if key in ('layerrule','windowrule'): self.rule={'match':{}}; self.stack.append(key)
+            else: self.stack.append(key)
+            return
+        if line=='}':
+            key=self.stack.pop()
+            if key in ('layerrule','windowrule'):
+                self.out.append(call('layer_rule' if key=='layerrule' else 'window_rule',self.rule)); self.rule=None
+            return
+        key, val=map(str.strip,line.split('=',1)); val=self.expand(val)
+        if key.startswith('$'): self.variables[key[1:]]=val; return
+        if key=='source': self.read(val); return
+        if self.rule is not None:
+            if key.startswith('match:'): self.rule['match'][key[6:]]=value(val)
+            else: self.rule[key]=value(val)
+            return
+        if key=='submap':
+            self.out.append('end)' if val=='reset' else 'hl.define_submap('+lua(val)+', function()')
+        elif key.startswith('bind'):
+            parts=[v.strip() for v in val.split(',',3)]
+            mods,k,disp=parts[:3]; arg=parts[3] if len(parts)>3 else ''
+            # Migrate the old Nova default in existing generated settings.
+            if mods.upper() == 'SUPER' and k.upper() == 'TAB' and disp == 'exec' and arg == '~/.config/hypr/scripts/focus_next_monitor.sh':
+                mods += ' SHIFT'
+            flags={'e':'repeating','l':'locked','r':'release','m':'mouse','n':'non_consuming','t':'transparent','i':'ignore_mods'}
+            opts={flags[f]:True for f in key[4:]}
+            keys=' + '.join(mods.split()+[k])
+            self.out.append('hl.bind('+lua(keys)+', '+dispatcher(disp,arg,'m' in key[4:])+', '+lua(opts)+')')
+        elif key=='env':
+            k,v=val.split(',',1); self.out.append('hl.env('+lua(k)+', '+lua(v)+')')
+        elif key=='exec-once': self.start.append(val)
+        elif key=='exec': self.out.append(call('exec_cmd',val))
+        elif key in ('monitor','workspace'): self.out.append(keyword(key,val))
+        elif key=='gesture':
+            fingers,direction,action=map(str.strip,val.split(',',2)); self.out.append(call('gesture',{'fingers':int(fingers),'direction':direction,'action':action}))
+        elif key=='bezier':
+            name,*nums=map(str.strip,val.split(',')); a,b,c,d=map(float,nums)
+            self.out.append('hl.curve('+lua(name)+', '+lua({'type':'bezier','points':[[a,b],[c,d]]})+')')
+        elif key=='animation':
+            parts=[p.strip() for p in val.split(',')]
+            opts={'leaf':parts[0],'enabled':parts[1]=='1','speed':float(parts[2]),'bezier':parts[3]}
+            if len(parts)>4: opts['style']=parts[4]
+            self.out.append(call('animation',opts))
+        elif self.stack: self.out.append(call('config',{'.'.join(self.stack+[key]):value(val)}))
+        else: raise ValueError('Unsupported configuration key '+key)
+    def result(self):
+        if self.stack: raise ValueError('Unclosed configuration block')
+        # A function also permits restoring the missing startup processes in this session.
+        return '\n'.join(self.out)+ '\nfunction aurora_start()\n'+ '\n'.join(call('exec_cmd',s) for s in self.start)+'\nend\nhl.on("hyprland.start", aurora_start)\n'
+
+def translate(args):
+    # Only intercepted legacy mutations are translated; native queries are untouched.
+    if args[0]=='dispatch':
+        if len(args)<2: raise ValueError('Missing dispatcher')
+        rest=args[2:]
+        if rest[:1]==['--']: rest=rest[1:]
+        return 'hl.dispatch('+dispatcher(args[1],' '.join(rest))+')'
+    if args[0]=='keyword': return keyword(args[1],' '.join(args[2:]))
+    raise ValueError('Not a mutation')
+
+def main():
+    args=sys.argv[1:]
+    if args[:1]==['--config']:
+        c=Converter(); c.read(args[1]); print(c.result()+'-- AURORA_CONFIG_OK'); return
+    if args[:1]==['--translate']:
+        print(translate(args[1:])); return
+    # Keep batch ordering, and never split the contents of an exec command.
+    if args[:1]==['--batch']:
+        chunks=re.split(r'\s*;\s*(?=(?:dispatch|keyword|reload|getoption)\s)',args[1])
+        for chunk in chunks:
+            p=chunk.split(None,2)
+            if p[0] in ('dispatch','keyword'):
+                code=translate(p)
+                result=subprocess.run(['/usr/bin/hyprctl','eval',code],text=True,capture_output=True)
+            else: result=subprocess.run(['/usr/bin/hyprctl',*p],text=True,capture_output=True)
+            print(result.stdout,end=''); print(result.stderr,end='',file=sys.stderr)
+            if result.returncode or result.stdout.lstrip().startswith(('error:','Error')): sys.exit(result.returncode or 1)
+        return
+    if args and args[0] in ('dispatch','keyword'):
+        result=subprocess.run(['/usr/bin/hyprctl','eval',translate(args)],text=True,capture_output=True)
+        print(result.stdout,end=''); print(result.stderr,end='',file=sys.stderr)
+        sys.exit(result.returncode or int(result.stdout.lstrip().startswith(('error:','Error'))))
+    os.execv('/usr/bin/hyprctl',['hyprctl',*args])
+
+if __name__=='__main__':
+    try: main()
+    except (ValueError,IndexError,KeyError,OSError) as e:
+        print('Aurora Hyprland compatibility: '+str(e),file=sys.stderr);sys.exit(1)

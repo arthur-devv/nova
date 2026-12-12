@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch shared desktop recent-file history for Files
+
+[Path]
+PathChanged=%h/.local/share/recently-used.xbel
+Unit=files-recents.service
+
+[Install]
+WantedBy=default.target

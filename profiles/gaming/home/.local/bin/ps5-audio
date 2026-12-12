@@ -1,0 +1,16 @@
+#!/bin/bash
+
+for i in {1..30}; do
+    SOURCE=$(pactl list short sources 2>/dev/null | awk '$2 ~ /^alsa_input[.]pci-0000_0a_00[.]4[.]analog-stereo([.][0-9]+)?$/ {print $2; exit}')
+
+    if [[ -n "$SOURCE" ]]; then
+        pactl set-source-port "$SOURCE" analog-input-linein 2>/dev/null || true
+        pactl set-source-mute "$SOURCE" 0
+        pactl load-module module-loopback source="$SOURCE" latency_msec=50
+        exit $?
+    fi
+
+    sleep 1
+done
+
+exit 1

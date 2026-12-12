@@ -1,0 +1,30 @@
+# Maintainer change to original Nova files (not a clean-room replacement).
+id: CR-100
+component: optional gaming profile (machine-specific rules moved out of the core)
+licence: MIT   # project licence (LICENSE)
+status: verified
+replaces:
+  paths: []
+spec:
+  file: none — maintainer edit of original Nova files
+implementation:
+  sessions:
+    - id: maintainer
+      tool: Claude Code (maintainer session, outside the clean room)
+  notes: >
+    Moved the gaming workspace rules, the Amazon Luna SDR rule and the PS5
+    line-in loopback out of the core and the module list into
+    profiles/gaming/. hyprland.lua (since replaced by CR-006, which keeps this behaviour) loaded ~/.config/hypr/profile.d/*.lua in
+    order and skips a failing file. The installer drops the ps5-audio module
+    and checks profile dependencies.
+files:
+  - scripts/nova_install.py
+  - packages/dependencies.tsv
+  - scripts/scan-secrets.py   # ignore dotted code references in the secret-assignment rule
+  - profiles/gaming/README.md
+  - profiles/gaming/home/.config/hypr/profile.d/20-cloud-gaming-sdr.lua
+verification:
+  guard: pass
+  provenance: pass
+sign_off:
+  maintainer: pending

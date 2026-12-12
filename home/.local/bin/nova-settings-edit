@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""nova-settings-edit: small back end for the Nova settings editor.
+
+Commands: load | defaults | save (JSON on standard input).
+Settings content is data only: nothing is executed and the compiler is not run.
+"""
+
+import ast
+import json
+import os
+import sys
+
+MAX_INPUT = 1024 * 1024
+
+
+def _lib_dir():
+    env = os.environ.get("NOVA_LIB_DIR")
+    if env:
+        return env
+    here = os.path.dirname(os.path.realpath(__file__))
+    return os.path.normpath(os.path.join(here, "..", "lib", "nova"))
+
+
+sys.path.insert(0, _lib_dir())
+import novasettings  # noqa: E402
+import novacompile  # noqa: E402
+
+
+def action_names():
+    """Sorted action names the compiler knows.
+
+    Uses a public table if novacompile has one; otherwise reads the string
+    constants the dispatcher compares the action against (source is parsed,
+    never executed).
+    """
+    for attr in ("ACTIONS", "ACTION_TABLE"):
+        table = getattr(novacompile, attr, None)
+        if table:
+            return sorted(str(k) for k in table)
+    try:
+        with open(novacompile.__file__, "r", encoding="utf-8") as fh:
+            tree = ast.parse(fh.read())
+    except (OSError, SyntaxError, ValueError, AttributeError):
+        return []
+    names = set()
+    for fn in ast.walk(tree):
+        if not (isinstance(fn, ast.FunctionDef) and fn.name == "_dispatcher"):
+            continue
+        for node in ast.walk(fn):
+            if isinstance(node, ast.Dict):
+                for k in node.keys:
+                    if isinstance(k, ast.Constant) and isinstance(k.value, str):
+                        names.add(k.value)
+            elif isinstance(node, ast.Compare) and isinstance(node.left, ast.Name) \
+                    and node.left.id == "action":
+                for comp in node.comparators:
+                    for c in ast.walk(comp):
+                        if isinstance(c, ast.Constant) and isinstance(c.value, str):
+                            names.add(c.value)
+    return sorted(names)
+
+
+def emit(obj):
+    sys.stdout.write(json.dumps(obj, ensure_ascii=False) + "\n")
+
+
+def cmd_load():
+    path = novasettings.default_path()
+    exists = os.path.exists(path)
+    settings, diags = novasettings.load(path)
+    if not exists and not diags:
+        diags = [{"level": "warning", "pointer": "",
+                  "message": "the file does not exist; defaults apply"}]
+    emit({"path": path, "exists": exists, "settings": settings,
+          "diagnostics": diags, "actions": action_names()})
+    return 0
+
+
+def cmd_defaults():
+    path = os.path.join(os.path.dirname(os.path.realpath(__file__)),
+                        "..", "share", "nova", "default-settings.json")
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            data = json.load(fh)
+        emit(data)
+    except (OSError, ValueError):
+        emit(novasettings.DEFAULTS)
+    return 0
+
+
+def _fail(message, pointer=""):
+    emit({"ok": False, "diagnostics": [
+        {"level": "error", "pointer": pointer, "message": message}]})
+    return 1
+
+
+def cmd_save():
+    raw = sys.stdin.buffer.read(MAX_INPUT + 1)
+    if len(raw) > MAX_INPUT:
+        return _fail("input is larger than 1 MiB")
+    try:
+        doc = json.loads(raw.decode("utf-8"))
+    except (ValueError, RecursionError):
+        return _fail("input is not valid JSON")
+    diags = novasettings.validate(doc)
+    errors = [d for d in diags if d["level"] == "error"]
+    if errors:
+        emit({"ok": False, "diagnostics": diags})
+        return 1
+    try:
+        novasettings.save(doc)
+    except novasettings.SettingsError as exc:
+        emit({"ok": False, "diagnostics": exc.diagnostics or
+              [{"level": "error", "pointer": "", "message": "settings could not be saved"}]})
+        return 1
+    except OSError:
+        return _fail("the settings file could not be written")
+    saved = dict(doc)
+    if "version" not in saved:
+        saved = {"version": 2, **saved}
+    emit({"ok": True, "settings": saved,
+          "diagnostics": [d for d in diags if d["level"] != "error"]})
+    return 0
+
+
+COMMANDS = {"load": cmd_load, "defaults": cmd_defaults, "save": cmd_save}
+
+
+def main(argv):
+    if len(argv) != 2 or argv[1] not in COMMANDS:
+        sys.stderr.write("usage: nova-settings-edit load|defaults|save\n")
+        return 2
+    return COMMANDS[argv[1]]()
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

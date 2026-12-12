@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# nova-cava: run cava with Nova's base settings, colour fragment and user overrides.
+set -euo pipefail
+
+cfg="${XDG_CONFIG_HOME:-$HOME/.config}/cava"
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/nova/cava"
+base="$cfg/nova-base.ini"
+colors="$cfg/colors"
+user="$cfg/user.ini"
+
+emit_config() {
+  cat -- "$base"
+  printf '\n'
+  if [[ -f $colors ]]; then cat -- "$colors"; printf '\n'; fi
+  if [[ -f $user ]]; then cat -- "$user"; printf '\n'; fi
+}
+
+if [[ ! -f $base ]]; then
+  echo "nova-cava: missing base config: $base" >&2
+  exit 1
+fi
+
+if [[ ${1-} == --print-config ]]; then
+  emit_config
+  exit 0
+fi
+
+# Find cava on PATH, skipping this script (even through symlinks/wrappers).
+self="$(readlink -f -- "${BASH_SOURCE[0]}")"
+real=""
+IFS=: read -r -a dirs <<< "${PATH-}"
+for d in "${dirs[@]}"; do
+  [[ -n $d ]] || d=.
+  c="$d/cava"
+  [[ -f $c && -x $c ]] || continue
+  [[ "$(readlink -f -- "$c")" == "$self" ]] && continue
+  real="$c"
+  break
+done
+if [[ -z $real ]]; then
+  echo "nova-cava: cava not found on PATH" >&2
+  exit 127
+fi
+
+mkdir -p -- "$cache"
+chmod 0700 -- "$cache"
+tmp="$(mktemp -- "$cache/config.XXXXXX")"
+trap 'rm -f -- "$tmp"' EXIT
+emit_config > "$tmp"
+chmod 0644 -- "$tmp"
+mv -f -- "$tmp" "$cache/config"
+trap - EXIT
+
+exec "$real" -p "$cache/config" "$@"

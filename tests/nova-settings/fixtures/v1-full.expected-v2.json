@@ -1,0 +1,402 @@
+{
+  "version": 2,
+  "general": {
+    "workspaceCount": 8,
+    "showGuideAtStartup": false,
+    "showHelpButton": false
+  },
+  "interface": {
+    "scale": 1.25
+  },
+  "wallpaper": {
+    "folder": "~/Pictures/Walls"
+  },
+  "keyboard": {
+    "layouts": [
+      "us",
+      "de"
+    ],
+    "options": [
+      "grp:alt_shift_toggle",
+      "caps:escape"
+    ]
+  },
+  "updates": {
+    "source": "https://updates.nova.invalid/feed",
+    "channel": "testing"
+  },
+  "keybindings": {
+    "mainModifier": "SUPER",
+    "list": [
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "Return",
+        "action": "exec",
+        "argument": "kitty",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN",
+          "SHIFT"
+        ],
+        "key": "Q",
+        "action": "killactive",
+        "argument": "",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "SUPER",
+          "ALT"
+        ],
+        "key": "L",
+        "action": "exec",
+        "argument": "hyprlock",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "SUPER",
+          "ALT"
+        ],
+        "key": "T",
+        "action": "exec",
+        "argument": "foot",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "CTRL",
+          "ALT"
+        ],
+        "key": "Delete",
+        "action": "exit",
+        "argument": "",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "CTRL",
+          "SHIFT"
+        ],
+        "key": "Escape",
+        "action": "exec",
+        "argument": "btop",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "SUPER"
+        ],
+        "key": "D",
+        "action": "exec",
+        "argument": "launcher",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "SUPER",
+          "SHIFT"
+        ],
+        "key": "D",
+        "action": "togglefloating",
+        "argument": "",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "SUPER"
+        ],
+        "key": "E",
+        "action": "exec",
+        "argument": "files",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "SHIFT"
+        ],
+        "key": "F1",
+        "action": "exec",
+        "argument": "help",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "SUPER"
+        ],
+        "key": "F2",
+        "action": "fullscreen",
+        "argument": "1",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "ALT",
+          "CTRL"
+        ],
+        "key": "F3",
+        "action": "exec",
+        "argument": "x",
+        "flags": []
+      },
+      {
+        "modifiers": [],
+        "key": "Print",
+        "action": "exec",
+        "argument": "screenshot",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "equal",
+        "action": "resizeactive",
+        "argument": "10 0",
+        "flags": [
+          "repeat"
+        ]
+      },
+      {
+        "modifiers": [],
+        "key": "XF86AudioRaiseVolume",
+        "action": "exec",
+        "argument": "vol up",
+        "flags": [
+          "repeat"
+        ]
+      },
+      {
+        "modifiers": [],
+        "key": "XF86AudioMute",
+        "action": "exec",
+        "argument": "vol mute",
+        "flags": [
+          "locked"
+        ]
+      },
+      {
+        "modifiers": [
+          "SUPER"
+        ],
+        "key": "Super_L",
+        "action": "exec",
+        "argument": "menu",
+        "flags": [
+          "release"
+        ]
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "mouse:272",
+        "action": "movewindow",
+        "argument": "",
+        "flags": [
+          "mouse"
+        ]
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "mouse:273",
+        "action": "resizewindow",
+        "argument": "",
+        "flags": [
+          "mouse"
+        ]
+      },
+      {
+        "modifiers": [],
+        "key": "code:10",
+        "action": "exec",
+        "argument": "noop",
+        "flags": [
+          "nonConsuming"
+        ]
+      },
+      {
+        "modifiers": [],
+        "key": "XF86MonBrightnessUp",
+        "action": "exec",
+        "argument": "bright up",
+        "flags": [
+          "repeat",
+          "locked"
+        ]
+      },
+      {
+        "modifiers": [],
+        "key": "XF86MonBrightnessDown",
+        "action": "exec",
+        "argument": "bright down",
+        "flags": [
+          "locked",
+          "repeat"
+        ]
+      },
+      {
+        "modifiers": [
+          "SUPER"
+        ],
+        "key": "F9",
+        "action": "exec",
+        "argument": "lr",
+        "flags": [
+          "locked",
+          "release"
+        ]
+      },
+      {
+        "modifiers": [
+          "ALT"
+        ],
+        "key": "mouse:274",
+        "action": "movewindow",
+        "argument": "",
+        "flags": [
+          "mouse",
+          "nonConsuming"
+        ]
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "2",
+        "action": "workspace",
+        "argument": "2",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "3",
+        "action": "workspace",
+        "argument": "3",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "4",
+        "action": "workspace",
+        "argument": "4",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "5",
+        "action": "workspace",
+        "argument": "5",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "1",
+        "action": "workspace",
+        "argument": "1x",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN",
+          "SHIFT"
+        ],
+        "key": "1",
+        "action": "movetoworkspace",
+        "argument": "1",
+        "flags": []
+      }
+    ]
+  },
+  "startup": [
+    {
+      "command": "waybar & disown",
+      "shell": true
+    },
+    {
+      "command": "nm-applet --indicator",
+      "shell": true
+    },
+    {
+      "command": "sh -c 'sleep 2; notify-send hi' && true",
+      "shell": true
+    },
+    {
+      "command": "FOO=bar app --opt \"a b\" | cat",
+      "shell": true
+    },
+    {
+      "command": "swayidle -w; echo done > /dev/null",
+      "shell": true
+    }
+  ],
+  "monitors": [
+    {
+      "match": {
+        "description": "Example Corp 27in ABC123"
+      },
+      "mode": {
+        "width": 2560,
+        "height": 1440,
+        "refresh": 143.97
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "scale": 1,
+      "transform": 0,
+      "enabled": true
+    },
+    {
+      "match": {
+        "name": "HDMI-A-1"
+      },
+      "mode": {
+        "width": 1920,
+        "height": 1080,
+        "refresh": 60
+      },
+      "position": {
+        "x": 2560,
+        "y": 0
+      },
+      "scale": 1.5,
+      "transform": 1,
+      "enabled": true
+    },
+    {
+      "match": {
+        "name": "eDP-1"
+      },
+      "mode": "preferred",
+      "position": {
+        "x": 0,
+        "y": 1440
+      },
+      "scale": 2,
+      "transform": 0,
+      "enabled": true
+    }
+  ],
+  "legacy": {
+    "apiToken": "s3cret-token-value",
+    "extraNote": {
+      "a": 1
+    }
+  }
+}

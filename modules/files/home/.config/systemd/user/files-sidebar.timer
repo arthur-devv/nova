@@ -1,0 +1,8 @@
+[Unit]
+Description=Update Files sidebar while the file manager is open
+[Timer]
+OnBootSec=30
+OnUnitActiveSec=30
+AccuracySec=5
+[Install]
+WantedBy=timers.target

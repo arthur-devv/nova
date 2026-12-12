@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""Write Nova's base desktop configuration (Hyprland, idle, GTK, Qt, kitty)."""
+
+import argparse
+import os
+import sys
+
+_here = os.path.dirname(os.path.realpath(__file__))
+sys.path.insert(0, os.path.join(_here, "..", "lib", "nova"))
+
+import novabase  # noqa: E402
+
+
+def _names(values, allowed, option, parser):
+    out = []
+    for value in values or []:
+        for name in value.split(","):
+            if name not in allowed:
+                parser.error(f"unknown name for {option}: {name!r} (choose from {', '.join(allowed)})")
+            out.append(name)
+    return out
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="nova-base", description=__doc__)
+    parser.add_argument("--dry-run", action="store_true", help="write nothing")
+    parser.add_argument("--only", action="append", metavar="LIST",
+                        help="comma list of: " + ",".join(novabase.GROUPS))
+    parser.add_argument("--force", action="append", metavar="NAME", default=[],
+                        help="overwrite a user-owned file group (backup is made)")
+    parser.add_argument("--theme", metavar="FILE", help="aurora-theme.json to use")
+    args = parser.parse_args(argv)
+    only = _names(args.only, novabase.GROUPS, "--only", parser)
+    force = _names(args.force, novabase.GROUPS, "--force", parser)
+
+    home = os.environ.get("HOME")
+    if not home or not os.path.isabs(home):
+        print("nova-base: HOME is not set to an absolute path", file=sys.stderr)
+        return 2
+    inputs, warnings = novabase.load_inputs(home, args.theme)
+    for text in warnings:
+        print(f"nova-base: warning: {text}", file=sys.stderr)
+    results = novabase.apply(home, inputs, only=only or None, force=force,
+                             dry_run=args.dry_run)
+    for res in results:
+        suffix = "  [dry run]" if args.dry_run and res.status == "written" else ""
+        print(res.line() + suffix)
+    return 1 if any(r.failed for r in results) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

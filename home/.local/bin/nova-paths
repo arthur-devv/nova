@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""nova-paths: print (and create) Nova's cache, state, runtime and log folders."""
+
+import os
+import sys
+
+_LIB = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.realpath(__file__))), "lib", "nova"
+)
+sys.path.insert(0, _LIB)
+
+import novapaths  # noqa: E402
+
+USAGE = """\
+usage: nova-paths <cache|state|runtime|logs> <area>
+       nova-paths migrate [--force]
+       nova-paths --help
+
+Prints the absolute path of Nova's folder for <area>, creating it if needed.
+Exit status: 0 success, 1 failure (message on stderr), 2 usage error.
+
+  migrate [--force]   copy state from the old Quickshell folders (never
+                      deletes or overwrites); runs once unless --force.
+"""
+
+
+def usage_error(message=None):
+    if message:
+        sys.stderr.write("nova-paths: %s\n" % message)
+    sys.stderr.write(USAGE)
+    return 2
+
+
+def print_path(path):
+    sys.stdout.buffer.write(os.fsencode(str(path)) + b"\n")
+    sys.stdout.buffer.flush()
+
+
+def run_lookup(kind, area):
+    try:
+        path = novapaths.lookup(kind, area)
+    except ValueError as exc:
+        return usage_error(str(exc))
+    except OSError as exc:
+        sys.stderr.write("nova-paths: %s\n" % exc)
+        return 1
+    print_path(path)
+    return 0
+
+
+def run_migrate(force):
+    try:
+        result = novapaths.migrate(force=force)
+    except OSError as exc:
+        sys.stderr.write("nova-paths: migration failed: %s\n" % exc)
+        return 1
+    if result["already_done"]:
+        sys.stderr.write("nova-paths: already migrated (use --force to run again)\n")
+        return 0
+    print(
+        "migrated: %d copied, %d skipped, %d conflicts"
+        % (result["copied"], result["skipped"], result["conflicts"])
+    )
+    for label in result["conflict_list"]:
+        print("conflict: %s" % label)
+    for message in result["failure_list"]:
+        print("failed: %s" % message)
+    return 1 if result["failures"] else 0
+
+
+def run_serve():
+    """Internal: read "<kind> <area>" lines on stdin and create those folders.
+
+    Used by the QML singleton as its single helper process. Failures are
+    reported on stderr as "ERR <kind> <area> <message>".
+    """
+    for raw in sys.stdin.buffer:
+        line = os.fsdecode(raw).rstrip("\n")
+        parts = line.split(" ")
+        if len(parts) != 2 or parts[0] not in novapaths.KINDS:
+            sys.stderr.write("ERR bad-request - invalid request\n")
+        else:
+            try:
+                novapaths.lookup(parts[0], parts[1])
+            except (ValueError, OSError) as exc:
+                sys.stderr.write("ERR %s %s %s\n" % (parts[0], parts[1], exc))
+        sys.stderr.flush()
+    return 0
+
+
+def main(argv):
+    if argv == ["--help"]:
+        sys.stdout.write(USAGE)
+        return 0
+    if len(argv) == 2 and argv[0] in novapaths.KINDS:
+        return run_lookup(argv[0], argv[1])
+    if argv and argv[0] == "migrate":
+        rest = argv[1:]
+        if rest == []:
+            return run_migrate(False)
+        if rest == ["--force"]:
+            return run_migrate(True)
+    if argv == ["serve"]:
+        return run_serve()
+    return usage_error()
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

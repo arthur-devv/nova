@@ -1,0 +1,32 @@
+name: Bug report
+description: Report a reproducible problem with Nova
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Nova version
+      description: Paste the contents of ~/.config/hypr/VERSION.
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Versions
+      description: Output of `hyprctl version | head -1` and `quickshell --version`, and your GPU if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Steps, expected result and actual result
+      description: Remove user names, host names, network and device names from logs and screenshots.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log lines
+      description: Relevant lines from $XDG_RUNTIME_DIR/quickshell/by-id/*/log.log or the installer output.
+      render: text

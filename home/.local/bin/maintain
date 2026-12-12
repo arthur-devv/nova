@@ -1,0 +1,106 @@
+#!/usr/bin/env bash
+# maintain — weekly userspace housekeeping. No root needed.
+# Run by hand any time, or automatically via maintain.timer.
+#   maintain            full run
+#   maintain --check    report only, change nothing
+set -uo pipefail
+
+DRY=0
+[ "${1:-}" = "--check" ] && DRY=1
+
+say()  { printf '\033[1;38;2;122;162;247m▸\033[0m %s\n' "$*"; }
+warn() { printf '\033[1;38;2;224;175;104m!\033[0m %s\n' "$*"; }
+run()  { if [ "$DRY" = 1 ]; then printf '   would run: %s\n' "$*"; else "$@" >/dev/null 2>&1; fi; }
+
+# The Nova repository: $NOVA_REPO, or the location install.sh recorded.
+NOVA_REPO="${NOVA_REPO:-$(python3 -I -c 'import json,sys,os; print(json.load(open(os.path.expanduser("~/.local/state/nova/install.json"))).get("repository",""))' 2>/dev/null)}"
+# The retired bare repository, checked only while it still exists.
+LEGACY_DOTS=(git --git-dir="$HOME/.dotfiles" --work-tree="$HOME")
+
+# ── 1. uncommitted work ────────────────────────────────────────────
+say "Checking for unsaved work"
+dirty=0
+if [ -n "$NOVA_REPO" ] && [ -d "$NOVA_REPO/.git" ]; then
+    n=$(git -C "$NOVA_REPO" status --porcelain 2>/dev/null | wc -l)
+    [ "$n" -gt 0 ] && { warn "nova: $n uncommitted change(s) in $NOVA_REPO"; dirty=1; }
+else
+    warn "nova: repository location unknown (set NOVA_REPO or run install.sh)"
+fi
+if [ -d "$HOME/.dotfiles" ]; then
+    n=$("${LEGACY_DOTS[@]}" status --porcelain 2>/dev/null | wc -l)
+    [ "$n" -gt 0 ] && { warn "legacy dotfiles: $n uncommitted change(s) (superseded by the Nova repository)"; dirty=1; }
+fi
+
+for d in "$HOME"/Development/*/; do
+    [ -d "$d/.git" ] || { warn "$(basename "$d"): not under version control"; dirty=1; continue; }
+    n=$(git -C "$d" status --porcelain 2>/dev/null | wc -l)
+    [ "$n" -gt 0 ] && { warn "$(basename "$d"): $n uncommitted change(s)"; dirty=1; }
+    if git -C "$d" remote get-url origin >/dev/null 2>&1; then
+        b=$(git -C "$d" rev-parse --abbrev-ref HEAD 2>/dev/null)
+        ahead=$(git -C "$d" rev-list --count "origin/$b..$b" 2>/dev/null || echo 0)
+        [ "${ahead:-0}" -gt 0 ] && { warn "$(basename "$d"): $ahead commit(s) not pushed"; dirty=1; }
+    else
+        warn "$(basename "$d"): no remote — nothing is backed up off-machine"
+        dirty=1
+    fi
+done
+[ "$dirty" = 0 ] && say "  all clean"
+
+# ── 2. caches ──────────────────────────────────────────────────────
+say "Pruning caches"
+before=$(du -sm "$HOME/.cache" 2>/dev/null | cut -f1)
+
+# yay's build cache keeps every source tree it ever built
+if [ -d "$HOME/.cache/yay" ]; then
+    sz=$(du -sh "$HOME/.cache/yay" 2>/dev/null | cut -f1)
+    say "  yay build cache: $sz"
+    run find "$HOME/.cache/yay" -mindepth 1 -maxdepth 1 -type d -mtime +30 -exec rm -rf {} +
+fi
+
+# clipboard history grows without bound
+if [ -d "$HOME/.cache/cliphist" ]; then
+    sz=$(du -sh "$HOME/.cache/cliphist" 2>/dev/null | cut -f1)
+    say "  cliphist: $sz"
+    if [ "$(du -sm "$HOME/.cache/cliphist" | cut -f1)" -gt 200 ]; then
+        warn "  cliphist over 200 MB — clear with: cliphist wipe"
+    fi
+fi
+
+# generic: anything untouched for 90+ days in per-app cache dirs
+run find "$HOME/.cache" -mindepth 2 -type f -atime +90 -delete
+run find "$HOME/.cache" -mindepth 1 -type d -empty -delete
+
+after=$(du -sm "$HOME/.cache" 2>/dev/null | cut -f1)
+[ "$DRY" = 0 ] && say "  .cache: ${before} MB → ${after} MB"
+
+# ── 3. git repo upkeep ─────────────────────────────────────────────
+say "Compacting git repos"
+[ -n "$NOVA_REPO" ] && [ -d "$NOVA_REPO/.git" ] && run git -C "$NOVA_REPO" gc --auto --quiet
+[ -d "$HOME/.dotfiles" ] && run "${LEGACY_DOTS[@]}" gc --auto --quiet
+for d in "$HOME"/Development/*/; do
+    [ -d "$d/.git" ] && run git -C "$d" gc --auto --quiet
+done
+
+# ── 4. trash ───────────────────────────────────────────────────────
+if [ -d "$HOME/.local/share/Trash/files" ]; then
+    n=$(find "$HOME/.local/share/Trash/files" -mindepth 1 -maxdepth 1 2>/dev/null | wc -l)
+    if [ "$n" -gt 0 ]; then
+        say "Trash: $n item(s), emptying anything older than 30 days"
+        run find "$HOME/.local/share/Trash/files" -mindepth 1 -maxdepth 1 -mtime +30 -exec rm -rf {} +
+    fi
+fi
+
+# ── 5. things only you can do (needs root) ─────────────────────────
+say "Needs your attention (root required)"
+if command -v paccache >/dev/null; then
+    c=$(du -sh /var/cache/pacman/pkg 2>/dev/null | cut -f1)
+    [ -n "$c" ] && echo "   pacman cache is $c — trim with: sudo paccache -rk2"
+fi
+if command -v pacman >/dev/null; then
+    orph=$(pacman -Qtdq 2>/dev/null | wc -l)
+    [ "$orph" -gt 0 ] && echo "   $orph orphaned package(s) — remove with: sudo pacman -Rns \$(pacman -Qtdq)"
+fi
+j=$(journalctl --disk-usage 2>/dev/null | grep -oE '[0-9.]+[MG]' | head -1)
+[ -n "$j" ] && echo "   journal is $j — trim with: sudo journalctl --vacuum-size=200M"
+
+say "Done."

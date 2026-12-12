@@ -1,0 +1,7554 @@
+[
+ {
+  "name": "empty-object",
+  "valid": true,
+  "doc": {}
+ },
+ {
+  "name": "full-defaults",
+  "valid": true,
+  "doc": {
+   "version": 2
+  }
+ },
+ {
+  "name": "unknown-keys-ok",
+  "valid": true,
+  "doc": {
+   "extra": 1,
+   "general": {
+    "x": 2
+   }
+  }
+ },
+ {
+  "name": "ok:general.workspaceCount:0",
+  "valid": true,
+  "doc": {
+   "general": {
+    "workspaceCount": 1
+   }
+  }
+ },
+ {
+  "name": "ok:general.workspaceCount:1",
+  "valid": true,
+  "doc": {
+   "general": {
+    "workspaceCount": 20
+   }
+  }
+ },
+ {
+  "name": "bad:general.workspaceCount:0",
+  "valid": false,
+  "doc": {
+   "general": {
+    "workspaceCount": 0
+   }
+  }
+ },
+ {
+  "name": "bad:general.workspaceCount:1",
+  "valid": false,
+  "doc": {
+   "general": {
+    "workspaceCount": 21
+   }
+  }
+ },
+ {
+  "name": "bad:general.workspaceCount:2",
+  "valid": false,
+  "doc": {
+   "general": {
+    "workspaceCount": "5"
+   }
+  }
+ },
+ {
+  "name": "bad:general.workspaceCount:3",
+  "valid": false,
+  "doc": {
+   "general": {
+    "workspaceCount": 5.5
+   }
+  }
+ },
+ {
+  "name": "bad:general.workspaceCount:4",
+  "valid": false,
+  "doc": {
+   "general": {
+    "workspaceCount": true
+   }
+  }
+ },
+ {
+  "name": "bad:general.workspaceCount:5",
+  "valid": false,
+  "doc": {
+   "general": {
+    "workspaceCount": null
+   }
+  }
+ },
+ {
+  "name": "ok:general.showGuideAtStartup:0",
+  "valid": true,
+  "doc": {
+   "general": {
+    "showGuideAtStartup": true
+   }
+  }
+ },
+ {
+  "name": "ok:general.showGuideAtStartup:1",
+  "valid": true,
+  "doc": {
+   "general": {
+    "showGuideAtStartup": false
+   }
+  }
+ },
+ {
+  "name": "bad:general.showGuideAtStartup:0",
+  "valid": false,
+  "doc": {
+   "general": {
+    "showGuideAtStartup": 1
+   }
+  }
+ },
+ {
+  "name": "bad:general.showGuideAtStartup:1",
+  "valid": false,
+  "doc": {
+   "general": {
+    "showGuideAtStartup": "true"
+   }
+  }
+ },
+ {
+  "name": "bad:general.showGuideAtStartup:2",
+  "valid": false,
+  "doc": {
+   "general": {
+    "showGuideAtStartup": null
+   }
+  }
+ },
+ {
+  "name": "ok:general.showHelpButton:0",
+  "valid": true,
+  "doc": {
+   "general": {
+    "showHelpButton": true
+   }
+  }
+ },
+ {
+  "name": "bad:general.showHelpButton:0",
+  "valid": false,
+  "doc": {
+   "general": {
+    "showHelpButton": 0
+   }
+  }
+ },
+ {
+  "name": "bad:general.showHelpButton:1",
+  "valid": false,
+  "doc": {
+   "general": {
+    "showHelpButton": "no"
+   }
+  }
+ },
+ {
+  "name": "ok:interface.scale:0",
+  "valid": true,
+  "doc": {
+   "interface": {
+    "scale": 0.5
+   }
+  }
+ },
+ {
+  "name": "ok:interface.scale:1",
+  "valid": true,
+  "doc": {
+   "interface": {
+    "scale": 3.0
+   }
+  }
+ },
+ {
+  "name": "ok:interface.scale:2",
+  "valid": true,
+  "doc": {
+   "interface": {
+    "scale": 1
+   }
+  }
+ },
+ {
+  "name": "ok:interface.scale:3",
+  "valid": true,
+  "doc": {
+   "interface": {
+    "scale": 2.5
+   }
+  }
+ },
+ {
+  "name": "bad:interface.scale:0",
+  "valid": false,
+  "doc": {
+   "interface": {
+    "scale": 0.4
+   }
+  }
+ },
+ {
+  "name": "bad:interface.scale:1",
+  "valid": false,
+  "doc": {
+   "interface": {
+    "scale": 3.1
+   }
+  }
+ },
+ {
+  "name": "bad:interface.scale:2",
+  "valid": false,
+  "doc": {
+   "interface": {
+    "scale": "1"
+   }
+  }
+ },
+ {
+  "name": "bad:interface.scale:3",
+  "valid": false,
+  "doc": {
+   "interface": {
+    "scale": true
+   }
+  }
+ },
+ {
+  "name": "ok:wallpaper.folder:0",
+  "valid": true,
+  "doc": {
+   "wallpaper": {
+    "folder": "/a/b"
+   }
+  }
+ },
+ {
+  "name": "ok:wallpaper.folder:1",
+  "valid": true,
+  "doc": {
+   "wallpaper": {
+    "folder": "~/x"
+   }
+  }
+ },
+ {
+  "name": "ok:wallpaper.folder:2",
+  "valid": true,
+  "doc": {
+   "wallpaper": {
+    "folder": "~/"
+   }
+  }
+ },
+ {
+  "name": "bad:wallpaper.folder:0",
+  "valid": false,
+  "doc": {
+   "wallpaper": {
+    "folder": "rel/x"
+   }
+  }
+ },
+ {
+  "name": "bad:wallpaper.folder:1",
+  "valid": false,
+  "doc": {
+   "wallpaper": {
+    "folder": "~"
+   }
+  }
+ },
+ {
+  "name": "bad:wallpaper.folder:2",
+  "valid": false,
+  "doc": {
+   "wallpaper": {
+    "folder": ""
+   }
+  }
+ },
+ {
+  "name": "bad:wallpaper.folder:3",
+  "valid": false,
+  "doc": {
+   "wallpaper": {
+    "folder": "~user/x"
+   }
+  }
+ },
+ {
+  "name": "bad:wallpaper.folder:4",
+  "valid": false,
+  "doc": {
+   "wallpaper": {
+    "folder": 5
+   }
+  }
+ },
+ {
+  "name": "bad:wallpaper.folder:5",
+  "valid": false,
+  "doc": {
+   "wallpaper": {
+    "folder": "/a\u0000b"
+   }
+  }
+ },
+ {
+  "name": "ok:keyboard.layouts:0",
+  "valid": true,
+  "doc": {
+   "keyboard": {
+    "layouts": [
+     "us"
+    ]
+   }
+  }
+ },
+ {
+  "name": "ok:keyboard.layouts:1",
+  "valid": true,
+  "doc": {
+   "keyboard": {
+    "layouts": [
+     "us",
+     "de(nodeadkeys)"
+    ]
+   }
+  }
+ },
+ {
+  "name": "ok:keyboard.layouts:2",
+  "valid": true,
+  "doc": {
+   "keyboard": {
+    "layouts": [
+     "us",
+     "us",
+     "us",
+     "us",
+     "us",
+     "us",
+     "us",
+     "us"
+    ]
+   }
+  }
+ },
+ {
+  "name": "bad:keyboard.layouts:0",
+  "valid": false,
+  "doc": {
+   "keyboard": {
+    "layouts": []
+   }
+  }
+ },
+ {
+  "name": "bad:keyboard.layouts:1",
+  "valid": false,
+  "doc": {
+   "keyboard": {
+    "layouts": "us"
+   }
+  }
+ },
+ {
+  "name": "bad:keyboard.layouts:2",
+  "valid": false,
+  "doc": {
+   "keyboard": {
+    "layouts": [
+     "US"
+    ]
+   }
+  }
+ },
+ {
+  "name": "bad:keyboard.layouts:3",
+  "valid": false,
+  "doc": {
+   "keyboard": {
+    "layouts": [
+     "u"
+    ]
+   }
+  }
+ },
+ {
+  "name": "bad:keyboard.layouts:4",
+  "valid": false,
+  "doc": {
+   "keyboard": {
+    "layouts": [
+     "us",
+     "us",
+     "us",
+     "us",
+     "us",
+     "us",
+     "us",
+     "us",
+     "us"
+    ]
+   }
+  }
+ },
+ {
+  "name": "bad:keyboard.layouts:5",
+  "valid": false,
+  "doc": {
+   "keyboard": {
+    "layouts": [
+     "us",
+     "de("
+    ]
+   }
+  }
+ },
+ {
+  "name": "bad:keyboard.layouts:6",
+  "valid": false,
+  "doc": {
+   "keyboard": {
+    "layouts": [
+     1
+    ]
+   }
+  }
+ },
+ {
+  "name": "ok:keyboard.options:0",
+  "valid": true,
+  "doc": {
+   "keyboard": {
+    "options": []
+   }
+  }
+ },
+ {
+  "name": "ok:keyboard.options:1",
+  "valid": true,
+  "doc": {
+   "keyboard": {
+    "options": [
+     "caps:escape",
+     "grp:alt_shift_toggle"
+    ]
+   }
+  }
+ },
+ {
+  "name": "bad:keyboard.options:0",
+  "valid": false,
+  "doc": {
+   "keyboard": {
+    "options": [
+     "caps"
+    ]
+   }
+  }
+ },
+ {
+  "name": "bad:keyboard.options:1",
+  "valid": false,
+  "doc": {
+   "keyboard": {
+    "options": [
+     "Caps:escape"
+    ]
+   }
+  }
+ },
+ {
+  "name": "bad:keyboard.options:2",
+  "valid": false,
+  "doc": {
+   "keyboard": {
+    "options": "x"
+   }
+  }
+ },
+ {
+  "name": "bad:keyboard.options:3",
+  "valid": false,
+  "doc": {
+   "keyboard": {
+    "options": [
+     1
+    ]
+   }
+  }
+ },
+ {
+  "name": "ok:updates.source:0",
+  "valid": true,
+  "doc": {
+   "updates": {
+    "source": ""
+   }
+  }
+ },
+ {
+  "name": "ok:updates.source:1",
+  "valid": true,
+  "doc": {
+   "updates": {
+    "source": "https://nova.invalid/u"
+   }
+  }
+ },
+ {
+  "name": "bad:updates.source:0",
+  "valid": false,
+  "doc": {
+   "updates": {
+    "source": 1
+   }
+  }
+ },
+ {
+  "name": "bad:updates.source:1",
+  "valid": false,
+  "doc": {
+   "updates": {
+    "source": null
+   }
+  }
+ },
+ {
+  "name": "ok:updates.channel:0",
+  "valid": true,
+  "doc": {
+   "updates": {
+    "channel": "stable"
+   }
+  }
+ },
+ {
+  "name": "ok:updates.channel:1",
+  "valid": true,
+  "doc": {
+   "updates": {
+    "channel": "testing"
+   }
+  }
+ },
+ {
+  "name": "bad:updates.channel:0",
+  "valid": false,
+  "doc": {
+   "updates": {
+    "channel": "beta"
+   }
+  }
+ },
+ {
+  "name": "bad:updates.channel:1",
+  "valid": false,
+  "doc": {
+   "updates": {
+    "channel": ""
+   }
+  }
+ },
+ {
+  "name": "bad:updates.channel:2",
+  "valid": false,
+  "doc": {
+   "updates": {
+    "channel": 1
+   }
+  }
+ },
+ {
+  "name": "ok:keybindings.mainModifier:0",
+  "valid": true,
+  "doc": {
+   "keybindings": {
+    "mainModifier": "SUPER"
+   }
+  }
+ },
+ {
+  "name": "ok:keybindings.mainModifier:1",
+  "valid": true,
+  "doc": {
+   "keybindings": {
+    "mainModifier": "ALT"
+   }
+  }
+ },
+ {
+  "name": "ok:keybindings.mainModifier:2",
+  "valid": true,
+  "doc": {
+   "keybindings": {
+    "mainModifier": "CTRL"
+   }
+  }
+ },
+ {
+  "name": "bad:keybindings.mainModifier:0",
+  "valid": false,
+  "doc": {
+   "keybindings": {
+    "mainModifier": "SHIFT"
+   }
+  }
+ },
+ {
+  "name": "bad:keybindings.mainModifier:1",
+  "valid": false,
+  "doc": {
+   "keybindings": {
+    "mainModifier": "MAIN"
+   }
+  }
+ },
+ {
+  "name": "bad:keybindings.mainModifier:2",
+  "valid": false,
+  "doc": {
+   "keybindings": {
+    "mainModifier": "super"
+   }
+  }
+ },
+ {
+  "name": "bad:keybindings.mainModifier:3",
+  "valid": false,
+  "doc": {
+   "keybindings": {
+    "mainModifier": 1
+   }
+  }
+ },
+ {
+  "name": "ok:version:0",
+  "valid": true,
+  "doc": {
+   "version": 2
+  }
+ },
+ {
+  "name": "bad:version:0",
+  "valid": false,
+  "doc": {
+   "version": 1
+  }
+ },
+ {
+  "name": "bad:version:1",
+  "valid": false,
+  "doc": {
+   "version": 3
+  }
+ },
+ {
+  "name": "bad:version:2",
+  "valid": false,
+  "doc": {
+   "version": "2"
+  }
+ },
+ {
+  "name": "bad:version:3",
+  "valid": false,
+  "doc": {
+   "version": 2.5
+  }
+ },
+ {
+  "name": "bad:version:4",
+  "valid": false,
+  "doc": {
+   "version": true
+  }
+ },
+ {
+  "name": "bad:section-type:0",
+  "valid": false,
+  "doc": {
+   "general": "x"
+  }
+ },
+ {
+  "name": "bad:section-type:1",
+  "valid": false,
+  "doc": {
+   "general": []
+  }
+ },
+ {
+  "name": "bad:section-type:2",
+  "valid": false,
+  "doc": {
+   "general": 5
+  }
+ },
+ {
+  "name": "bad:top-level-key-types",
+  "valid": false,
+  "doc": {
+   "keybindings": []
+  }
+ },
+ {
+  "name": "ok:binding-min",
+  "valid": true,
+  "doc": {
+   "keybindings": {
+    "list": [
+     {
+      "modifiers": [
+       "MAIN"
+      ],
+      "key": "Q",
+      "action": "killactive"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "ok:binding-full",
+  "valid": true,
+  "doc": {
+   "keybindings": {
+    "list": [
+     {
+      "modifiers": [
+       "SUPER",
+       "SHIFT"
+      ],
+      "key": "mouse:272",
+      "action": "movewindow",
+      "argument": "x y",
+      "flags": [
+       "repeat",
+       "locked",
+       "release",
+       "mouse",
+       "nonConsuming"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "ok:binding-key-64",
+  "valid": true,
+  "doc": {
+   "keybindings": {
+    "list": [
+     {
+      "modifiers": [
+       "MAIN"
+      ],
+      "key": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+      "action": "killactive"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "ok:binding-argument-empty",
+  "valid": true,
+  "doc": {
+   "keybindings": {
+    "list": [
+     {
+      "modifiers": [
+       "MAIN"
+      ],
+      "key": "Q",
+      "action": "killactive",
+      "argument": ""
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "ok:binding-no-mods",
+  "valid": true,
+  "doc": {
+   "keybindings": {
+    "list": [
+     {
+      "modifiers": [],
+      "key": "Q",
+      "action": "killactive"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "bad:binding-mods-unknown",
+  "valid": false,
+  "doc": {
+   "keybindings": {
+    "list": [
+     {
+      "modifiers": [
+       "WIN"
+      ],
+      "key": "Q",
+      "action": "killactive"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "bad:binding-mods-dup",
+  "valid": false,
+  "doc": {
+   "keybindings": {
+    "list": [
+     {
+      "modifiers": [
+       "ALT",
+       "ALT"
+      ],
+      "key": "Q",
+      "action": "killactive"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "bad:binding-mods-type",
+  "valid": false,
+  "doc": {
+   "keybindings": {
+    "list": [
+     {
+      "modifiers": "ALT",
+      "key": "Q",
+      "action": "killactive"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "bad:binding-key-empty",
+  "valid": false,
+  "doc": {
+   "keybindings": {
+    "list": [
+     {
+      "modifiers": [
+       "MAIN"
+      ],
+      "key": "",
+      "action": "killactive"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "bad:binding-key-space",
+  "valid": false,
+  "doc": {
+   "keybindings": {
+    "list": [
+     {
+      "modifiers": [
+       "MAIN"
+      ],
+      "key": "a b",
+      "action": "killactive"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "bad:binding-key-65",
+  "valid": false,
+  "doc": {
+   "keybindings": {
+    "list": [
+     {
+      "modifiers": [
+       "MAIN"
+      ],
+      "key": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+      "action": "killactive"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "bad:binding-key-type",
+  "valid": false,
+  "doc": {
+   "keybindings": {
+    "list": [
+     {
+      "modifiers": [
+       "MAIN"
+      ],
+      "key": 5,
+      "action": "killactive"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "bad:binding-action-upper",
+  "valid": false,
+  "doc": {
+   "keybindings": {
+    "list": [
+     {
+      "modifiers": [
+       "MAIN"
+      ],
+      "key": "Q",
+      "action": "Exec"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "bad:binding-action-digit",
+  "valid": false,
+  "doc": {
+   "keybindings": {
+    "list": [
+     {
+      "modifiers": [
+       "MAIN"
+      ],
+      "key": "Q",
+      "action": "1x"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "bad:binding-action-empty",
+  "valid": false,
+  "doc": {
+   "keybindings": {
+    "list": [
+     {
+      "modifiers": [
+       "MAIN"
+      ],
+      "key": "Q",
+      "action": ""
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "bad:binding-arg-newline",
+  "valid": false,
+  "doc": {
+   "keybindings": {
+    "list": [
+     {
+      "modifiers": [
+       "MAIN"
+      ],
+      "key": "Q",
+      "action": "killactive",
+      "argument": "a\nb"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "bad:binding-arg-nul",
+  "valid": false,
+  "doc": {
+   "keybindings": {
+    "list": [
+     {
+      "modifiers": [
+       "MAIN"
+      ],
+      "key": "Q",
+      "action": "killactive",
+      "argument": "a\u0000"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "bad:binding-arg-long",
+  "valid": false,
+  "doc": {
+   "keybindings": {
+    "list": [
+     {
+      "modifiers": [
+       "MAIN"
+      ],
+      "key": "Q",
+      "action": "killactive",
+      "argument": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "bad:binding-arg-type",
+  "valid": false,
+  "doc": {
+   "keybindings": {
+    "list": [
+     {
+      "modifiers": [
+       "MAIN"
+      ],
+      "key": "Q",
+      "action": "killactive",
+      "argument": 1
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "bad:binding-flags-unknown",
+  "valid": false,
+  "doc": {
+   "keybindings": {
+    "list": [
+     {
+      "modifiers": [
+       "MAIN"
+      ],
+      "key": "Q",
+      "action": "killactive",
+      "flags": [
+       "e"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "bad:binding-flags-dup",
+  "valid": false,
+  "doc": {
+   "keybindings": {
+    "list": [
+     {
+      "modifiers": [
+       "MAIN"
+      ],
+      "key": "Q",
+      "action": "killactive",
+      "flags": [
+       "mouse",
+       "mouse"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "bad:binding-flags-type",
+  "valid": false,
+  "doc": {
+   "keybindings": {
+    "list": [
+     {
+      "modifiers": [
+       "MAIN"
+      ],
+      "key": "Q",
+      "action": "killactive",
+      "flags": "mouse"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "bad:binding-missing-key",
+  "valid": false,
+  "doc": {
+   "keybindings": {
+    "list": [
+     {
+      "modifiers": [],
+      "action": "exec"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "bad:binding-not-object",
+  "valid": false,
+  "doc": {
+   "keybindings": {
+    "list": [
+     "x"
+    ]
+   }
+  }
+ },
+ {
+  "name": "bad:binding-too-many",
+  "valid": false,
+  "doc": {
+   "keybindings": {
+    "list": [
+     {
+      "modifiers": [],
+      "key": "code:0",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:1",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:2",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:3",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:4",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:5",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:6",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:7",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:8",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:9",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:10",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:11",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:12",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:13",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:14",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:15",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:16",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:17",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:18",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:19",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:20",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:21",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:22",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:23",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:24",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:25",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:26",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:27",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:28",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:29",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:30",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:31",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:32",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:33",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:34",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:35",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:36",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:37",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:38",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:39",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:40",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:41",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:42",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:43",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:44",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:45",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:46",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:47",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:48",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:49",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:50",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:51",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:52",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:53",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:54",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:55",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:56",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:57",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:58",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:59",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:60",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:61",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:62",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:63",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:64",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:65",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:66",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:67",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:68",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:69",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:70",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:71",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:72",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:73",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:74",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:75",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:76",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:77",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:78",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:79",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:80",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:81",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:82",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:83",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:84",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:85",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:86",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:87",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:88",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:89",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:90",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:91",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:92",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:93",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:94",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:95",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:96",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:97",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:98",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:99",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:100",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:101",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:102",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:103",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:104",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:105",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:106",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:107",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:108",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:109",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:110",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:111",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:112",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:113",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:114",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:115",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:116",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:117",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:118",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:119",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:120",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:121",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:122",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:123",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:124",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:125",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:126",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:127",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:128",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:129",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:130",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:131",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:132",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:133",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:134",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:135",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:136",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:137",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:138",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:139",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:140",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:141",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:142",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:143",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:144",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:145",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:146",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:147",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:148",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:149",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:150",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:151",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:152",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:153",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:154",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:155",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:156",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:157",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:158",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:159",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:160",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:161",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:162",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:163",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:164",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:165",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:166",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:167",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:168",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:169",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:170",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:171",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:172",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:173",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:174",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:175",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:176",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:177",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:178",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:179",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:180",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:181",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:182",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:183",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:184",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:185",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:186",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:187",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:188",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:189",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:190",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:191",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:192",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:193",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:194",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:195",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:196",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:197",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:198",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:199",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:200",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:201",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:202",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:203",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:204",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:205",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:206",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:207",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:208",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:209",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:210",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:211",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:212",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:213",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:214",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:215",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:216",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:217",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:218",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:219",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:220",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:221",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:222",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:223",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:224",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:225",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:226",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:227",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:228",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:229",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:230",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:231",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:232",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:233",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:234",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:235",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:236",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:237",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:238",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:239",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:240",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:241",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:242",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:243",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:244",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:245",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:246",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:247",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:248",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:249",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:250",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:251",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:252",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:253",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:254",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:255",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:256",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:257",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:258",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:259",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:260",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:261",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:262",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:263",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:264",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:265",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:266",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:267",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:268",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:269",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:270",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:271",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:272",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:273",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:274",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:275",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:276",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:277",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:278",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:279",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:280",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:281",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:282",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:283",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:284",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:285",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:286",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:287",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:288",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:289",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:290",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:291",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:292",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:293",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:294",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:295",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:296",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:297",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:298",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:299",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:300",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:301",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:302",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:303",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:304",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:305",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:306",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:307",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:308",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:309",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:310",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:311",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:312",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:313",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:314",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:315",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:316",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:317",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:318",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:319",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:320",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:321",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:322",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:323",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:324",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:325",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:326",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:327",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:328",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:329",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:330",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:331",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:332",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:333",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:334",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:335",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:336",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:337",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:338",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:339",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:340",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:341",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:342",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:343",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:344",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:345",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:346",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:347",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:348",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:349",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:350",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:351",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:352",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:353",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:354",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:355",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:356",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:357",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:358",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:359",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:360",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:361",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:362",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:363",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:364",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:365",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:366",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:367",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:368",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:369",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:370",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:371",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:372",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:373",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:374",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:375",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:376",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:377",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:378",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:379",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:380",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:381",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:382",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:383",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:384",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:385",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:386",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:387",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:388",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:389",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:390",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:391",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:392",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:393",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:394",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:395",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:396",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:397",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:398",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:399",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:400",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:401",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:402",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:403",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:404",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:405",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:406",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:407",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:408",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:409",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:410",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:411",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:412",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:413",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:414",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:415",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:416",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:417",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:418",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:419",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:420",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:421",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:422",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:423",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:424",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:425",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:426",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:427",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:428",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:429",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:430",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:431",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:432",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:433",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:434",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:435",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:436",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:437",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:438",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:439",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:440",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:441",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:442",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:443",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:444",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:445",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:446",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:447",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:448",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:449",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:450",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:451",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:452",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:453",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:454",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:455",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:456",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:457",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:458",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:459",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:460",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:461",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:462",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:463",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:464",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:465",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:466",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:467",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:468",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:469",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:470",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:471",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:472",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:473",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:474",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:475",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:476",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:477",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:478",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:479",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:480",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:481",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:482",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:483",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:484",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:485",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:486",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:487",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:488",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:489",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:490",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:491",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:492",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:493",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:494",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:495",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:496",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:497",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:498",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:499",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:500",
+      "action": "exec"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "ok:binding-500",
+  "valid": true,
+  "doc": {
+   "keybindings": {
+    "list": [
+     {
+      "modifiers": [],
+      "key": "code:0",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:1",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:2",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:3",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:4",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:5",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:6",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:7",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:8",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:9",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:10",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:11",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:12",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:13",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:14",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:15",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:16",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:17",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:18",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:19",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:20",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:21",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:22",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:23",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:24",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:25",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:26",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:27",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:28",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:29",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:30",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:31",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:32",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:33",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:34",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:35",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:36",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:37",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:38",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:39",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:40",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:41",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:42",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:43",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:44",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:45",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:46",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:47",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:48",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:49",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:50",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:51",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:52",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:53",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:54",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:55",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:56",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:57",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:58",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:59",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:60",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:61",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:62",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:63",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:64",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:65",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:66",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:67",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:68",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:69",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:70",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:71",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:72",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:73",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:74",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:75",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:76",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:77",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:78",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:79",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:80",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:81",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:82",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:83",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:84",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:85",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:86",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:87",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:88",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:89",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:90",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:91",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:92",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:93",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:94",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:95",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:96",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:97",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:98",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:99",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:100",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:101",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:102",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:103",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:104",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:105",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:106",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:107",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:108",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:109",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:110",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:111",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:112",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:113",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:114",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:115",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:116",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:117",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:118",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:119",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:120",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:121",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:122",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:123",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:124",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:125",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:126",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:127",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:128",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:129",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:130",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:131",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:132",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:133",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:134",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:135",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:136",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:137",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:138",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:139",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:140",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:141",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:142",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:143",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:144",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:145",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:146",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:147",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:148",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:149",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:150",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:151",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:152",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:153",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:154",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:155",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:156",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:157",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:158",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:159",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:160",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:161",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:162",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:163",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:164",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:165",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:166",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:167",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:168",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:169",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:170",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:171",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:172",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:173",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:174",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:175",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:176",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:177",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:178",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:179",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:180",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:181",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:182",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:183",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:184",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:185",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:186",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:187",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:188",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:189",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:190",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:191",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:192",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:193",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:194",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:195",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:196",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:197",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:198",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:199",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:200",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:201",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:202",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:203",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:204",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:205",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:206",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:207",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:208",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:209",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:210",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:211",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:212",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:213",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:214",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:215",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:216",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:217",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:218",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:219",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:220",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:221",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:222",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:223",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:224",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:225",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:226",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:227",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:228",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:229",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:230",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:231",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:232",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:233",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:234",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:235",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:236",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:237",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:238",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:239",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:240",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:241",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:242",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:243",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:244",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:245",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:246",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:247",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:248",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:249",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:250",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:251",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:252",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:253",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:254",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:255",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:256",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:257",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:258",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:259",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:260",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:261",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:262",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:263",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:264",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:265",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:266",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:267",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:268",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:269",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:270",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:271",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:272",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:273",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:274",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:275",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:276",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:277",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:278",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:279",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:280",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:281",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:282",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:283",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:284",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:285",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:286",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:287",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:288",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:289",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:290",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:291",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:292",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:293",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:294",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:295",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:296",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:297",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:298",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:299",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:300",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:301",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:302",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:303",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:304",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:305",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:306",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:307",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:308",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:309",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:310",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:311",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:312",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:313",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:314",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:315",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:316",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:317",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:318",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:319",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:320",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:321",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:322",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:323",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:324",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:325",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:326",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:327",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:328",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:329",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:330",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:331",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:332",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:333",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:334",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:335",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:336",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:337",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:338",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:339",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:340",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:341",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:342",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:343",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:344",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:345",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:346",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:347",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:348",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:349",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:350",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:351",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:352",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:353",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:354",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:355",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:356",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:357",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:358",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:359",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:360",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:361",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:362",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:363",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:364",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:365",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:366",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:367",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:368",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:369",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:370",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:371",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:372",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:373",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:374",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:375",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:376",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:377",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:378",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:379",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:380",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:381",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:382",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:383",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:384",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:385",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:386",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:387",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:388",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:389",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:390",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:391",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:392",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:393",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:394",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:395",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:396",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:397",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:398",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:399",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:400",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:401",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:402",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:403",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:404",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:405",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:406",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:407",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:408",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:409",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:410",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:411",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:412",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:413",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:414",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:415",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:416",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:417",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:418",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:419",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:420",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:421",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:422",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:423",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:424",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:425",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:426",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:427",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:428",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:429",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:430",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:431",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:432",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:433",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:434",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:435",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:436",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:437",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:438",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:439",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:440",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:441",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:442",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:443",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:444",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:445",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:446",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:447",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:448",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:449",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:450",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:451",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:452",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:453",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:454",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:455",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:456",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:457",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:458",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:459",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:460",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:461",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:462",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:463",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:464",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:465",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:466",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:467",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:468",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:469",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:470",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:471",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:472",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:473",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:474",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:475",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:476",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:477",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:478",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:479",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:480",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:481",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:482",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:483",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:484",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:485",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:486",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:487",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:488",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:489",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:490",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:491",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:492",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:493",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:494",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:495",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:496",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:497",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:498",
+      "action": "exec"
+     },
+     {
+      "modifiers": [],
+      "key": "code:499",
+      "action": "exec"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "ok:binding-same-key-different-mods",
+  "valid": true,
+  "doc": {
+   "keybindings": {
+    "list": [
+     {
+      "modifiers": [
+       "MAIN"
+      ],
+      "key": "Q",
+      "action": "killactive"
+     },
+     {
+      "modifiers": [
+       "ALT"
+      ],
+      "key": "Q",
+      "action": "killactive"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "ok:binding-mods-order-dup-differs",
+  "valid": true,
+  "doc": {
+   "keybindings": {
+    "list": [
+     {
+      "modifiers": [
+       "ALT",
+       "SHIFT"
+      ],
+      "key": "Q",
+      "action": "killactive"
+     },
+     {
+      "modifiers": [
+       "ALT"
+      ],
+      "key": "Q",
+      "action": "killactive"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "ok:startup",
+  "valid": true,
+  "doc": {
+   "startup": [
+    {
+     "command": "waybar",
+     "shell": false
+    }
+   ]
+  }
+ },
+ {
+  "name": "ok:startup-no-shell",
+  "valid": true,
+  "doc": {
+   "startup": [
+    {
+     "command": "a | b"
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:startup-empty",
+  "valid": false,
+  "doc": {
+   "startup": [
+    {
+     "command": ""
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:startup-newline",
+  "valid": false,
+  "doc": {
+   "startup": [
+    {
+     "command": "a\nb"
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:startup-nul",
+  "valid": false,
+  "doc": {
+   "startup": [
+    {
+     "command": "a\u0000"
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:startup-long",
+  "valid": false,
+  "doc": {
+   "startup": [
+    {
+     "command": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:startup-type",
+  "valid": false,
+  "doc": {
+   "startup": [
+    {
+     "command": 3
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:startup-shell-type",
+  "valid": false,
+  "doc": {
+   "startup": [
+    {
+     "command": "a",
+     "shell": "yes"
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:startup-missing",
+  "valid": false,
+  "doc": {
+   "startup": [
+    {
+     "shell": true
+    }
+   ]
+  }
+ },
+ {
+  "name": "ok:startup-4096",
+  "valid": true,
+  "doc": {
+   "startup": [
+    {
+     "command": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:startup-101",
+  "valid": false,
+  "doc": {
+   "startup": [
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    }
+   ]
+  }
+ },
+ {
+  "name": "ok:startup-100",
+  "valid": true,
+  "doc": {
+   "startup": [
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    },
+    {
+     "command": "a"
+    }
+   ]
+  }
+ },
+ {
+  "name": "ok:monitor-min",
+  "valid": true,
+  "doc": {
+   "monitors": [
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "ok:monitor-description",
+  "valid": true,
+  "doc": {
+   "monitors": [
+    {
+     "match": {
+      "description": "Vendor Model 123"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "ok:monitor-full",
+  "valid": true,
+  "doc": {
+   "monitors": [
+    {
+     "match": {
+      "name": "DP-1"
+     },
+     "mode": {
+      "width": 1920,
+      "height": 1080,
+      "refresh": 59.94
+     },
+     "position": {
+      "x": -1920,
+      "y": 0
+     },
+     "scale": 1.5,
+     "transform": 3,
+     "enabled": false
+    }
+   ]
+  }
+ },
+ {
+  "name": "ok:monitor-limits",
+  "valid": true,
+  "doc": {
+   "monitors": [
+    {
+     "match": {
+      "name": "DP-1"
+     },
+     "mode": {
+      "width": 16384,
+      "height": 1,
+      "refresh": 1000
+     },
+     "scale": 0.25,
+     "transform": 7
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:monitor-mode-str",
+  "valid": false,
+  "doc": {
+   "monitors": [
+    {
+     "match": {
+      "name": "DP-1"
+     },
+     "mode": "auto"
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:monitor-mode-w0",
+  "valid": false,
+  "doc": {
+   "monitors": [
+    {
+     "match": {
+      "name": "DP-1"
+     },
+     "mode": {
+      "width": 0,
+      "height": 1,
+      "refresh": 60
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:monitor-mode-w-big",
+  "valid": false,
+  "doc": {
+   "monitors": [
+    {
+     "match": {
+      "name": "DP-1"
+     },
+     "mode": {
+      "width": 16385,
+      "height": 1,
+      "refresh": 60
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:monitor-mode-refresh0",
+  "valid": false,
+  "doc": {
+   "monitors": [
+    {
+     "match": {
+      "name": "DP-1"
+     },
+     "mode": {
+      "width": 1,
+      "height": 1,
+      "refresh": 0.5
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:monitor-mode-refresh-big",
+  "valid": false,
+  "doc": {
+   "monitors": [
+    {
+     "match": {
+      "name": "DP-1"
+     },
+     "mode": {
+      "width": 1,
+      "height": 1,
+      "refresh": 1001
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:monitor-mode-missing",
+  "valid": false,
+  "doc": {
+   "monitors": [
+    {
+     "match": {
+      "name": "DP-1"
+     },
+     "mode": {
+      "width": 1,
+      "height": 1
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:monitor-mode-float-w",
+  "valid": false,
+  "doc": {
+   "monitors": [
+    {
+     "match": {
+      "name": "DP-1"
+     },
+     "mode": {
+      "width": 1.5,
+      "height": 1,
+      "refresh": 60
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:monitor-pos-str",
+  "valid": false,
+  "doc": {
+   "monitors": [
+    {
+     "match": {
+      "name": "DP-1"
+     },
+     "position": "left"
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:monitor-pos-missing-y",
+  "valid": false,
+  "doc": {
+   "monitors": [
+    {
+     "match": {
+      "name": "DP-1"
+     },
+     "position": {
+      "x": 1
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:monitor-pos-float",
+  "valid": false,
+  "doc": {
+   "monitors": [
+    {
+     "match": {
+      "name": "DP-1"
+     },
+     "position": {
+      "x": 1.5,
+      "y": 0
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:monitor-scale-low",
+  "valid": false,
+  "doc": {
+   "monitors": [
+    {
+     "match": {
+      "name": "DP-1"
+     },
+     "scale": 0.2
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:monitor-scale-high",
+  "valid": false,
+  "doc": {
+   "monitors": [
+    {
+     "match": {
+      "name": "DP-1"
+     },
+     "scale": 4.5
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:monitor-scale-str",
+  "valid": false,
+  "doc": {
+   "monitors": [
+    {
+     "match": {
+      "name": "DP-1"
+     },
+     "scale": "1"
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:monitor-transform-8",
+  "valid": false,
+  "doc": {
+   "monitors": [
+    {
+     "match": {
+      "name": "DP-1"
+     },
+     "transform": 8
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:monitor-transform-neg",
+  "valid": false,
+  "doc": {
+   "monitors": [
+    {
+     "match": {
+      "name": "DP-1"
+     },
+     "transform": -1
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:monitor-transform-float",
+  "valid": false,
+  "doc": {
+   "monitors": [
+    {
+     "match": {
+      "name": "DP-1"
+     },
+     "transform": 1.5
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:monitor-enabled-type",
+  "valid": false,
+  "doc": {
+   "monitors": [
+    {
+     "match": {
+      "name": "DP-1"
+     },
+     "enabled": 1
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:monitor-match-both",
+  "valid": false,
+  "doc": {
+   "monitors": [
+    {
+     "match": {
+      "name": "a",
+      "description": "b"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:monitor-match-none",
+  "valid": false,
+  "doc": {
+   "monitors": [
+    {
+     "match": {}
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:monitor-match-empty-name",
+  "valid": false,
+  "doc": {
+   "monitors": [
+    {
+     "match": {
+      "name": ""
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:monitor-match-type",
+  "valid": false,
+  "doc": {
+   "monitors": [
+    {
+     "match": "DP-1"
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:monitor-match-name-type",
+  "valid": false,
+  "doc": {
+   "monitors": [
+    {
+     "match": {
+      "name": 1
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:monitor-no-match",
+  "valid": false,
+  "doc": {
+   "monitors": [
+    {
+     "scale": 1
+    }
+   ]
+  }
+ },
+ {
+  "name": "bad:monitor-17",
+  "valid": false,
+  "doc": {
+   "monitors": [
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    },
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    },
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    },
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    },
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    },
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    },
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    },
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    },
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    },
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    },
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    },
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    },
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    },
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    },
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    },
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    },
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "ok:monitor-16",
+  "valid": true,
+  "doc": {
+   "monitors": [
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    },
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    },
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    },
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    },
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    },
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    },
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    },
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    },
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    },
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    },
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    },
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    },
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    },
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    },
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    },
+    {
+     "match": {
+      "name": "DP-1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "ok:legacy",
+  "valid": true,
+  "doc": {
+   "legacy": {
+    "anything": [
+     1,
+     2
+    ]
+   }
+  }
+ },
+ {
+  "name": "bad:legacy-type",
+  "valid": false,
+  "doc": {
+   "legacy": []
+  }
+ }
+]
