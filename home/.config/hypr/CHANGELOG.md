@@ -1,5 +1,10 @@
 # Nova release notes
 
+## 1.2.0 — quieter bar
+
+- Hovering over items in the bar no longer pops up a label. Screen readers
+  still announce each item's details.
+
 ## 1.1.0 — event names in the bar
 
 - The bar's clock pill now names your current or next event where it used to
