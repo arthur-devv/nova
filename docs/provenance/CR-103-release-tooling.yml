@@ -1,0 +1,22 @@
+# Maintainer change after 1.0.0 (not a clean-room replacement).
+id: CR-103
+component: release tooling and documentation
+licence: MIT
+status: implemented
+spec:
+  source: Maintainer request to automate releases after 1.0.0
+implementation:
+  notes: >
+    scripts/release.sh checks that VERSION, the SDDM theme metadata, README and
+    the changelog agree, writes a new version into them, and publishes a tag and
+    GitHub release from the changelog. docs/releasing.md documents the process.
+    CI runs the version check; the SDDM metadata test now reads VERSION instead
+    of a fixed number.
+verification:
+  checks: scripts/ci.sh
+files:
+  - scripts/release.sh
+  - scripts/ci.sh
+  - docs/releasing.md
+  - docs/installation.md
+  - tests/sddm-theme/test_static.py

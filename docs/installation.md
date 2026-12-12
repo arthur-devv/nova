@@ -75,6 +75,9 @@ what will change. Update checks inside Nova are off by default; choose an
 update source in Settings → General to have the Guide report new releases
 (Nova never downloads or installs anything by itself).
 
+How releases are numbered and published is described in
+[releasing.md](releasing.md).
+
 ## Removing
 
 Disable the services above, then delete the files listed as NEW in your

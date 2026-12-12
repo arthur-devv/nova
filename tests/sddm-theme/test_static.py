@@ -49,7 +49,9 @@ class Metadata(unittest.TestCase):
         with open(os.path.join(THEME, "metadata.desktop"), encoding="utf-8") as f:
             cp.read_file(f)
         m = cp["SddmGreeterTheme"]
-        expect = {"Name": "Nova", "Type": "sddm-theme", "Version": "1.0.0", "Website": "",
+        with open(os.path.join(REPO, "home/.config/hypr/VERSION"), encoding="utf-8") as f:
+            version = f.read().strip()
+        expect = {"Name": "Nova", "Type": "sddm-theme", "Version": version, "Website": "",
                   "MainScript": "Main.qml", "ConfigFile": "theme.conf", "QtVersion": "6",
                   "Theme-Id": "nova", "Theme-API": "2.0", "License": "MIT"}
         for k, v in expect.items():

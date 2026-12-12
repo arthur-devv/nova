@@ -116,6 +116,9 @@ else miss "nova-idle compiles" "cc + wayland-client"; fi
 # 10. Provenance: every file has a recorded origin
 e=$(python3 -I scripts/check-provenance.py "$REPO" 2>&1) && ok "provenance" || bad "provenance" "$e"
 
+# 10b. Version numbers agree (VERSION, SDDM theme, README, changelog)
+e=$(scripts/release.sh check 2>&1) && ok "version consistency" || bad "version consistency" "$e"
+
 # 11. Secrets and personal data
 e=$(python3 -I scripts/scan-secrets.py --quiet-info 2>&1) && ok "secret scan" || bad "secret scan" "$e"
 GL=$(command -v gitleaks || ls "$HOME"/.local/opt/gitleaks/*/gitleaks 2>/dev/null | tail -1 || true)
