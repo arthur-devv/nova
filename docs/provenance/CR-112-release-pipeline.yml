@@ -13,6 +13,11 @@ implementation:
     scripts/deps.py instead of a copied list; scripts/ci.sh checks that the
     list is well formed, that docs/installation.md names the same packages
     (it had missed satty) and that the workflow still installs from the list.
+    scripts/release.sh publish pushes main, waits for GitHub CI on that exact
+    commit, and only then tags it; it creates the GitHub release only after
+    the tag's own run has passed. Any outcome other than success (failure,
+    cancelled, timed out, no run, no result in time, repeated API errors)
+    stops it, and an existing tag is never moved.
 verification:
   checks: scripts/ci.sh, GitHub Actions
 files:
@@ -21,3 +26,5 @@ files:
   - scripts/ci.sh
   - packages/README.md
   - docs/installation.md
+  - scripts/release.sh
+  - docs/releasing.md

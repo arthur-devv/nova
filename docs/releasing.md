@@ -56,16 +56,37 @@ release. Every new or changed file needs a provenance record
    git commit -am "Release Nova 1.0.1"
    ```
 
-4. Publish it. This runs the checks, tags `v1.0.1`, pushes `main` and the tag,
-   and creates the GitHub release (marked as a pre-release for `-beta`/`-rc`
-   versions):
+4. Publish it (marked as a pre-release for `-beta`/`-rc` versions):
 
    ```sh
    scripts/release.sh publish
    ```
 
-   Nothing is pushed if the tree is dirty, `main` has diverged from GitHub or a
-   check fails.
+   This runs the local checks, then:
+
+   1. pushes `main` (never forced) and waits for the GitHub Actions run of
+      that exact commit on `main` to succeed;
+   2. only then creates the annotated tag `v1.0.1` at that commit, pushes it
+      and waits for the tag's own run to succeed;
+   3. only then creates the GitHub release from the changelog section.
+
+   Nothing is pushed if the tree is dirty, `main` has diverged from GitHub, a
+   local check fails, the tag already exists for a different commit or the
+   release is already published. No tag is created unless `main`'s run passed,
+   and no release unless the tag's run passed too. A run that fails, is
+   cancelled, times out or ends in any state other than success stops the
+   release, as do no run appearing within 10 minutes
+   (`NOVA_CI_START_TIMEOUT`), a run not finishing within an hour
+   (`NOVA_CI_TIMEOUT`) or the GitHub API failing repeatedly.
+
+   After a stop, fix the cause with a new commit and publish again. If the run
+   failed for a reason outside Nova (a GitHub outage, a mirror problem),
+   re-run it in GitHub; once it passes, run `scripts/release.sh publish` again
+   on the same commit and it carries on from where it stopped. Published tags
+   and releases are never moved or edited.
+
+   `scripts/release.sh wait-ci REF SHA` runs the same CI check on its own, for
+   example `scripts/release.sh wait-ci main "$(git rev-parse HEAD)"`.
 
    When `scripts/ci.sh` has already passed for exactly these files (it records
    a hash in `.git/nova-ci-passed`), publish does not run it a second time. Set
