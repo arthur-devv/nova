@@ -373,7 +373,7 @@ def render_qt(inp):
 
 def render_kitty(inp):
     tok = inp["tokens"]
-    L = [marker("#"), "font_family JetBrains Mono", "font_size 11",
+    L = [marker("#"), "font_family JetBrainsMono Nerd Font", "font_size 13",
          f"window_padding_width {_num(tok['spaceMedium'])}",
          f"background_opacity {_num(tok['panelOpacity'])}",
          "tab_bar_style powerline", "include kitty-matugen-colors.conf"]

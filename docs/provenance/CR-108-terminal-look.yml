@@ -1,0 +1,24 @@
+# Maintainer change after 1.4.0 (not a clean-room replacement).
+id: CR-108
+component: terminal font and summary layout
+licence: MIT
+status: implemented
+spec:
+  source: Maintainer request to match the terminal's colours and font to their earlier setup
+implementation:
+  notes: >
+    nova-base writes kitty.conf with JetBrainsMono Nerd Font at size 13
+    (ttf-jetbrains-mono-nerd is now a core dependency). The fastfetch summary
+    shows OS, kernel, CPU, GPU, window manager, uptime, memory and disk, each
+    with a Nerd Font icon, a coloured label and a "❯" marker, values in
+    #f0f1f4, beside the Nova logo. Still no user, host or network details.
+verification:
+  checks: scripts/ci.sh
+files:
+  - home/.local/lib/nova/novabase.py
+  - tests/nova-base/fixtures/golden/kitty.conf
+  - packages/dependencies.tsv
+  - docs/installation.md
+  - modules/terminal/home/.config/fastfetch/config.jsonc
+  - modules/terminal/README.md
+  - tests/terminal-module/test_terminal.py

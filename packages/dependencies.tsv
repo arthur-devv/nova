@@ -9,6 +9,7 @@ core	jq	jq	settings generation
 core	inotify-tools	inotifywait	settings and bar watchers
 core	awww	awww	wallpaper daemon
 core	kitty	kitty	terminal (Super+T)
+core	ttf-jetbrains-mono-nerd	/usr/share/fonts/TTF/JetBrainsMonoNerdFont-Regular.ttf	terminal font with icons
 core	wl-clipboard	wl-paste	clipboard
 core	cliphist	cliphist	clipboard history
 core	hypridle	hypridle	idle management

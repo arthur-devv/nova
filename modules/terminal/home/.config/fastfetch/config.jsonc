@@ -1,4 +1,5 @@
 // Nova terminal summary: compact, no personal data, no network lookups.
+// Each line: a Nerd Font icon and a coloured label, then "❯" and the value.
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
   "logo": {
@@ -7,25 +8,20 @@
     "type": "data",
     "source": "    $1██████▄             $2▄█\n     $1▀█████▄          $2▄███\n       $1██████       $2▄█████\n    $2▄█  $1▀█████▄     $2██████\n  $2▄████  $1▀██████    $2██████\n $2▄█████    $1▀█████▄  $2██████\n$2███████     $1▀█████▄  $2███▀\n$2███████       $1██████▄ $2▀▀\n$2██████▀        $1▀█████▄\n$2████▀            $1██████\n$2██▀               $1▀▀▀▀▀▀\n$2▀",
     "color": { "1": "#d8e1fb", "2": "#94a5cf" },
-    "padding": { "top": 1, "right": 3 }
+    "padding": { "right": 3 }
   },
   "display": {
-    "separator": ":",
-    "color": { "keys": "blue" }
+    "separator": " ",
+    "color": { "output": "#f0f1f4" }
   },
   "modules": [
-    { "type": "os", "key": "os" },
-    { "type": "kernel", "key": "kernel" },
-    { "type": "uptime", "key": "up" },
-    { "type": "packages", "key": "pkgs" },
-    { "type": "shell", "key": "shell" },
-    { "type": "wm", "key": "wm" },
-    { "type": "terminal", "key": "term" },
-    { "type": "cpu", "key": "cpu" },
-    { "type": "gpu", "key": "gpu" },
-    { "type": "memory", "key": "mem" },
-    { "type": "disk", "key": "disk", "folders": "/" },
-    "break",
-    { "type": "colors", "symbol": "circle", "paddingLeft": 0 }
+    {"type": "os", "key": "󰌢 OS ❯", "keyColor": "#a6d189"},
+    {"type": "kernel", "key": " Kernel ❯", "keyColor": "#8caaee", "format": "{release}"},
+    {"type": "cpu", "key": " CPU ❯", "keyColor": "#99d1db", "format": "{name}"},
+    {"type": "gpu", "key": "󰍛 GPU ❯", "keyColor": "#e5c890", "format": "{name}"},
+    {"type": "wm", "key": "󰖯 WM ❯", "keyColor": "#ca9ee6", "format": "{pretty-name}"},
+    {"type": "uptime", "key": "󰥔 Uptime ❯", "keyColor": "#ef9f76"},
+    {"type": "memory", "key": " Memory ❯", "keyColor": "#a6d189"},
+    {"type": "disk", "key": "󰋊 Disk ❯", "keyColor": "#8caaee", "format": "{size-used} / {size-total} ({size-percentage})", "folders": "/"}
   ]
 }

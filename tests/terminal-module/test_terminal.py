@@ -87,7 +87,7 @@ class T(unittest.TestCase):
         d = json.loads(strip_jsonc(FF.read_text()))
         self.assertIn("$schema", d)
         types = {m if isinstance(m, str) else m["type"] for m in d["modules"]}
-        need = {"os", "kernel", "uptime", "packages", "shell", "wm", "terminal", "cpu", "gpu", "memory", "disk", "colors"}
+        need = {"os", "kernel", "cpu", "gpu", "wm", "uptime", "memory", "disk"}
         self.assertTrue(need <= types, need - types)
         self.assertFalse(types & {"command", "title", "localip", "publicip", "weather"})
         for o in walk(d):
@@ -104,6 +104,12 @@ class T(unittest.TestCase):
         rows = [re.sub(r"\$\d", "", l) for l in logo["source"].split("\n")]
         self.assertLessEqual(max(map(len, rows)), 26)
         self.assertLessEqual(len(rows), 13)
+
+    def test_labels(self):
+        # every line: icon, coloured label, then the ❯ marker
+        for m in json.loads(strip_jsonc(FF.read_text()))["modules"]:
+            self.assertTrue(m["key"].endswith(" ❯"), m["key"])
+            self.assertRegex(m["keyColor"], r"^#[0-9a-f]{6}$")
 
     def test_AT02(self):
         ff = shutil.which("fastfetch")

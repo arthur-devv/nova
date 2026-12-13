@@ -1,5 +1,13 @@
 # Nova release notes
 
+## 1.5.0 — terminal look
+
+- The terminal uses JetBrainsMono Nerd Font at a larger size (13). Install
+  `ttf-jetbrains-mono-nerd`; the installer now checks for it. An existing
+  kitty.conf you changed yourself is left alone.
+- The terminal summary shows an icon and a coloured label on each line (OS,
+  Kernel, CPU, GPU, WM, Uptime, Memory, Disk) beside the Nova logo.
+
 ## 1.4.0 — Nova logo in the terminal
 
 - The terminal summary (fastfetch) now shows the Nova logo in its own blues

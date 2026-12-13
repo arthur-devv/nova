@@ -9,7 +9,7 @@ is in [packages/dependencies.tsv](../packages/dependencies.tsv):
 
 | Layer | Packages |
 | --- | --- |
-| core | hyprland, quickshell, python, jq, inotify-tools, awww, kitty, wl-clipboard, cliphist, hypridle, swayosd, playerctl, brightnessctl, grim, slurp, xdg-user-dirs, libnotify, qt5ct, qt6ct, libpulse, networkmanager, bluez-utils, papirus-icon-theme, inter-font |
+| core | hyprland, quickshell, python, jq, inotify-tools, awww, kitty, wl-clipboard, cliphist, hypridle, swayosd, playerctl, brightnessctl, grim, slurp, xdg-user-dirs, libnotify, qt5ct, qt6ct, libpulse, networkmanager, bluez-utils, papirus-icon-theme, inter-font, ttf-jetbrains-mono-nerd |
 | optional | ddcutil (external monitor brightness), github-cli (update checks from GitHub), matugen-bin |
 | module `files` | dolphin, nautilus, adwaita-icon-theme |
 | module `terminal` | starship, fastfetch, cava |
