@@ -1,0 +1,15 @@
+id: CR-124
+component: Pull request review workflow and status labels
+licence: MIT
+status: implemented
+spec:
+  source: Maintainer request for a consistent review workflow across repositories
+implementation:
+  notes: >
+    Added a Review workflow section to CONTRIBUTING.md describing the
+    in progress, under review, changes requested, approved and on hold
+    labels, with GitHub reviews and checks as the source of truth.
+verification:
+  checks: scripts/check-provenance.py
+files:
+  - CONTRIBUTING.md
