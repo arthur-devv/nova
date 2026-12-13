@@ -16,6 +16,7 @@ Item {
     property color baseColor: "transparent"       // resting fill (the agenda pill)
     property color outlineColor: "transparent"    // resting 1 px outline
     property real itemHeight: Shell.NovaScale.px(32)
+    readonly property int feedbackTime: Shell.NovaScale.motion("fast")
     readonly property bool hovered: mouse.containsMouse
     readonly property bool focusRingVisible: ring.visible
     signal clicked(int button)
@@ -40,6 +41,7 @@ Item {
         radius: root.cornerRadius
         color: root.selected ? Qt.alpha(Shell.NovaColors.accent, 0.22)
              : root.hovered ? Qt.alpha(Shell.NovaColors.textPrimary, 0.09) : root.baseColor
+        Behavior on color { ColorAnimation { duration: root.feedbackTime; easing.type: Easing.OutQuad } }
         border.width: root.selected || root.outlineColor.a > 0 ? 1 : 0
         border.color: root.selected ? Qt.alpha(Shell.NovaColors.accent, 0.55) : root.outlineColor
     }
@@ -56,6 +58,14 @@ Item {
 
     Item {
         id: holder
+        // Keep the mouse target stationary even during a quick repeat click.
+        scale: root.feedbackTime && mouse.pressed ? 0.95 : 1
+        Behavior on scale {
+            NumberAnimation {
+                duration: mouse.pressed ? Math.round(root.feedbackTime / 2) : root.feedbackTime
+                easing.type: Easing.OutCubic
+            }
+        }
         anchors.centerIn: parent
         width: childrenRect.width
         height: childrenRect.height

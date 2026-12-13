@@ -48,8 +48,14 @@ ShellRoot {
         reset()
         cmd("open", "settings", "")
         t.eq("AT-02.active", DesktopNavigation.activeWidget, "settings")
+        t.check("AT-02.instance", host.instance !== null)
+        t.eq("AT-02.reveal", host.slot.progress, 0)
+        NovaScale.reducedMotion = true
+        t.eq("AT-02.finishMotion", host.slot.progress, 1)
+        cmd("open", "settings", "")
+        t.eq("AT-02.noMotion", host.slot.progress, 1)
+        NovaScale.reducedMotion = false
         var inst = host.instance
-        t.check("AT-02.instance", inst !== null)
         t.eq("AT-02.size", [inst.width, inst.height], [920, 660])
         t.check("AT-02.embedded", inst.embedded === false)
         var first = inst
@@ -279,14 +285,22 @@ ShellRoot {
         t.eq("AT-21.noMonitor", host.chosenScreenName, "A")
 
         cmd("close", "", "")
+        t.eq("AT-21.interrupted", host.slot.progress, 1)
+        cmd("open", "settings", "")
+        cmd("navigate", "clock", "")
+        t.eq("AT-21.forward", host.slot.direction, 1)
+        cmd("back", "", "")
+        t.eq("AT-21.reverse", host.slot.direction, -1)
         stage2.start()
     }
 
     // Destruction happens on the next event-loop turn.
     Timer {
         id: stage2
-        interval: 50
+        interval: 350
         onTriggered: {
+            t.eq("AT-21.settled", [host.slot.progress, host.slot.opacity, host.slot.scale], [1, 1, 1])
+            root.cmd("close", "", "")
             t.eq("AT-02.destroyed", root.destroyedFlags, ["first"])
             t.done()
             Qt.quit()

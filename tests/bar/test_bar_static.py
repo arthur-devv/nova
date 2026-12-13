@@ -55,6 +55,10 @@ class StaticChecks(unittest.TestCase):
         self.assertIn("WlrKeyboardFocus.None", text)
         self.assertIn("property var notifModel", text)
 
+    def test_health_tracks_bar_namespace(self):
+        namespace = re.search(r'WlrLayershell.namespace: "([^"]+)"', source("Bar.qml")).group(1)
+        self.assertIn(f'layer.namespace === "{namespace}"', (BAR.parent / "BarHealth.qml").read_text())
+
     def test_AT01_separator_at_top_edge(self):
         text = source("Bar.qml")
         m = re.search(r'id: topLine.*?\n    \}', text, re.S)

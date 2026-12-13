@@ -202,14 +202,19 @@ Panel {
     function clearApp(name){let group=groups.find(g=>g.name===name);if(group)clearIds(group.items.map(n=>n.uid));}
     function clearAll(){let ids=[];if(notifModel)for(let i=0;i<notifModel.count;i++)ids.push(notifModel.get(i).uid);clearIds(ids);}
     function installedApp(name){return AppIndex.apps.find(app=>appIdentity(app.name)===appIdentity(name));}
-    function canOpen(item){return !!openAction(item.uid,item.actionsJson)||!!installedApp(item.appName);}
+    function targetWindow(item) {
+        let live = liveNotifs && liveNotifs[item.uid]
+        return NotificationApps.target(item.appName, live && live.desktopEntry)
+    }
+    function canOpen(item){return !!targetWindow(item)||!!openAction(item.uid,item.actionsJson)||!!installedApp(item.appName);}
     function openNotification(item){
-        let action=openAction(item.uid,item.actionsJson);if(action){invoke(item.uid,action);return;}
+        let existing = targetWindow(item)
+        let action = openAction(item.uid, item.actionsJson)
+        if (existing) { root.close(); WindowIndex.focus(existing.address) }
+        if (action) { invoke(item.uid, action); return }
+        if (existing) return
         let app=installedApp(item.appName);if(!app)return;
-        let name=app.name.toLowerCase().replace(/ browser$/,"");
-        let existing=WindowIndex.windows.find(w=>w.app.toLowerCase()===name||w.app.toLowerCase()===app.appId.replace(/\.desktop$/,"").toLowerCase());
-        if(existing){root.close();WindowIndex.focus(existing.address);}
-        else {Quickshell.execDetached(["hyprctl","dispatch","exec","--",app.exec]);root.close();}
+        Quickshell.execDetached(["hyprctl","dispatch","exec","--",app.exec]);root.close();
     }
     function invoke(uid,identifier){let n=liveNotifs?liveNotifs[uid]:null;if(n&&n.actions)for(let i=0;i<n.actions.length;i++)if(n.actions[i].identifier===identifier){n.actions[i].invoke();return;}}
     Timer {id:undoTimer;interval:5000;onTriggered:root.finishClear()}

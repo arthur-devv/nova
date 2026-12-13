@@ -13,7 +13,7 @@ import "LauncherSearch.js" as Search
 // LauncherRows.js; this file only does the I/O.
 FocusScope {
     id: root
-    readonly property string title: "Search"
+    readonly property string title: "Nova Search"
     readonly property bool hasQuery: query.trim().length > 0
 
     // ---- state exposed for tests and the host
@@ -34,7 +34,7 @@ FocusScope {
     // ---- seams (tests replace these; null means the real thing)
     property string scriptsDir: Quickshell.env("HOME") + "/.config/hypr/scripts"
     property string homeDir: Quickshell.env("HOME")
-    property int searchDelay: 150
+    property int searchDelay: 90
     property int staleAfterMs: 60000
     property var runner: null        // function(argv, callback(ok, stdoutText))
     property var launchHook: null    // function(argv, workingDirectory)
@@ -150,7 +150,7 @@ FocusScope {
             if (dispatchHook) dispatchHook(request); else HyprDispatch.dispatch(request);
             closePanel();
         } else if (act.kind === "setting") {
-            DesktopNavigation.navigate("navigate", act.panel, "");
+            DesktopNavigation.navigate("navigate", act.panel, act.argument);
         } else if (act.kind === "command") {
             errorText = "";
             runScript(act.script === "clipboard" ? "aurora-clipboard.py" : "aurora-command.py", act.args, (ok, text) => {
@@ -192,7 +192,18 @@ FocusScope {
         duration: NovaScale.motion("panel")
         easing.type: Easing.OutCubic
     }
+    Process {
+        id: refreshIndex
+        command: ["python3", root.scriptsDir + "/aurora-command.py", "refresh"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                if (root.hasQuery && text.includes('"ready"') && ["All", "Files"].includes(Search.parse(root.query).category))
+                    debounce.restart();
+            }
+        }
+    }
     function opened() {
+        if (!runner && visible && !refreshIndex.running) refreshIndex.running = true;
         query = "";
         errorText = "";
         rebuild(false);
@@ -238,13 +249,13 @@ FocusScope {
             enabled: root.motionEnabled
             NumberAnimation { duration: NovaScale.motion("panel"); easing.type: Easing.OutCubic }
         }
-        height: Math.min(root.height, fieldBox.height + expansion)
+        height: Math.min(root.height, fieldBox.height + filters.height + expansion)
         border.color: field.activeFocus ? NovaColors.focusRing : NovaColors.border
 
         Item {
             id: fieldBox
             width: parent.width
-            height: Math.max(NovaScale.px(68), field.implicitHeight + NovaScale.space("large"))
+            height: Math.max(NovaScale.px(62), field.implicitHeight + NovaScale.space("large"))
 
             AuroraIcon {
                 x: NovaScale.px(20)
@@ -274,7 +285,6 @@ FocusScope {
                 }
             }
             Rectangle {
-                visible: root.hasQuery
                 anchors.bottom: parent.bottom
                 x: NovaScale.space("medium")
                 width: parent.width - 2 * x
@@ -295,7 +305,7 @@ FocusScope {
                 font.pixelSize: NovaScale.type("section")
                 clip: true
                 focus: true
-                Accessible.name: "Search"
+                Accessible.name: root.title
                 onTextChanged: if (root.query !== text) root.query = text
                 Keys.onPressed: event => root.handleKey(event)
                 Text {
@@ -303,10 +313,70 @@ FocusScope {
                     anchors.verticalCenter: parent.verticalCenter
                     width: parent.width
                     elide: Text.ElideRight
-                    text: "Search apps, windows and settings"
+                    text: root.title
                     font.family: UiPreferences.fontFamily
                     color: NovaColors.textMuted
                     font.pixelSize: NovaScale.type("section")
+                }
+            }
+        }
+
+        Item {
+            id: filters
+            anchors.top: fieldBox.bottom
+            width: parent.width
+            height: NovaScale.px(46)
+            readonly property var intent: Search.parse(root.query)
+            Flickable {
+                anchors.fill: parent
+                anchors.leftMargin: NovaScale.space("medium")
+                anchors.rightMargin: NovaScale.space("medium")
+                clip: true
+                contentWidth: scopes.width
+                flickableDirection: Flickable.HorizontalFlick
+                boundsBehavior: Flickable.StopAtBounds
+                Row {
+                    id: scopes
+                    anchors.verticalCenter: parent.verticalCenter
+                    spacing: NovaScale.space("small")
+                    Repeater {
+                        model: [["All", "", "All"], ["Apps", "apps ", "Apps"], ["Files", "files ", "Files"],
+                                ["Recent", "recent ", "recent"], ["Contents", "content ", "content"],
+                                ["Settings", "settings ", "Settings"], ["Windows", "windows ", "Windows"]]
+                        delegate: Rectangle {
+                            required property var modelData
+                            objectName: "scope" + modelData[0]
+                            readonly property bool active: (filters.intent.scope || filters.intent.category) === modelData[2]
+                            width: scopeText.implicitWidth + NovaScale.space("medium")
+                            height: scopeText.implicitHeight + NovaScale.space("small") * 2
+                            radius: NovaScale.px(8)
+                            color: Qt.alpha(NovaColors.accent, active ? 0.19 : hover.containsMouse ? 0.10 : 0)
+                            Accessible.role: Accessible.Button
+                            Accessible.name: modelData[0]
+                            function choose() {
+                                root.query = modelData[1] + filters.intent.text;
+                                field.cursorPosition = field.text.length;
+                                field.forceActiveFocus();
+                            }
+                            Accessible.onPressAction: choose()
+                            Text {
+                                id: scopeText
+                                anchors.centerIn: parent
+                                text: modelData[0]
+                                font.family: UiPreferences.fontFamily
+                                font.pixelSize: NovaScale.type("detail")
+                                font.weight: parent.active ? Font.DemiBold : Font.Medium
+                                color: parent.active ? NovaColors.accent : NovaColors.textSecondary
+                            }
+                            MouseArea {
+                                id: hover
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: parent.choose()
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -320,7 +390,7 @@ FocusScope {
                 enabled: root.motionEnabled
                 NumberAnimation { duration: NovaScale.motion("fast"); easing.type: Easing.OutQuad }
             }
-            anchors.top: fieldBox.bottom
+            anchors.top: filters.bottom
             anchors.topMargin: NovaScale.space("small")
             anchors.bottom: errorLine.visible ? errorLine.top : parent.bottom
             anchors.bottomMargin: NovaScale.space("small")
@@ -461,7 +531,7 @@ FocusScope {
                         textFormat: Text.PlainText
                         width: Math.min(implicitWidth, parent.width * 0.4)
                         text: del.modelData.subtitle || ""
-                        elide: Text.ElideRight
+                        elide: del.modelData.sectionLabel === "Files" ? Text.ElideMiddle : Text.ElideRight
                         color: NovaColors.textSecondary
                         font.pixelSize: NovaScale.type("detail")
                     }
@@ -489,7 +559,7 @@ FocusScope {
             id: empty
             objectName: "emptyText"
             visible: root.hasQuery && root.rows.length === 0
-            anchors.top: fieldBox.bottom
+            anchors.top: filters.bottom
             anchors.topMargin: NovaScale.space("large")
             width: parent.width
             horizontalAlignment: Text.AlignHCenter

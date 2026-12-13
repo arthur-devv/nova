@@ -39,7 +39,7 @@ EXPECTED = {
     "characterquick": ("character/CharacterQuick.qml", "corner", 420, 560),
     "applauncher": ("applauncher/Launcher.qml", "centre", 640, 560),
     "battery": ("battery/BatteryPanel.qml", "corner", 400, 480),
-    "wallpaper": ("settings/SettingsHome.qml", "centre", 920, 660),
+    "wallpaper": ("premium/WallpaperPicker.qml", "centre", 820, 650),
     "advancedsettings": ("settings/SettingsPopup.qml", "centre", 880, 640),
     "guide": ("guide/GuidePanel.qml", "centre", 720, 600),
     "power": ("premium/ControlPopup.qml", "corner", 440, 700),
@@ -109,14 +109,12 @@ class RegistryTests(unittest.TestCase):
         self.assertTrue(t["character"]["entry"]["resizable"])
         self.assertEqual(t["settings"]["entry"]["argumentProperty"], "activeMode")
         self.assertNotIn("fixedArgument", t["settings"]["entry"])
-        self.assertEqual(t["wallpaper"]["entry"]["argumentProperty"], "activeMode")
-        self.assertEqual(t["wallpaper"]["entry"]["fixedArgument"], "appearance")
         self.assertEqual(t["advancedsettings"]["entry"]["argumentProperty"], "currentTab")
         self.assertEqual(t["guide"]["entry"]["argumentProperty"], "page")
         for name in EXPECTED:
             if name != "character":
                 self.assertFalse(t[name]["entry"].get("resizable", False), name)
-            if name not in ("network", "bluetooth", "settings", "wallpaper", "advancedsettings", "guide"):
+            if name not in ("network", "bluetooth", "settings", "advancedsettings", "guide"):
                 self.assertNotIn("argumentProperty", t[name]["entry"], name)
 
     def test_names_match_pattern(self):

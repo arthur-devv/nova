@@ -6,6 +6,21 @@ import "../../home/.config/hypr/scripts/quickshell/shell/NotificationPopupLogic.
 TestCase {
     name: "PopupLogic"
 
+    function test_window_selection() {
+        const windows = [
+            { address: "0x1", app: "Firefox", focusHistoryID: 4 },
+            { address: "0x2", app: "firefox", focusHistoryID: 1 },
+            { address: "0x3", app: "com.example.Chat", focusHistoryID: 0 },
+            { address: "0x4", app: "other", initialClass: "CustomApp" }
+        ]
+        compare(L.matchWindow(windows, "Firefox", "", null).address, "0x2")
+        compare(L.matchWindow(windows, "Chat", "firefox.desktop", null).address, "0x2")
+        compare(L.matchWindow(windows, "Chat", "", null).address, "0x3")
+        compare(L.matchWindow(windows, "Custom", "", {startupClass:"CustomApp"}).address, "0x4")
+        compare(L.matchWindow(windows, "Fire", "", null), null)
+        compare(L.matchWindow([], "Firefox", "firefox", null), null)
+    }
+
     function test_AT01_show_decision() {
         verify(L.shouldShow({ muted: false, appEnabled: true, urgency: 1, transient: false }), "normal shown")
         verify(!L.shouldShow({ muted: true, appEnabled: true, urgency: 1, transient: false }), "muted hidden")
@@ -71,7 +86,7 @@ TestCase {
     }
 
     function test_icon_chain() {
-        compare(L.pickIcon("/tmp/i.png", "mail", "").kind, "image")
+        compare(L.pickIcon("/tmp/i.png", "mail", "").kind, "app")
         compare(L.pickIcon("", "mail", "").kind, "app")
         compare(L.pickIcon("", "mail", "").source, "image://icon/mail")
         compare(L.pickIcon("", "", "/usr/share/x.png").source, "file:///usr/share/x.png")

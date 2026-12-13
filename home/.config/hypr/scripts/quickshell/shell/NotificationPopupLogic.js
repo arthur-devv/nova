@@ -133,9 +133,9 @@ function _iconSource(v) {
 
 var GENERIC_ICON = "image://icon/preferences-system-notifications"
 
-// Fallback chain: notification image, app icon, generic bell.
+// Fallback chain: app logo, notification image, generic bell.
 function pickIcon(image, appIcon, rowIcon) {
-    var order = [["image", image], ["app", appIcon], ["app", rowIcon]]
+    var order = [["app", appIcon], ["app", rowIcon], ["image", image]]
     for (var i = 0; i < order.length; i++) {
         var s = _iconSource(order[i][1])
         if (s !== "") return { kind: order[i][0], source: s }
@@ -158,4 +158,32 @@ function visibleActions(actions) {
     for (var i = 0; i < actions.length && out.length < MAX_ACTIONS; i++)
         if (actions[i].id !== "default" && actions[i].text !== "") out.push(actions[i])
     return out
+}
+
+// Match application identifiers only. Titles may contain arbitrary page or message text.
+function matchWindow(windows, appName, desktopId, entry) {
+    function key(value) {
+        return String(value || "").toLowerCase().replace(/\.desktop$/, "").replace(/[\s_-]/g, "")
+    }
+    const ids = [desktopId, entry && entry.startupClass, entry && entry.id].map(key).filter(Boolean)
+    const names = [appName, entry && entry.name].map(key).filter(Boolean)
+    let best = null, bestScore = 0, bestRank = Infinity
+    for (const w of windows) {
+        if (!w.address || w.mapped === false) continue
+        let score = 0
+        for (const value of [w.app, w.initialClass]) {
+            const id = key(value)
+            if (!id) continue
+            if (ids.includes(id)) score = 3
+            else if (names.includes(id)) score = Math.max(score, 2)
+            else if (id.includes(".") && names.includes(id.split(".").pop())) score = Math.max(score, 1)
+        }
+        const rank = w.focusHistoryID >= 0 ? w.focusHistoryID : Infinity
+        if (score && (score > bestScore || (score === bestScore && rank < bestRank))) {
+            best = w
+            bestScore = score
+            bestRank = rank
+        }
+    }
+    return best
 }

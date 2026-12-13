@@ -1,4 +1,5 @@
 .pragma library
+.import "../AuroraCatalog.js" as Catalog
 .import "LauncherSearch.js" as LauncherSearch
 .import "../settings/SettingsSearch.js" as SettingsSearch
 
@@ -11,7 +12,8 @@ var CATEGORIES = [
     {name: "Sound", detail: "Volume, outputs and microphones", words: "audio speakers headphones microphone mute volume", panel: "volume"},
     {name: "Displays", detail: "Monitors, resolution and layout", words: "screen monitor resolution refresh brightness scale", panel: "monitors"},
     {name: "Notifications", detail: "Alerts, banners and Do Not Disturb", words: "alerts quiet focus mute banner popups", panel: "notifications"},
-    {name: "Appearance", detail: "Theme, colours, fonts and wallpaper", words: "theme dark light colors fonts wallpaper accent look", panel: "settings"},
+    {name: "Wallpapers", detail: "Choose a Nova wallpaper", words: "desktop background orbit tide ember charcoal", panel: "wallpaper"},
+    {name: "Appearance", detail: "Theme, colours, fonts and wallpaper", words: "theme dark light colors fonts wallpaper accent look motion contrast", panel: "settings", key: "appearance"},
     {name: "Clipboard", detail: "Copied text and images", words: "copy paste history snippets", panel: "clipboard"}
 ];
 
@@ -36,11 +38,12 @@ function appRows(apps, text) {
         if (!app || typeof app.name !== "string" || typeof app.appId !== "string" || seen[app.appId]) return;
         const others = [app.genericName, app.comment].concat(app.keywords || [], app.categories || []);
         const score = matchScore(app.name, text, others);
-        if (score < 0) return;
+        const initials = lower(app.name).split(/[\s-]+/).map(w => w[0]).join("");
+        if (score < 0 && !(text.length >= 2 && initials === lower(text))) return;
         seen[app.appId] = true;
         rows.push({name: app.name, appId: app.appId, exec: String(app.exec || ""),
             subtitle: String(app.genericName || app.comment || ""), sectionLabel: "Apps",
-            score: score, icon: String(app.icon || ""), terminal: app.terminal === true});
+            score: score < 0 ? 1 : score, icon: String(app.icon || ""), terminal: app.terminal === true});
     });
     return rows;
 }
@@ -60,8 +63,9 @@ function windowRows(windows, text) {
 
 function settingRows(text) {
     const q = lower(text);
-    return SettingsSearch.results(CATEGORIES, text).map(c => ({
-        name: c.name, appId: "setting:" + c.panel, exec: "", subtitle: c.detail,
+    const extra = Catalog.settings.filter(c => c.key !== "overview" && !CATEGORIES.some(d => d.name === c.name));
+    return SettingsSearch.results(CATEGORIES.concat(extra), text).map(c => ({
+        name: c.name, appId: "setting:" + (c.panel || "settings:" + c.key), exec: c.key || "", subtitle: c.detail,
         sectionLabel: "Settings", score: !q ? 3 : lower(c.name).startsWith(q) ? 1 : 2
     }));
 }
@@ -77,7 +81,7 @@ function cleanBackendRows(rows) {
     if (!Array.isArray(rows)) return [];
     return rows.filter(r => r && typeof r === "object" && typeof r.name === "string" && typeof r.appId === "string")
         .map(r => ({name: r.name, appId: r.appId, exec: String(r.exec || ""), subtitle: String(r.subtitle || ""),
-            sectionLabel: String(r.sectionLabel || ""), score: typeof r.score === "number" ? r.score : 1000}));
+            icon: String(r.icon || ""), sectionLabel: String(r.sectionLabel || ""), score: typeof r.score === "number" ? r.score : 1000}));
 }
 
 function buildRows(query, apps, windows, backendRows) {
@@ -141,7 +145,7 @@ function activation(row) {
         return {kind: "app", argv: row.terminal === true ? ["kitty", "-e"].concat(argv) : argv};
     }
     if (id.startsWith("window:")) return {kind: "window", address: id.slice(7)};
-    if (id.startsWith("setting:")) return {kind: "setting", panel: id.slice(8)};
+    if (id.startsWith("setting:")) return {kind: "setting", panel: id.slice(8).split(":")[0], argument: exec};
     if (id === "nova-run") return {kind: "command", script: "command", args: ["terminal", exec]};
     let v;
     if ((v = stripPrefix(exec, "aurora-calc:")) !== null) return {kind: "command", script: "command", args: ["copy", v]};

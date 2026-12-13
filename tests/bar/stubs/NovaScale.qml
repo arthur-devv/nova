@@ -10,6 +10,7 @@ QtObject {
     property var _tokens: Logic.BUILTIN_THEME.tokens
     readonly property var _params: Logic.scaleParams({}, textScale, density, false)
     readonly property real factor: _params.factor
+    function motion(name) { return UiPreferences.reducedMotion ? 0 : Logic.scaledToken(_params, _tokens, "motion", name) }
     function px(n) { return Logic.px(_params, n) }
     function font(n) { return Logic.font(_params, n) }
     function space(name) { return Logic.scaledToken(_params, _tokens, "space", name) }

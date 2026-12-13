@@ -12,12 +12,14 @@ export QT_QPA_PLATFORM=offscreen
 export XDG_CONFIG_HOME=$tmp/config XDG_CACHE_HOME=$tmp/cache HOME=$tmp/home
 mkdir -p "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME" "$HOME" "$tmp/qs/shell"
 
-for f in NovaScale.qml NovaColors.qml NovaThemeLogic.js DesktopNavigation.qml; do
+for f in NotificationApps.qml WindowIndex.qml HyprDispatch.qml NovaScale.qml NovaColors.qml NovaThemeLogic.js DesktopNavigation.qml; do
   if [ -f "$shell_src/$f" ]; then cp "$shell_src/$f" "$tmp/qs/"; else cp "$inbox/$f" "$tmp/qs/"; fi
 done
 if [ -f "$shell_src/shell/NotificationStore.qml" ]; then cp "$shell_src/shell/NotificationStore.qml" "$tmp/qs/shell/"
 else cp "$inbox/NotificationStore.qml" "$tmp/qs/shell/"; fi
 cp "$shell_src"/shell/Notification{Popups,Card,Stack,Window}.qml "$shell_src"/shell/NotificationPopupLogic.js "$tmp/qs/shell/"
+mkdir -p "$tmp/qs/icons"
+cp "$shell_src/icons/notifications-accent.svg" "$tmp/qs/icons/"
 cp "$here"/*.qml "$tmp/qs/"
 
 rc=0

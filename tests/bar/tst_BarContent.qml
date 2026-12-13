@@ -91,6 +91,23 @@ TestCase {
     }
     function last() { return nav.calls[nav.calls.length - 1] }
 
+    function test_workspace_preview_target() {
+        const one = item("workspaceButton-1")
+        const three = item("workspaceButton-3")
+        mouseMove(tc, 5, 100)
+        mouseMove(one, 20, 15)
+        compare(bar.previewButton, one)
+        mouseMove(three, 20, 15)
+        compare(bar.previewButton, three)
+        compare(dispatched.length, 0)
+        mouseMove(tc, 5, 100)
+        compare(bar.previewButton, null)
+        mouseMove(one, 20, 15)
+        mouseClick(one, 20, 15)
+        compare(bar.previewButton, null)
+        compare(dispatched, ["workspace 1"])
+    }
+
     function test_AT02_dispatch_signals() {
         clickItem("workspaceButton-4")
         compare(dispatched[0], "workspace 4")

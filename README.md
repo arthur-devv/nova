@@ -9,7 +9,7 @@ Quickshell: a bottom bar, control centre, launcher, notification centre, lock
 screen, settings app and Guide, with matching theming for GTK, Qt, kitty and
 the file manager.
 
-**[Nova 2.0.0](https://github.com/arthur-devv/nova/releases/tag/v2.0.0)** is the latest stable release.
+**[Nova 2.1.0](https://github.com/arthur-devv/nova/releases/tag/v2.1.0)** is the latest stable release.
 Try it in a test account first and review the [hardware limitations](#hardware-limitations).
 
 ![Nova desktop with the bottom bar](docs/screenshots/desktop.png)
@@ -46,7 +46,7 @@ you need first:
 | Keys | Does |
 | --- | --- |
 | Super + Enter | terminal |
-| Super + Space | launcher |
+| Super + Space | Nova Search |
 | Super + Q | close the window |
 | Super + 1 … 9 | switch workspace |
 | Super + , | settings |
@@ -56,6 +56,31 @@ you need first:
 Every default binding is listed in
 [home/.local/share/nova/keybindings.md](home/.local/share/nova/keybindings.md),
 and all of them can be changed in Settings → Keyboard & shortcuts.
+
+## Nova Search
+
+Start typing to find apps, open windows, settings, files and folders together.
+Click a filter to narrow the results. Up and Down move between matches, Tab
+jumps between sections and Enter opens the selection.
+
+| Try typing | What it does |
+| --- | --- |
+| `recent` | List recently modified files |
+| `content travel plans` | Find documents containing both terms |
+| `settings keyboard` | Open keyboard settings |
+| `12 mi to km` or `=24*3` | Calculate locally and press Enter to copy the number |
+| `clip address` | Search clipboard history explicitly |
+| `? train times` | Search the web in Firefox when you press Enter |
+
+Nova Search refreshes its local index on opening, at most once per minute.
+It searches names under Documents, Desktop, Downloads, Pictures, Music and
+Videos, skipping hidden files and symlinks. In Documents and Desktop it also
+indexes terms from text, Markdown, DOCX, ODT and PDF files up to 20 MiB.
+Extraction is limited to the beginning of each document and up to 32 PDF
+pages. PDF support uses `pdftotext` from Poppler. Scanned images need a text
+layer. The private cache in `$XDG_CACHE_HOME/nova/search` (normally
+`~/.cache/nova/search`) contains paths and searchable terms. Removing that
+directory while search is closed clears the index. It rebuilds on next open.
 
 ## Calendar
 

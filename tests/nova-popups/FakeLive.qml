@@ -8,6 +8,7 @@ QtObject {
     property string appIcon: ""
     property string image: ""
     property int urgency: 1
+    property bool lastGeneration: false
     property bool hintTransient: false
     property real expireTimeout: 0
     property var actions: []

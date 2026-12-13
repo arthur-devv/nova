@@ -67,7 +67,7 @@ Scope {
             actions.push({ id: n.actions[i].identifier, text: n.actions[i].text })
         addNotification({
             appName: n.appName, summary: n.summary, body: n.body,
-            iconPath: n.image !== "" ? n.image : n.appIcon, actions: actions
+            iconPath: NotificationApps.logo(n.appName, n.desktopEntry) || n.appIcon || n.image, actions: actions
         }, n)
     }
 

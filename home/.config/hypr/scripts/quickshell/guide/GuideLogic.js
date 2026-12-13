@@ -63,7 +63,7 @@ function firstKeys(list, mainModifier) {
     var verbs = ["toggle", "open"]
     var wanted = [
         ["Open a terminal", function (b) { return b.action === "exec" && TERMINALS.indexOf(program(b)) >= 0 }],
-        ["Search and launch", function (b) { return isPanelCommand(b, verbs, "applauncher") }],
+        ["Nova Search", function (b) { return isPanelCommand(b, verbs, "applauncher") }],
         ["Close the window", function (b) { return b.action === "killactive" }],
         ["Lock the screen", function (b) { return b.action === "exec" && program(b) === "nova-lock" }],
         ["Settings", function (b) { return isPanelCommand(b, verbs, "settings") }],

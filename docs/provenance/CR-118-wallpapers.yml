@@ -1,0 +1,28 @@
+id: CR-118
+component: Nova wallpaper collection
+licence: MIT
+status: implemented
+spec:
+  source: Three additional Nova wallpapers and a four-choice selector
+implementation:
+  notes: >
+    Original SVG compositions use the mark from Nova Charcoal. The PNGs
+    are librsvg renders. The picker shares the appearance backend and
+    preserves personal wallpapers and unrelated preferences.
+verification:
+  checks: Launcher, panel registry, wallpaper tests and live three-display switching
+files:
+  - assets/wallpapers/nova-ember-3840x2160.png
+  - assets/wallpapers/nova-ember.svg
+  - assets/wallpapers/nova-orbit-3840x2160.png
+  - assets/wallpapers/nova-orbit.svg
+  - assets/wallpapers/nova-tide-3840x2160.png
+  - assets/wallpapers/nova-tide.svg
+  - home/.config/hypr/scripts/quickshell/premium/WallpaperPicker.qml
+  - tests/wallpapers/test_collection.py
+  - home/.config/hypr/scripts/aurora-appearance.py
+  - home/.config/hypr/scripts/quickshell/applauncher/LauncherRows.js
+  - home/.config/hypr/scripts/quickshell/premium/AppearancePreferences.qml
+  - home/.config/hypr/scripts/quickshell/shell/PanelRegistry.js
+  - tests/nova-launcher/tst_launcher.qml
+  - tests/nova-shell/test_registry.py

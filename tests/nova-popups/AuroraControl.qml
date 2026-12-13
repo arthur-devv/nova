@@ -6,5 +6,6 @@ import Quickshell
 Singleton {
     property bool notificationsMuted: false
     property var disabledApps: []
+    function workspaceName(id) { return id === 4 ? "Design" : "" }
     function appEnabled(appName) { return disabledApps.indexOf(appName) < 0 }
 }

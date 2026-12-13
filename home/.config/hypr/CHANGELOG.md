@@ -1,5 +1,21 @@
 # Nova release notes
 
+## 2.1.0 — Nova Search, workspace previews and new wallpapers
+
+- Open Nova Search from the bottom bar to find apps, windows, settings
+  and files together. Filter results without retyping your query, browse
+  recently modified files or convert units with a query like `12 mi to km`.
+- Search inside text, Markdown, Word (.docx), OpenDocument (.odt) and PDF
+  files in Documents and Desktop. The index stores file paths and search
+  terms locally. PDF search uses Poppler's `pdftotext`. Clipboard history
+  appears only when you explicitly search it with `clip`.
+- Choose Charcoal, Orbit, Tide or Ember in the new wallpaper picker.
+- Notifications appear at the bottom right with app icons. Click a card
+  to switch to the sender's workspace when Nova finds its window.
+- Hover over a workspace on the bottom bar to preview its windows.
+- Panels, notifications and bar controls use smoother transitions that
+  respect reduced motion.
+
 ## 2.0.0 — redesigned menus and faster brightness controls
 
 - Click the larger Nova logo on the bottom bar to search apps, files and

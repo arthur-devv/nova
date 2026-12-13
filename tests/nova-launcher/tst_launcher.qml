@@ -61,7 +61,7 @@ TestCase {
         l.query = "fire";
         compare(l.rows.map(function (r) { return r.name + ":" + r.score; }), ["Firefox:0", "Open Fire Tool:1", "Campfire:2"]);
         compare(l.rows[0].sectionLabel, "Apps");
-        // a keyword-only match scores 2 in the built rows (LauncherSearch.rank then hides it: no name matches)
+        // a keyword-only match scores 2 in the built rows
         var kw = Rows.buildRows("shell", [app("Terminal", "t", {keywords: ["shell"]})], [], []);
         compare(kw.map(function (r) { return r.name + ":" + r.score; }), ["Terminal:2"]);
 
@@ -83,13 +83,38 @@ TestCase {
         var panels = {};
         Rows.CATEGORIES.forEach(function (c) { panels[c.name] = c.panel; });
         compare(panels, {Network: "network", Bluetooth: "bluetooth", Sound: "volume", Displays: "monitors",
-            Notifications: "notifications", Appearance: "settings", Clipboard: "clipboard"});
+            Notifications: "notifications", Wallpapers: "wallpaper", Appearance: "settings", Clipboard: "clipboard"});
         // windows and settings show when no app matches
         l.query = "notes";
         WindowIndex.windows = [{address: "0x1", title: "Notes", app: "Editor"}];
-        compare(ids(l.rows), ["window:0x1"]);
+        compare(ids(l.rows), ["window:0x1", "setting:settings:about"]);
         l.query = "netw";
         compare(ids(l.rows), ["setting:network"]);
+        l.query = "wallpaper";
+        compare(l.rows[0].appId, "setting:wallpaper");
+    }
+
+    function test_nova_search() {
+        var l = make([app("Visual Studio Code"), app("Notes")],
+                     [{address:"0xa", title:"Notes for tomorrow", app:"Editor"}]);
+        l.query = "vsc";
+        compare(l.rows[0].name, "Visual Studio Code");
+        l.query = "notes";
+        l.backendRows = [{name:"notes.md", appId:"doc", sectionLabel:"Files", score:40}];
+        verify(ids(l.rows).includes("doc"));
+        verify(ids(l.rows).includes("window:0xa"));
+        compare(l.rows[0].name, "Notes");
+        mouseClick(find(l, "scopeContents"));
+        compare(l.query, "content notes");
+        verify(l.searchFocused);
+        mouseClick(find(l, "scopeAll"));
+        compare(l.query, "notes");
+        l.query = "settings keyboard";
+        l.activateSelected();
+        compare(Array.prototype.slice.call(navSpy.signalArguments[0]), ["navigate","settings","keyboard"]);
+        l.query = "recent";
+        compare(Search.parse(l.query).category, "Files");
+        compare(Search.parse("windows test").category, "Windows");
     }
 
     // AT-08
@@ -225,7 +250,7 @@ TestCase {
         var apps = [];
         for (var i = 1; i <= 8; i++) apps.push(app("App" + i));
         var l = make(apps);
-        l.query = "app";
+        l.query = "apps app";
         compare(l.rows.length, 8);
         compare(l.selectedIndex, 0);
         key(l, Qt.Key_Up); compare(l.selectedIndex, 0);
@@ -238,7 +263,7 @@ TestCase {
         key(l, Qt.Key_PageUp); compare(l.selectedIndex, 2);
         key(l, Qt.Key_PageUp); compare(l.selectedIndex, 0);
         // Escape clears, then closes
-        compare(l.query, "app");
+        compare(l.query, "apps app");
         key(l, Qt.Key_Escape);
         compare(l.query, ""); compare(closes(), 0);
         key(l, Qt.Key_Escape);
@@ -316,7 +341,7 @@ TestCase {
             verify(panel.opacity < 1 && panel.scale < 1);
             tryCompare(panel, "opacity", 1);
             fuzzyCompare(panel.scale, 1, 0.001);
-            l.query = "fi";
+            l.query = "apps fi";
             var expanded = initial + 3 * l.rowHeight + l.sectionHeight + NovaScale.space("medium");
             tryVerify(function() { return panel.height > initial && panel.height < expanded; });
             compare(panel.y + panel.height / 2, l.height / 2);
@@ -339,7 +364,7 @@ TestCase {
         var l = make([app("Firefox")]);
         var panel = find(l, "searchPanel");
         var initial = panel.height;
-        verify(initial < 100);
+        verify(initial < 140);
         compare(panel.x + panel.width / 2, l.width / 2);
         compare(panel.y + panel.height / 2, l.height / 2);
         verify(!panel.showHeader);
@@ -410,7 +435,7 @@ TestCase {
     // AT-16
     function test_AT16_panel() {
         var l = make();
-        compare(l.title, "Search");
+        compare(l.title, "Nova Search");
         tryVerify(function () { return l.searchFocused; });
         l.query = "zzz";
         var empty = find(l, "emptyText");

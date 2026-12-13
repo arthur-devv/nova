@@ -11,27 +11,30 @@ PanelWindow {
 
     screen: popups.targetScreen
     color: "transparent"
-    anchors { top: true; right: true }
-    margins { top: popups.marginTop; right: popups.marginRight }
+    anchors { bottom: true; right: true }
+    margins { bottom: popups.marginBottom; right: popups.marginRight }
     implicitWidth: stack.width
     implicitHeight: Math.max(1, stack.height)
-    exclusionMode: ExclusionMode.Ignore
+    exclusionMode: ExclusionMode.Normal
+    exclusiveZone: 0
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.namespace: popups.windowSpec.namespace
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
 
     // Union of the visible cards (the gaps between them stay click-through).
-    mask: Region { regions: inputRegions.objects }
-    Instantiator {
-        id: inputRegions
-        model: popups.inputRects
-        delegate: Region {
-            required property var modelData
-            x: modelData.x
-            y: modelData.y
-            width: modelData.width
-            height: modelData.height
-        }
+    component CardRegion: Region {
+        required property int slot
+        readonly property var rect: win.popups.inputRects[slot] || null
+        x: rect ? rect.x : 0
+        y: rect ? rect.y : 0
+        width: rect ? rect.width : 0
+        height: rect ? rect.height : 0
+    }
+    mask: Region {
+        CardRegion { slot: 0 }
+        CardRegion { slot: 1 }
+        CardRegion { slot: 2 }
+        CardRegion { slot: 3 }
     }
 
     NotificationStack { id: stack; popups: win.popups }

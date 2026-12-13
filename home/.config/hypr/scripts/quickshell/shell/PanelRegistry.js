@@ -19,7 +19,7 @@ function row(names, file, placement, width, height, extra) {
 
 var PANELS = [
     row(["settings"], "settings/SettingsHome.qml", "centre", 920, 660, { argumentProperty: "activeMode" }),
-    row(["wallpaper"], "settings/SettingsHome.qml", "centre", 920, 660, { argumentProperty: "activeMode", fixedArgument: "appearance" }),
+    row(["wallpaper"], "premium/WallpaperPicker.qml", "centre", 820, 650),
     row(["desktopsettings"], "premium/DesktopSettings.qml", "centre", 920, 660),
     row(["volume"], "volume/VolumePopup.qml", "corner", 420, 640),
     row(["notifications"], "premium/NotificationsPopup.qml", "corner", 440, 660),

@@ -77,6 +77,7 @@ ShellRoot {
     function at01() {
         var c = fresh()
         var n = notify(c, {}); eq(c.popups.openUids().length, 1, "normal shown")
+        notify(c, {}, { lastGeneration: true }); eq(c.popups.openUids().length, 1, "no replay on reload")
         AuroraControl.notificationsMuted = true
         notify(c, {}); eq(c.popups.openUids().length, 1, "muted hidden")
         var cr = notify(c, {}, { urgency: 2 }); eq(c.popups.openUids().length, 2, "muted+critical shown")
@@ -84,7 +85,7 @@ ShellRoot {
         notify(c, {}, { urgency: 2 }); eq(c.popups.openUids().length, 2, "disabled+critical hidden")
         AuroraControl.notificationsMuted = false; AuroraControl.disabledApps = []
         notify(c, {}, { urgency: 0, hintTransient: true }); eq(c.popups.openUids().length, 2, "low+transient hidden")
-        eq(c.store.model.count, 5, "all kept in the store")
+        eq(c.store.model.count, 6, "all kept in the store")
     }
 
     function settle(done, fn) {
@@ -101,7 +102,7 @@ ShellRoot {
         check(open.indexOf(uids[0]) < 0, "oldest dropped")
         eq(c.store.model.count, 5, "store keeps five")
         return settle(done, function () {
-            check(card(c, uids[4]).y < card(c, uids[3]).y, "newest on top")
+            check(card(c, uids[4]).y > card(c, uids[3]).y, "newest at bottom")
         })
     }
 
@@ -153,7 +154,7 @@ ShellRoot {
         check(k.info.bodyMarkup.indexOf("<b>b</b>") >= 0, "bold kept")
         eq(notify(c, {}, { image: "/tmp/pic.png", appIcon: "mail" }).live.image, "/tmp/pic.png", "fixture")
         var n2 = notify(c, {}, { image: "/tmp/pic.png", appIcon: "mail" })
-        eq(card(c, n2.uid).info.iconKind, "image", "image first")
+        eq(card(c, n2.uid).info.iconKind, "app", "app logo first")
         var n3 = notify(c, {}, {}); eq(card(c, n3.uid).info.iconKind, "generic", "bell fallback")
         eq(/icons\/notifications-accent\.svg$/.test(card(c, n3.uid).iconImage.source.toString()), true, "generic source is the bundled bell")
         return settle(done, function () {
@@ -259,18 +260,18 @@ ShellRoot {
         var a = notify(c, {}); var b = notify(c, {}, { actions: acts([["x", "X"]]) })
         eq(c.popups.targetScreen.name, "B", "second screen")
         var f = NovaScale.factor
-        eq(c.popups.marginTop, NovaScale.px(44) + NovaScale.space("medium"), "top margin")
+        eq(c.popups.marginBottom, NovaScale.space("medium"), "bottom margin")
         eq(NovaScale.px(44), Math.round(44 * f), "44 x scale")
         eq(c.popups.marginRight, NovaScale.space("medium"), "right margin")
         eq(c.popups.cardWidth, Math.round(380 * f), "card width")
         return settle(done, function () {
         var ka = card(c, a.uid), kb = card(c, b.uid)
-        eq(kb.y, 0, "first card at the top of the window"); eq(kb.width, Math.round(380 * f), "actual width")
-        eq(ka.y, kb.height + NovaScale.space("small"), "stacked downward with a gap")
+        eq(ka.y, 0, "first card at the top of the window"); eq(kb.width, Math.round(380 * f), "actual width")
+        eq(kb.y, ka.height + NovaScale.space("small"), "stacked downward with a gap")
         var r = c.popups.inputRects
         eq(r.length, 2, "two rects")
-        eq(r[0].y, kb.y, "rect 0 y"); eq(r[0].height, kb.height, "rect 0 h")
-        eq(r[1].y, ka.y, "rect 1 y"); eq(r[1].width, kb.width, "rect width")
+        eq(r[0].y, ka.y, "rect 0 y"); eq(r[0].height, ka.height, "rect 0 h")
+        eq(r[1].y, kb.y, "rect 1 y"); eq(r[1].width, kb.width, "rect width")
         c.popups.hideCard(a.uid); c.popups.hideCard(b.uid)
         NovaScale.reducedMotion = true
         eq(fresh().popups.inputRects.length, 0, "empty again")
@@ -303,7 +304,7 @@ ShellRoot {
         var n = notify(c, {}); var k = card(c, n.uid)
         eq(k.slideAnimation.running, true, "slide runs")
         check(k.slideAnimation.duration > 0 && k.slideAnimation.duration <= 200, "slide <= 200 ms")
-        check(k.slideAnimation.from > k.width, "starts off to the right")
+        eq(k.slideAnimation.from, NovaScale.px(24), "short glide from the right")
         eq(k.slideAnimation.to, 0, "slides to 0")
         c.popups.hideCard(n.uid)
         eq(k.fadeAnimation.running, true, "fade runs"); eq(k.fadeAnimation.to, 0, "fades to 0")
@@ -327,6 +328,19 @@ ShellRoot {
         c.popups.closeCard(m.uid)
         c.popups.openLink("https://example.invalid/PLANTED-URL")
         c.popups.openLink("javascript:PLANTED-JS")
+    }
+
+    function destinationBadge() {
+        var c = fresh({resolveTarget: function() { return null }})
+        var n = notify(c, {})
+        var k = card(c, n.uid)
+        eq(k.workspaceLabel, "", "no badge without a match")
+        c.popups.resolveTarget = function() { return { workspace: 2 } }
+        eq(k.workspaceLabel, "Workspace 2", "numbered workspace")
+        c.popups.resolveTarget = function() { return { workspace: 4 } }
+        eq(k.workspaceLabel, "4 · Design", "workspace move and custom name")
+        c.popups.resolveTarget = function() { return { workspace: -99 } }
+        eq(k.workspaceLabel, "", "special workspace")
     }
 
     // ---- runner
@@ -358,7 +372,7 @@ ShellRoot {
     }
 
     Component.onCompleted: {
-        tests = [["AT-01", at01], ["AT-02", at02], ["AT-03", at03], ["AT-04", at04], ["AT-05", at05],
+        tests = [["destination", destinationBadge], ["AT-01", at01], ["AT-02", at02], ["AT-03", at03], ["AT-04", at04], ["AT-05", at05],
                  ["AT-06", at06], ["AT-07", at07], ["AT-08", at08], ["AT-09", at09], ["AT-10", at10],
                  ["AT-11", at11], ["AT-13", at13], ["AT-13b", at13b], ["AT-15", at15], ["AT-14", at14], ["AT-12a", at12]]
         later(100, next)

@@ -1,0 +1,23 @@
+id: CR-121
+component: Nova shell motion
+licence: MIT
+status: implemented
+spec:
+  source: Improve animations across Nova
+implementation:
+  notes: >
+    Reuse the existing motion durations and combine the two reduced-motion
+    inputs. Animate the panel slot independently of its geometry and focus.
+verification:
+  checks: Shell, bar and notification tests plus live panel checks
+files:
+  - home/.config/hypr/scripts/quickshell/Shell.qml
+  - home/.config/hypr/scripts/quickshell/WorkspacePreview.qml
+  - home/.config/hypr/scripts/quickshell/bar/BarItem.qml
+  - home/.config/hypr/scripts/quickshell/premium/WallpaperPicker.qml
+  - home/.config/hypr/scripts/quickshell/shell/NotificationCard.qml
+  - home/.config/hypr/scripts/quickshell/shell/PanelHost.qml
+  - tests/nova-shell/tst_host.qml
+  - tests/nova-popups/tst_popups.qml
+  - tests/bar/stubs/NovaScale.qml
+  - home/.config/hypr/scripts/quickshell/premium/AuroraRequest.qml

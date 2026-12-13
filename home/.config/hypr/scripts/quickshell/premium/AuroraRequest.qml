@@ -27,6 +27,6 @@ QtObject {
  property var worker:Process {
   id:worker
   stdout:StdioCollector{id:output}
-  onExited:(code,status)=>{Qt.callLater(()=>root.finish(code));}
+  onExited:(code,status)=>{Qt.callLater(()=>{if(root)root.finish(code)});}
  }
 }

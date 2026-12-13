@@ -56,7 +56,7 @@ TestCase {
 
     function test_AT02_first_keys_defaults() {
         var fk = Logic.firstKeys(list, mainMod)
-        compare(fk.map(function (r) { return r.label }), ["Open a terminal", "Search and launch",
+        compare(fk.map(function (r) { return r.label }), ["Open a terminal", "Nova Search",
             "Close the window", "Lock the screen", "Settings", "Screenshot"])
         compare(fk[0].keys, Editor.keysText(list[0], mainMod))
         compare(fk[0].keys, "Super + Return")

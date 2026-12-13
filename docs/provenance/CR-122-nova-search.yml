@@ -1,0 +1,27 @@
+id: CR-122
+component: Nova Search
+licence: MIT
+status: implemented
+spec:
+  source: Upgrade system search and name it Nova Search
+implementation:
+  notes: >
+    Local file catalogue and document terms, unit conversion, scope controls,
+    mixed results and navigation into the existing settings catalogue.
+verification:
+  checks: Temporary home search tests and Qt launcher interaction tests
+files:
+  - README.md
+  - home/.config/hypr/scripts/aurora-command.py
+  - home/.config/hypr/scripts/nova_search.py
+  - home/.config/hypr/scripts/quickshell/AuroraCatalog.js
+  - home/.config/hypr/scripts/quickshell/applauncher/Launcher.qml
+  - home/.config/hypr/scripts/quickshell/applauncher/LauncherRows.js
+  - home/.config/hypr/scripts/quickshell/applauncher/LauncherSearch.js
+  - home/.config/hypr/scripts/quickshell/bar/BarContent.qml
+  - home/.config/hypr/scripts/quickshell/guide/GuideLogic.js
+  - tests/guide/tst_logic.qml
+  - tests/guide/tst_panel.qml
+  - tests/nova-launcher/run_qml_tests.py
+  - tests/nova-launcher/test_nova_search.py
+  - tests/nova-launcher/tst_launcher.qml

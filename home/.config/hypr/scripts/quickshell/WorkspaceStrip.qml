@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 Rectangle {
  id:root
+ property Item previewButton: null
  property var workspaceModel
  property int activeIndex:0
  property bool activeVisible:true
@@ -45,10 +46,15 @@ Rectangle {
     objectName:"workspaceButton-"+wsId
     width:40;height:30;padding:0;hoverEnabled:true;focusPolicy:Qt.StrongFocus
     Accessible.name:"Workspace "+wsId+" "+AuroraControl.workspaceName(wsId)+": "+wsState
+    onHoveredChanged: {
+        if (hovered && !down) root.previewButton = entry
+        else if (root.previewButton === entry) root.previewButton = null
+    }
+    onPressed: root.previewButton = null
     onClicked:root.activateRequested(wsId)
     Keys.onMenuPressed:event=>{root.menuRequested(wsId);event.accepted=true}
     Keys.onPressed:event=>{if(event.key===Qt.Key_Menu||(event.key===Qt.Key_F10&&(event.modifiers&Qt.ShiftModifier))){root.menuRequested(wsId);event.accepted=true}}
-    MouseArea{anchors.fill:parent;acceptedButtons:Qt.RightButton;onClicked:root.menuRequested(entry.wsId)}
+    MouseArea{anchors.fill:parent;acceptedButtons:Qt.RightButton;onPressed:root.previewButton=null;onClicked:root.menuRequested(entry.wsId)}
     contentItem:Text {
      text:entry.wsId;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing
      font.pixelSize:UiPreferences.fontSize(14);font.weight:entry.wsState==="active"?Font.DemiBold:Font.Medium

@@ -50,6 +50,39 @@ def checked(data):
   if not p.is_absolute() or not p.is_file() or p.suffix.lower() not in ['.png','.jpg','.jpeg','.webp']:raise ValueError('Choose a local PNG, JPEG or WebP wallpaper')
   path=str(p.resolve())
  return dict(data,rounding=rounding,borderWidth=border,wallpaper=path)
+COLLECTION = {'charcoal-plain': 'Charcoal', 'orbit': 'Orbit', 'tide': 'Tide', 'ember': 'Ember'}
+
+def display_wallpaper(path, reduced_motion):
+   run('awww','img',path,'--transition-type','none' if reduced_motion else 'fade','--transition-duration','0.2')
+   try:run('pkill','-u',str(os.getuid()),'-x','mpvpaper')
+   except subprocess.CalledProcessError:pass
+   CACHE.parent.mkdir(parents=True,exist_ok=True)
+   if Path(path)!=CACHE:shutil.copyfile(path,CACHE)
+   publish_pointer(path)
+
+def collection(choice=None):
+ folder=wallpaper_folder()
+ saved=read(FILE,{})
+ items=[]
+ for key,label in COLLECTION.items():
+  image=folder/f'nova-{key}-3840x2160.png'
+  items.append(dict(key=key,name=label,path=str(image.resolve()),available=image.is_file()))
+ if choice is not None:
+  item=next((i for i in items if i['key']==choice and i['available']),None)
+  if not item:raise ValueError('Wallpaper unavailable. Check your wallpaper folder.')
+  path=item['path']
+  before={p:p.read_bytes() if p.exists() else None for p in (FILE,CACHE,POINTER)}
+  try:
+   write(FILE,dict(saved,wallpaper=path))
+   display_wallpaper(path,read(ROOT/'desktop-menu.json',{}).get('reducedMotion'))
+  except Exception:
+   for p,value in before.items():
+    if value is None:p.unlink(missing_ok=True)
+    else:p.write_bytes(value)
+   raise
+  saved['wallpaper']=path
+ return dict(items=items,current=saved.get('wallpaper',''))
+
 def restore():
  # At login: show the saved wallpaper once the awww daemon answers (it may still be starting).
  path=read(FILE,{}).get('wallpaper','')
@@ -61,6 +94,7 @@ def restore():
  run('awww','img',path,'--transition-type','none');publish_pointer(path)
  return {'message':'Wallpaper restored'}
 def main(args):
+ if args[0]=='collection':return collection(*args[1:2])
  if args[0]=='restore':return restore()
  if args[0]=='sync':return {'message':'Nova surfaces synchronised','changed':sync_theme(ROOT)}
  if args[0]=='state':return state()
@@ -73,12 +107,7 @@ def main(args):
   write(paths[0],menu);write(THEME,theme);write(FILE,{k:d[k] for k in ['wallpaper','rounding','borderWidth']});sync_theme(ROOT);hypr('reload')
   if hypr('configerrors'):raise ValueError('Window appearance was rejected; previous settings restored')
   if d['wallpaper'] and wall_changed:
-   run('awww','img',d['wallpaper'],'--transition-type','none' if d.get('reducedMotion') else 'fade','--transition-duration','0.2')
-   try:run('pkill','-u',str(os.getuid()),'-x','mpvpaper')
-   except subprocess.CalledProcessError:pass
-   CACHE.parent.mkdir(parents=True,exist_ok=True)
-   if Path(d['wallpaper'])!=CACHE:shutil.copyfile(d['wallpaper'],CACHE)
-   publish_pointer(d['wallpaper'])
+   display_wallpaper(d['wallpaper'],d.get('reducedMotion'))
   refresh_osd(ROOT)
  except Exception:
   for p,value in before.items():

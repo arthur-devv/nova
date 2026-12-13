@@ -29,7 +29,12 @@ ShellRoot {
     property bool headless: false        // tests: no layer shell, no notification bus
 
     // Prime display controls before the first panel is opened.
-    Component.onCompleted: if (!headless) BrightnessService.refresh()
+    Component.onCompleted: {
+        if (headless) return
+        // Respect the Appearance switch as well as the scale service's settings.
+        NovaScale.reducedMotion = Qt.binding(() => UiPreferences.reducedMotion)
+        BrightnessService.refresh()
+    }
 
     readonly property alias barLoader: bar
     readonly property alias storeLoader: store

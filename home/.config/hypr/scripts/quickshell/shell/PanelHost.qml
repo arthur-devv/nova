@@ -127,7 +127,7 @@ Scope {
         var hist = clearHistory ? [] : _history.slice()
         if (!clearHistory && _current)
             hist.push({ name: _current.name, argument: _current.argument })
-        _show(name, argument, res)
+        _show(name, argument, res, !clearHistory && _current ? 1 : 0)
         _history = hist
         DesktopNavigation.history = hist
     }
@@ -140,7 +140,7 @@ Scope {
             var prev = hist.pop()
             var res = _resolve(prev.name)
             if (res !== null) {
-                _show(prev.name, prev.argument, res)
+                _show(prev.name, prev.argument, res, -1)
                 _history = hist
                 DesktopNavigation.history = hist
                 return
@@ -150,6 +150,7 @@ Scope {
     }
 
     function _closePanel() {
+        if (slot) slot.settle()
         _destroyInstance()
         _current = null
         _entry = null
@@ -167,7 +168,7 @@ Scope {
         }
     }
 
-    function _show(name, argument, res) {
+    function _show(name, argument, res, direction) {
         if (!_current) _pickScreen()
         _destroyInstance()
         _manual = null
@@ -176,7 +177,10 @@ Scope {
         _current = { name: name, argument: argument }
         DesktopNavigation.activeWidget = name
         _instance = _createPanel(res, argument)
-        if (_instance) _instance.forceActiveFocus()
+        if (_instance) {
+            slot.reveal(direction)
+            _instance.forceActiveFocus()
+        }
     }
 
     function _has(obj, prop) {
@@ -307,6 +311,47 @@ Scope {
                 y: root.rect.y
                 width: root.rect.w
                 height: root.rect.h
+
+                // Animate the rendered slot, leaving panel sizing and focus synchronous.
+                property real progress: 1
+                property int direction: 0
+                readonly property bool corner: !!root._entry && root._entry.placement === "corner"
+                readonly property bool full: !!root._entry && root._entry.placement === "full"
+                function settle() {
+                    enter.stop()
+                    progress = 1
+                }
+                function reveal(step) {
+                    settle()
+                    // The command centre already owns its entrance.
+                    if (root.activeName === "applauncher" || !enter.duration) return
+                    direction = step
+                    progress = 0
+                    enter.start()
+                }
+                opacity: 0.25 + 0.75 * progress
+                layer.enabled: enter.running && !full
+                transformOrigin: corner ? Item.BottomRight : Item.Center
+                scale: full || direction ? 1 : 1 - (1 - progress) * (corner ? 0.025 : 0.016)
+                transform: Translate {
+                    x: slotItem.direction * NovaScale.px(16) * (1 - slotItem.progress)
+                    y: slotItem.direction || slotItem.full ? 0 :
+                       NovaScale.px(slotItem.corner ? 14 : 8) * (1 - slotItem.progress)
+                }
+                NumberAnimation {
+                    id: enter
+                    target: slotItem
+                    property: "progress"
+                    to: 1
+                    duration: NovaScale.motion(slotItem.direction ? "fast" : "panel")
+                    easing.type: Easing.OutCubic
+                }
+                Connections {
+                    target: NovaScale
+                    function onReducedMotionActiveChanged() {
+                        if (NovaScale.reducedMotionActive) slotItem.settle()
+                    }
+                }
             }
         }
     }

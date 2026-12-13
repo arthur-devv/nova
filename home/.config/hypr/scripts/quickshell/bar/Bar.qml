@@ -45,7 +45,14 @@ PanelWindow {
         color: Shell.NovaColors.border
     }
 
+    Shell.WorkspacePreview {
+        screen: bar.screen
+        button: bar.visible && content.activeWidget === "hidden" && !Shell.AuroraControl.desktopLocked
+                ? content.previewButton : null
+    }
+
     BarContent {
+        id: content
         anchors.fill: parent
         notifModel: bar.notifModel
         workspaces: bar.workspaceList

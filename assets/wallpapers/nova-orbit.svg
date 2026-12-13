@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160">
+<defs>
+<radialGradient id="sky" r="68%"><stop stop-color="#613988"/><stop offset=".58" stop-color="#28194b"/><stop offset="1" stop-color="#0e0d23"/></radialGradient>
+<linearGradient id="moon" x2="1" y2="1"><stop stop-color="#bc8aff"/><stop offset="1" stop-color="#342060"/></linearGradient>
+<linearGradient id="ring" x2="1" y2="1"><stop stop-color="#846cff"/><stop offset="1" stop-color="#ffbfee"/></linearGradient>
+</defs>
+<rect width="3840" height="2160" fill="url(#sky)"/>
+<g transform="translate(1920 1080) rotate(-24)" stroke="url(#ring)" fill="none">
+<ellipse rx="2350" ry="990" stroke-width="3" opacity=".28"/>
+<ellipse rx="1970" ry="820" stroke-width="44" opacity=".09"/>
+<ellipse rx="1948" ry="798" stroke-width="3" opacity=".65"/>
+<ellipse rx="1480" ry="630" stroke-width="9" opacity=".8"/>
+<ellipse rx="1210" ry="520" stroke-width="3" opacity=".4"/>
+<g fill="url(#moon)" stroke="none">
+<circle cx="-1480" r="140"/><circle cx="1948" r="58"/><circle cx="888" cy="504" r="42"/>
+</g></g>
+<path d="M1662.3 1086.9L1763.7 976.5L1794.3 1012.2L1794.3 1161.3L1662.3 1278.3Z" fill="#c5adff"/>
+<path d="M2177.7 881.7L2177.7 1074.9L2114.1 1140.3L2046.9 1062.0L2046.9 989.4Z" fill="#c5adff"/>
+<path d="M1727.7 882.3L1853.1 882.3L2150.1 1229.1L2024.7 1229.1Z" fill="#fff1ff"/>
+</svg>

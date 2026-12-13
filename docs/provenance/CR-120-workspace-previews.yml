@@ -1,0 +1,20 @@
+id: CR-120
+component: Workspace hover previews
+licence: MIT
+status: implemented
+spec:
+  source: Preview open windows by hovering over Nova workspace buttons
+implementation:
+  notes: >
+    The bar passes the hovered button to a non-interactive layer surface.
+    WindowIndex supplies the windows and Wayland supplies the thumbnails.
+verification:
+  checks: Bar tests and live workspace hover checks
+files:
+  - home/.config/hypr/scripts/quickshell/WorkspacePreview.qml
+  - home/.config/hypr/scripts/quickshell/WorkspaceStrip.qml
+  - home/.config/hypr/scripts/quickshell/bar/Bar.qml
+  - home/.config/hypr/scripts/quickshell/bar/BarContent.qml
+  - home/.config/hypr/scripts/quickshell/BarHealth.qml
+  - tests/bar/test_bar_static.py
+  - tests/bar/tst_BarContent.qml

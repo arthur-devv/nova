@@ -5,7 +5,7 @@ import "../"
 import "NotificationPopupLogic.js" as Logic
 
 // Notification popups (CR-014): shows new notifications from `store` as cards
-// at the top-right of the focused monitor. Notification contents are never
+// at the bottom-right of the focused monitor. Notification contents are never
 // logged.
 Scope {
     id: root
@@ -39,7 +39,7 @@ Scope {
     // ---- geometry (B2)
     readonly property real cardWidth: NovaScale.px(380)
     readonly property real marginRight: NovaScale.space("medium")
-    readonly property real marginTop: NovaScale.px(44) + NovaScale.space("medium")
+    readonly property real marginBottom: NovaScale.space("medium")
     readonly property var targetScreen: Logic.pickScreen(screens, screenName)
     readonly property var windowSpec: ({
         layer: "overlay", namespace: "nova-notifications",
@@ -138,7 +138,7 @@ Scope {
     function openUids() {
         var out = []
         for (var i = 0; i < cards.count; i++)
-            if (!cards.get(i).closing) out.push(cards.get(i).uid)
+            if (!cards.get(i).closing) out.unshift(cards.get(i).uid)
         return out
     }
 
@@ -155,7 +155,8 @@ Scope {
         var row = _row(uid) || {}
         var live = _live(uid)
         var src = live || row
-        var icon = Logic.pickIcon(live ? live.image : "", live ? live.appIcon : "", row.iconPath)
+        var logo = NotificationApps.logo(src.appName, live && live.desktopEntry)
+        var icon = Logic.pickIcon(live ? live.image : "", logo || (live && live.appIcon), row.iconPath)
         var actions = []
         if (live && live.actions) {
             for (var i = 0; i < live.actions.length; i++)
@@ -198,7 +199,7 @@ Scope {
     function _decide(uid) {
         var live = _live(uid)
         var row = _row(uid)
-        if (!row || !control) return false
+        if (!row || !control || (live && live.lastGeneration)) return false
         var appName = live && live.appName !== undefined ? live.appName : row.appName
         return Logic.shouldShow({
             muted: control.notificationsMuted === true,
@@ -214,16 +215,18 @@ Scope {
             return
         }
         if (!_decide(uid)) return
+        // Prime the lazy window index before the first click after a shell reload.
+        if (!windowComponent) WindowIndex.refresh()
         if (cards.count === 0) {
             screenName = focusedScreenName
             _lastTick = clock()
         }
         _liveRefs[uid] = _live(uid)
-        cards.insert(0, { uid: uid, rev: 0, closing: false })
+        cards.append({ uid: uid, rev: 0, closing: false })
         _remaining[uid] = _timeoutFor(uid)
         _sigs[uid] = _signature(uid)
         while (_countOpen() > Logic.MAX_CARDS) {
-            for (var i = cards.count - 1; i >= 0; i--) {
+            for (var i = 0; i < cards.count; i++) {
                 if (!cards.get(i).closing) { _removeNow(cards.get(i).uid); break }
             }
         }
@@ -325,9 +328,22 @@ Scope {
         return false
     }
 
+    // The destination badge and activation always use the same live match.
+    property var resolveTarget: function(name, desktopId) {
+        return NotificationApps.target(name, desktopId)
+    }
+
+    function destination(uid, name) {
+        var live = _live(uid)
+        return resolveTarget(name, live && live.desktopEntry)
+    }
+
     function activate(uid) {
         var snap = snapshot(uid)
-        if (snap.hasLive && snap.hasDefault && _invoke(uid, "default")) {
+        var target = destination(uid, snap.appName)
+        if (target) WindowIndex.focus(target.address)
+        var invoked = snap.hasLive && snap.hasDefault && _invoke(uid, "default")
+        if (target || invoked) {
             _navigate("hide-notification", "", String(uid))
         } else {
             _navigate("open", "notifications", "")

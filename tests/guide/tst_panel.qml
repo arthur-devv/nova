@@ -209,7 +209,7 @@ Item {
                 for (var j = 0; j < rows[i].children.length; j++) t.push(rows[i].children[j].text)
                 labels.push(t.join("|"))
             }
-            compare(labels, ["Open a terminal|Super + Return", "Search and launch|Super + Space",
+            compare(labels, ["Open a terminal|Super + Return", "Nova Search|Super + Space",
                              "Close the window|Super + Q", "Lock the screen|Super + L",
                              "Settings|Super + comma", "Screenshot|Print"])
             mouseClick(one(p, "allShortcuts"))

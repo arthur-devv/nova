@@ -26,6 +26,7 @@ Item {
     property bool twelveHour: Logic.is12Hour(Qt.locale().timeFormat(Locale.ShortFormat))
 
     // ---- outputs --------------------------------------------------------
+    readonly property alias previewButton: strip.previewButton
     signal hyprDispatch(string command)
 
     // ---- derived state --------------------------------------------------
@@ -134,7 +135,7 @@ Item {
         BarItem {
             objectName: "novaButton"
             padding: Shell.NovaScale.px(2)
-            name: "Nova search"
+            name: "Nova Search"
             tooltipText: "Search apps, files and commands"
             selected: root.activeWidget === "applauncher"
             anchors.verticalCenter: parent.verticalCenter
@@ -159,6 +160,7 @@ Item {
                 property real remainder: 0
                 acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
                 onWheel: event => {
+                    strip.previewButton = null
                     remainder += event.angleDelta.y
                     var steps = Math.trunc(remainder / 120)
                     remainder -= steps * 120

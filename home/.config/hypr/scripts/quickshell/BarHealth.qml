@@ -78,7 +78,7 @@ Scope {
             const levels = root.snapshot[root.checkedScreen].levels;
             if (!levels) { root.misses = 0; root.state = "unavailable"; return; }
             const found = Object.values(levels).some(items => items.some(layer =>
-                layer.namespace === "qs-topbar" && layer.w > 0 && layer.h > 0));
+                layer.namespace === "nova-bar" && layer.w > 0 && layer.h > 0));
             root.misses = found ? 0 : root.misses + 1;
             root.state = found ? "healthy" : "missing";
             // Three confirmed misses and a five-minute cooldown prevent reload loops.

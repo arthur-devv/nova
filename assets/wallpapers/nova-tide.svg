@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160">
+<defs>
+<linearGradient id="sky" x2="1" y2="1"><stop stop-color="#071625"/><stop offset="1" stop-color="#165465"/></linearGradient>
+<linearGradient id="wave" x2="1" y2="1"><stop stop-color="#43c7be"/><stop offset="1" stop-color="#11334a"/></linearGradient>
+<linearGradient id="deep" x2="1" y2="1"><stop stop-color="#107587"/><stop offset="1" stop-color="#071926"/></linearGradient>
+</defs>
+<rect width="3840" height="2160" fill="url(#sky)"/>
+<path fill="url(#wave)" d="M0 260 C660 290 980 1910 2360 1590 S3560 780 3840 850 V2160 H0Z"/>
+<path fill="url(#deep)" d="M0 530 C740 590 1080 2110 2520 1730 S3480 1140 3840 1090 V2160 H0Z"/>
+<path fill="url(#wave)" d="M0 1860 C1100 1140 2450 2690 3840 1370 V2160 H0Z"/>
+<path fill="url(#deep)" d="M0 1990 C1200 1350 2780 2880 3840 1510 V2160 H0Z"/>
+<path fill="none" stroke="#94f6df" stroke-width="4" opacity=".5" d="M0 205 C660 235 980 1855 2360 1535 S3560 725 3840 795"/>
+<path d="M1662.3 1086.9L1763.7 976.5L1794.3 1012.2L1794.3 1161.3L1662.3 1278.3Z" fill="#77ded3"/>
+<path d="M2177.7 881.7L2177.7 1074.9L2114.1 1140.3L2046.9 1062.0L2046.9 989.4Z" fill="#77ded3"/>
+<path d="M1727.7 882.3L1853.1 882.3L2150.1 1229.1L2024.7 1229.1Z" fill="#e3fffa"/>
+</svg>

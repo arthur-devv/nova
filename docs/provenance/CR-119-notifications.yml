@@ -1,0 +1,26 @@
+id: CR-119
+component: Notification placement and application focus
+licence: MIT
+status: implemented
+spec:
+  source: Bottom-right notification cards with application logos and workspace activation
+implementation:
+  notes: >
+    Use desktop entries and Hyprland window classes to identify senders,
+    preserve the existing notification actions and focus the matching window.
+verification:
+  checks: Popup tests and live notification clicks across workspaces
+files:
+  - home/.config/hypr/scripts/quickshell/NotificationApps.qml
+  - home/.config/hypr/scripts/quickshell/WindowIndex.qml
+  - home/.config/hypr/scripts/quickshell/premium/NotificationsPopup.qml
+  - home/.config/hypr/scripts/quickshell/shell/NotificationCard.qml
+  - home/.config/hypr/scripts/quickshell/shell/NotificationPopupLogic.js
+  - home/.config/hypr/scripts/quickshell/shell/NotificationPopups.qml
+  - home/.config/hypr/scripts/quickshell/shell/NotificationStore.qml
+  - home/.config/hypr/scripts/quickshell/shell/NotificationWindow.qml
+  - tests/nova-popups/run.sh
+  - tests/nova-popups/tst_logic.qml
+  - tests/nova-popups/tst_popups.qml
+  - tests/nova-popups/AuroraControl.qml
+  - tests/nova-popups/FakeLive.qml

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#211629"/><stop offset="1" stop-color="#923d45"/></linearGradient>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffbf82"/><stop offset="1" stop-color="#e9564f"/></linearGradient>
+<clipPath id="disc"><circle cx="1920" cy="1280" r="955"/></clipPath>
+</defs>
+<rect width="3840" height="2160" fill="url(#sky)"/>
+<g clip-path="url(#disc)" fill="url(#sun)">
+<path d="M900 300H2940V1380H900Z M900 1404H2940V1472H900Z M900 1504H2940V1556H900Z M900 1596H2940V1632H900Z M900 1680H2940V1700H900Z"/>
+</g>
+<path fill="#58273d" d="M0 690L1470 1770L2930 1580L3840 970V2160H0Z"/>
+<path fill="#341e35" d="M0 1210L1870 1890L3840 1320V2160H0Z"/>
+<path fill="#21182d" d="M0 1660L2350 2080L3840 1650V2160H0Z"/>
+<path d="M1662.3 1086.9L1763.7 976.5L1794.3 1012.2L1794.3 1161.3L1662.3 1278.3Z" fill="#632840"/>
+<path d="M2177.7 881.7L2177.7 1074.9L2114.1 1140.3L2046.9 1062.0L2046.9 989.4Z" fill="#632840"/>
+<path d="M1727.7 882.3L1853.1 882.3L2150.1 1229.1L2024.7 1229.1Z" fill="#2c1932"/>
+</svg>

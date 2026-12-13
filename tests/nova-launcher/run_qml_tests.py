@@ -18,6 +18,7 @@ SHELL = REPO / "home/.config/hypr/scripts/quickshell"
 INBOX = Path("/mission/inbox")
 
 REFERENCE = {  # file name -> (inbox name, repository path inside the shell folder)
+    "AuroraCatalog.js": "",
     "NovaScale.qml": "", "NovaColors.qml": "", "NovaThemeLogic.js": "",
     "DesktopNavigation.qml": "", "premium/Panel.qml": "premium/Panel.qml",
     "applauncher/LauncherSearch.js": "applauncher/LauncherSearch.js",
