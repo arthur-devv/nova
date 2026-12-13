@@ -29,6 +29,12 @@ step (CI fails if they disagree):
 
 ## Between releases
 
+Use this public repository for all general Nova changes. Check for concurrent
+work before editing. Compare the installer dry run with the live installation,
+keep credentials and machine overrides local and preserve personal settings.
+Report the commit, pushed refs, check results, release link and any remaining
+differences between the installation and the published source.
+
 Fixes and features land on `main` as normal commits once `scripts/ci.sh`
 passes. Changes that only touch documentation or tooling do not need a
 release. Every new or changed file needs a provenance record

@@ -1,0 +1,23 @@
+id: CR-111
+component: authentication visibility, measured update progress
+licence: MIT
+status: implemented
+spec:
+  source: Maintainer request for visible authentication and accurate progress
+implementation:
+  notes: >
+    Original Nova changes to yield the overlay to the authentication agent,
+    read pacman terminal output and completed Flatpak operations, show measured
+    stages in Settings. Offscreen tests check the label and fill together.
+verification:
+  checks: scripts/ci.sh
+files:
+  - README.md
+  - docs/releasing.md
+  - home/.config/hypr/CHANGELOG.md
+  - home/.config/hypr/VERSION
+  - home/.config/hypr/scripts/quickshell/premium/HealthPage.qml
+  - home/.config/hypr/scripts/quickshell/shell/PanelLayerWindow.qml
+  - home/.local/lib/nova/novahealth.py
+  - system/sddm/nova/metadata.desktop
+  - tests/nova-health/test_health.py

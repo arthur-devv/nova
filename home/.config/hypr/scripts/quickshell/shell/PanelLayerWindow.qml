@@ -1,4 +1,5 @@
 import QtQuick
+import "../" as Nova
 import Quickshell
 import Quickshell.Wayland
 
@@ -10,13 +11,18 @@ PanelWindow {
     property var host: null
     property Component content: null
 
-    visible: host ? host.open : false
+    // Polkit uses a normal window underneath the exclusive overlay.
+    // Keep the page and its running action alive while authentication is open.
+    readonly property string authAddress: host && host.open
+        ? (Nova.WindowIndex.windows.find(w => w.app === "hyprpolkitagent")?.address ?? "") : ""
+    onAuthAddressChanged: if (authAddress) Nova.WindowIndex.focus(authAddress)
+    visible: host && host.open && !authAddress
     screen: host && host.bindWindowScreen ? host.chosenScreen : null
     color: "transparent"
     anchors { top: true; bottom: true; left: true; right: true }
     exclusionMode: ExclusionMode.Ignore
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.namespace: host ? host.windowNamespace : "nova-panel"
-    WlrLayershell.keyboardFocus: host && host.open ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+    WlrLayershell.keyboardFocus: visible ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
         Loader { anchors.fill: parent; sourceComponent: win.content }
 }

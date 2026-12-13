@@ -1,9 +1,11 @@
 """Tests for Nova Health (novahealth.py) with a fake command runner."""
+import io
 import json
 import os
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -183,6 +185,103 @@ class StatusSourceTest(unittest.TestCase):
             self.assertTrue(src.snapshot()["error"])
 
 
+class UpdateProgressTest(unittest.TestCase):
+    def test_live_terminal_and_parallel_totals(self):
+        output = io.StringIO()
+        command = [sys.executable, "-c",
+                   "import os; assert os.isatty(1); print('\\033[1F Total (3/5) 63 MiB 2 MiB/s 00:18 [###--] 63%\\r"
+                   "other 10 MiB 2 MiB/s 00:00 [#####] 100%')"]
+        self.assertEqual(nh.stream_pacman(command, output), 0)
+        rows = ["Total Download Size: 100 MiB", ":: Retrieving packages..."]
+        self.assertNotIn("percent", nh.update_progress(rows))
+        progress = nh.update_progress(rows + output.getvalue().splitlines())
+        self.assertEqual(progress, dict(stage="Downloading packages", detail="3 of 5 packages",
+                                        amount="63 MiB", total="100 MiB", percent=63,
+                                        rate="2 MiB/s", eta="00:18"))
+
+    def test_percentage_and_fill_agree(self):
+        import shutil
+        import subprocess
+        with tempfile.TemporaryDirectory() as d:
+            home = Path(d)
+            runtime = home / "run"
+            runtime.mkdir(mode=0o700)
+            shell = home / "shell"
+            shutil.copytree(ROOT / "home/.config/hypr/scripts/quickshell", shell)
+            fake = home / ".local/bin/nova-health"
+            fake.parent.mkdir(parents=True)
+            fake.write_text('#!/bin/sh\necho \'{"running":true,"lines":[],"progress":{"percent":63}}\'\n')
+            fake.chmod(0o755)
+            entry = shell / "Test.qml"
+            entry.write_text("""
+import QtQuick
+import Quickshell
+import "premium" as Premium
+ShellRoot {
+    Window { id: win;
+        width: 690; height: 420; visible: true
+        Premium.HealthPage { id: page; anchors.fill: parent; activeMode: "updates" }
+        function find(item, name) {
+            if (item.objectName === name) return item
+            for (let child of item.children) {
+                let result = find(child, name)
+                if (result) return result
+            }
+            return null
+        }
+        Timer {
+            running: true; repeat: true; interval: 50
+            onTriggered: {
+                if (!page.updating) return
+                const fill = win.find(page, "measuredFill")
+                const label = win.find(page, "measuredPercent")
+                if (!fill || !label || fill.parent.width <= 0) return
+                if (label.visible && label.text === "63%" && fill.visible &&
+                        Math.abs(fill.width / fill.parent.width - 0.63) < 0.001)
+                    console.log("PASS measured progress")
+                Qt.quit()
+            }
+        }
+    }
+}
+""")
+            env = dict(PATH=os.environ["PATH"], HOME=d, XDG_RUNTIME_DIR=str(runtime),
+                       QT_QPA_PLATFORM="offscreen", QT_QUICK_BACKEND="software")
+            result = subprocess.run(["quickshell", "-n", "-p", str(entry)], env=env,
+                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=15)
+            self.assertIn("PASS measured progress", result.stdout)
+
+    def test_install_and_hooks(self):
+        self.assertEqual(nh.update_progress(["( 3/10) upgrading test 50%"])["percent"], 25)
+        self.assertEqual(nh.update_progress([":: Running post-transaction hooks...",
+                                             "( 9/20) Updating caches..."])["percent"], 40)
+        with tempfile.TemporaryDirectory() as d:
+            log = Path(d) / "pacman.log"
+            log.write_text("[PACMAN] Running '/usr/bin/pacman -Syu --noconfirm'\\n"
+                           "[ALPM] transaction started\\n[ALPM] upgraded test\\n")
+            self.assertEqual(nh.installed_progress(["Packages (4)"], log)["percent"], 25)
+
+    def test_flatpak_counts_only_deployed_items(self):
+        with tempfile.TemporaryDirectory() as d:
+            sd = Path(d)
+            nh.write_json(sd / "updates.json", {"flatpak": [{"name": "one"}, {"name": "two"}]})
+            rows = ["NOVA-UPDATE-START 1234", "Updating app/one/x86_64/stable",
+                    "Installing runtime/extra/x86_64/1"]
+            with patch.object(nh.subprocess, "check_output", return_value="deploy update\tone\tstable\n"):
+                self.assertEqual(nh.flatpak_progress(sd, rows)["percent"], 33)
+
+    def test_flatpak_failure_is_not_success(self):
+        log = io.StringIO()
+        with patch.object(nh, "stream_pacman", return_value=0), \
+             patch.object(nh.shutil, "which", return_value="/usr/bin/flatpak"), \
+             patch.object(nh.subprocess, "Popen") as command:
+            command.return_value.stdout = []
+            command.return_value.wait.return_value = 1
+            self.assertEqual(nh.run_update(log), 1)
+        self.assertIn("NOVA-UPDATE-FAILED flatpak", log.getvalue())
+        self.assertNotIn("NOVA-UPDATE-DONE", log.getvalue())
+
+
 class UpdateLockTest(unittest.TestCase):
     def test_one_update_at_a_time(self):
         with tempfile.TemporaryDirectory() as d:
@@ -195,7 +294,7 @@ class UpdateLockTest(unittest.TestCase):
             held.close()
             self.assertFalse(nh.update_running(sd))
             log = sd / "update.log"
-            self.assertEqual(nh.update_state(sd), {"running": False, "result": "", "lines": [], "changed": 0})
+            self.assertEqual(nh.update_state(sd), {"running": False, "result": "", "lines": [], "changed": 0, "progress": {}})
             log.write_text("$ pkexec pacman -Syu\nupgrading x\n\nNOVA-UPDATE-DONE\n")
             st = nh.update_state(sd)
             self.assertEqual((st["result"], st["lines"]), ("done", ["$ pkexec pacman -Syu", "upgrading x"]))

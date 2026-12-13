@@ -507,6 +507,159 @@ def update_running(sd=None):
     return False
 
 
+def terminal_lines(argv):
+    """Give pacman terminal output for its progress bars. Input stays disabled."""
+    import errno
+    import io
+    import termios
+
+    master, slave = os.openpty()
+    with os.fdopen(master, "rb", buffering=0) as raw:
+        try:
+            termios.tcsetwinsize(slave, (30, 120))
+            process = subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=slave,
+                                       stderr=subprocess.STDOUT, env={**os.environ, "LC_ALL": "C"})
+        finally:
+            os.close(slave)
+        with io.TextIOWrapper(raw, encoding="utf-8", errors="replace") as stream:
+            try:
+                for line in stream:
+                    line = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", line).strip()
+                    if line:
+                        yield line
+            except OSError as exc:
+                if exc.errno != errno.EIO:  # Linux PTY closes with EIO
+                    raise
+        return process.wait()
+
+
+def stream_pacman(argv, out):
+    lines = terminal_lines(argv)
+    aggregate = False
+    last = 0
+    while True:
+        try:
+            line = next(lines)
+        except StopIteration as end:
+            return end.value
+        except FileNotFoundError:
+            print(argv[0] + ": not installed", file=out)
+            return 127
+        # Keep the aggregate instead of interleaving parallel file transfers.
+        bar = re.match(r"(.+?)\s+\[.*\]\s+(\d+)%$", line)
+        if bar:
+            label, pct = bar.groups()
+            if label.startswith("Total ("):
+                aggregate = True
+            elif aggregate and "/s " in label:
+                continue
+            now = time.monotonic()
+            if now - last < .25 and pct != "100":
+                continue
+            last = now
+            line = " ".join(label.split()) + " " + pct + "%"
+        print(line, file=out, flush=True)
+
+
+def update_progress(lines):
+    info = {"stage": "Preparing system update", "percent": -1}
+    total = ""
+    for row in lines:
+        line = row.strip()
+        if line.startswith("Total Download Size:"):
+            total = line.split(":", 1)[1].strip()
+        elif re.search(r"Synchroni[sz]ing package databases", line):
+            info = {"stage": "Refreshing repositories"}
+        elif "Retrieving packages" in line:
+            info = {"stage": "Downloading packages", "total": total}
+        elif line.startswith("$ flatpak "):
+            info = {"stage": "Updating Flatpak apps"}
+        elif "post-transaction hooks" in line.lower():
+            info = {"stage": "Finishing system changes", "detail": "System packages installed"}
+        elif info["stage"] == "Finishing system changes" and (step := re.match(r"\(\s*(\d+)/(\d+)\) (.+)", line)):
+            current, count, action = step.groups()
+            info.update(detail=f"{current} of {count} · {action}",
+                        percent=100 * (int(current) - 1) // max(1, int(count)))
+        elif "processing package changes" in line.lower() or line.startswith(("upgrading ", "installing ", "reinstalling ")):
+            info = {"stage": "Installing packages"}
+        elif re.match(r"^(checking |loading package|looking for conflicting)", line):
+            info = {"stage": line.rstrip(".").capitalize()}
+        elif match := re.fullmatch(r"(.+?) ([\d.]+ \w*B) ([\d.]+ \w*B/s) (\S+) (\d+)%", line):
+            name, amount, rate, eta, pct = match.groups()
+            if info["stage"] == "Refreshing repositories":
+                continue
+            group = re.fullmatch(r"Total \((\d+)/(\d+)\)", name)
+            info = {"stage": "Downloading packages" if group else "Downloading package",
+                    "percent": int(pct), "amount": amount, "rate": rate,
+                    "eta": eta if eta not in ("--:--", "00:00") else "",
+                    "total": total if group else "",
+                    "detail": f"{group[1]} of {group[2]} packages" if group else name}
+        elif match := re.fullmatch(r"\(\s*(\d+)/(\d+)\) (.+) (\d+)%", line):
+            index, count, action, pct = match.groups()
+            if action.startswith(("upgrading ", "installing ", "removing ", "reinstalling ")):
+                info = {"stage": "Installing packages", "detail": f"{index} of {count} · {action}",
+                        "percent": max(0, (int(index) - 1) * 100 + int(pct)) // max(1, int(count))}
+            else:
+                info = {"stage": action.capitalize(), "percent": int(pct)}
+    # Older jobs only emit milestones. Keep the completed download visible
+    # while pacman verifies files, without implying the install is finished.
+    if total and "percent" not in info and info["stage"].startswith(("Checking ", "Loading package")):
+        info = {"stage": "Download complete", "detail": info["stage"] + "…",
+                "percent": 100, "amount": total}
+    return info
+
+
+def installed_progress(lines, log_path=Path("/var/log/pacman.log")):
+    """Count committed packages when following an older, non-terminal update."""
+    count = next((m[1] for line in lines if (m := re.match(r"Packages \((\d+)\)", line))), None)
+    if not count or not int(count):
+        return None
+    try:
+        with log_path.open("rb") as log:
+            log.seek(max(0, os.fstat(log.fileno()).st_size - 262144))
+            events = log.read().decode(errors="replace").split("[PACMAN] Running ")[-1]
+    except OSError:
+        return None
+    if not events.startswith("'/usr/bin/pacman -Syu --noconfirm'") or "[ALPM] transaction started" not in events:
+        return None
+    done = len(re.findall(r"\[ALPM\] (?:installed|upgraded|downgraded|reinstalled) ", events))
+    if "[ALPM] transaction completed" in events:
+        return {"stage": "Finishing system changes", "detail": "System packages installed", "percent": 100}
+    return {"stage": "Installing packages", "detail": f"{done} of {count} packages installed",
+            "percent": min(100, done * 100 // int(count))}
+
+
+def flatpak_progress(sd, lines):
+    """Measure deployed items against the known queue, including new runtimes."""
+    import collections
+    planned = collections.Counter(item["name"] for item in
+                                  (read_json(sd / "updates.json") or {}).get("flatpak", []))
+    started = set()
+    for line in lines:
+        match = re.match(r"(?:Updating|Installing) (?:app|runtime)/([^/]+)/[^/]+/(\S+)", line)
+        if match:
+            started.add(match.groups())
+    if not started or not planned:
+        return {}
+    try:
+        stamp = next((line.split()[-1] for line in lines if line.startswith("NOVA-UPDATE-START ")), None)
+        if not stamp:
+            stamp = subprocess.check_output(["stat", "-c", "%W", sd / "update.log"], timeout=1)
+        if int(stamp) <= 0:
+            return {}
+        since = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(int(stamp)))
+        history = subprocess.check_output(
+            ["flatpak", "history", "--since=" + since, "--columns=change,application,branch"],
+            text=True, env={**os.environ, "LC_ALL": "C"}, timeout=2)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return {}
+    deployed = {tuple(row.split("\t")[1:]) for row in history.splitlines()
+                if row.startswith(("deploy update\t", "deploy install\t"))}
+    done = len(started & deployed)
+    total = sum((planned | collections.Counter(name for name, branch in started)).values())
+    return {"percent": done * 100 // total, "detail": f"{done} of {total} known Flatpak items installed"}
+
+
 def update_state(sd=None):
     """What the Settings page shows: running, the last log lines, the result."""
     sd = sd or state_dir()
@@ -526,8 +679,13 @@ def update_state(sd=None):
     shown = [l for l in lines if not l.startswith("NOVA-UPDATE-")]
     while shown and not shown[-1].strip():
         shown.pop()
+    progress = update_progress(shown) if running else {}
+    if progress.get("stage") == "Updating Flatpak apps":
+        progress.update(flatpak_progress(sd, lines))
+    if running and "percent" not in progress and progress.get("stage") == "Installing packages":
+        progress = installed_progress(shown) or progress
     return {"running": running, "result": "" if running else result, "lines": shown[-200:],
-            "changed": started}
+            "changed": started, "progress": progress}
 
 
 def run_logged_update(sd=None):
@@ -540,6 +698,7 @@ def run_logged_update(sd=None):
         print("An update is already running.", file=sys.stderr)
         return 3
     with lock, open(sd / "update.log", "w", buffering=1) as log:
+        print("NOVA-UPDATE-START", int(time.time()), file=log)
         return run_update(log)
 
 
@@ -548,9 +707,11 @@ def run_update(out=sys.stdout, runner=None):
     def stream(argv):
         out.write("$ " + " ".join(argv) + "\n")
         out.flush()
+        if argv[0] == "pkexec":
+            return stream_pacman(argv, out)
         try:
             p = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-                                 stdin=subprocess.DEVNULL, bufsize=1)
+                                 stdin=subprocess.DEVNULL, bufsize=1, env={**os.environ, "LC_ALL": "C"})
         except FileNotFoundError:
             out.write(f"{argv[0]}: not installed\n")
             return 127
@@ -564,7 +725,10 @@ def run_update(out=sys.stdout, runner=None):
         out.write("\nNOVA-UPDATE-FAILED " + str(code) + "\n")
         return code
     if shutil.which("flatpak"):
-        stream(["flatpak", "update", "-y", "--noninteractive"])
+        code = stream(["flatpak", "update", "-y", "--noninteractive"])
+        if code:
+            out.write("\nNOVA-UPDATE-FAILED flatpak " + str(code) + "\n")
+            return code
     try:
         (state_dir() / "updates.json").unlink()
     except OSError:
