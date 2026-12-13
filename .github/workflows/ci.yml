@@ -21,7 +21,7 @@ jobs:
             cliphist hypridle swayosd playerctl brightnessctl grim slurp \
             xdg-user-dirs libnotify qt6ct qt5ct libpulse networkmanager \
             bluez-utils papirus-icon-theme inter-font dolphin nautilus \
-            adwaita-icon-theme starship fastfetch cava
+            adwaita-icon-theme starship fastfetch cava ttf-jetbrains-mono-nerd
       - uses: actions/checkout@v4
         with:
           persist-credentials: false

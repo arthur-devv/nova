@@ -1,0 +1,15 @@
+# Maintainer change after 1.7.0 (not a clean-room replacement).
+id: CR-112
+component: CI dependencies and release pipeline
+licence: MIT
+status: implemented
+spec:
+  source: Maintainer request after hosted CI failed for 1.5.0 to 1.7.0
+implementation:
+  notes: >
+    GitHub Actions installs ttf-jetbrains-mono-nerd, the core dependency added
+    in 1.5.0 whose absence made the installer test fail in CI.
+verification:
+  checks: scripts/ci.sh, GitHub Actions
+files:
+  - .github/workflows/ci.yml
