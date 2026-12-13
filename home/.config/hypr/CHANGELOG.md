@@ -1,5 +1,9 @@
 # Nova release notes
 
+## 1.5.1 — summary order
+
+- The terminal summary lists Disk above Memory.
+
 ## 1.5.0 — terminal look
 
 - The terminal uses JetBrainsMono Nerd Font at a larger size (13). Install

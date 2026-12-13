@@ -21,7 +21,7 @@
     {"type": "gpu", "key": "󰍛 GPU ❯", "keyColor": "#e5c890", "format": "{name}"},
     {"type": "wm", "key": "󰖯 WM ❯", "keyColor": "#ca9ee6", "format": "{pretty-name}"},
     {"type": "uptime", "key": "󰥔 Uptime ❯", "keyColor": "#ef9f76"},
-    {"type": "memory", "key": " Memory ❯", "keyColor": "#a6d189"},
-    {"type": "disk", "key": "󰋊 Disk ❯", "keyColor": "#8caaee", "format": "{size-used} / {size-total} ({size-percentage})", "folders": "/"}
+    {"type": "disk", "key": "󰋊 Disk ❯", "keyColor": "#8caaee", "format": "{size-used} / {size-total} ({size-percentage})", "folders": "/"},
+    {"type": "memory", "key": " Memory ❯", "keyColor": "#a6d189"}
   ]
 }
