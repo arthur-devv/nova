@@ -295,6 +295,12 @@ def render_base(inp):
         "    misc = {",
         "        disable_hyprland_logo = true,",
         "    },",
+        # Nova runs every output at 8 bits. Automatic HDR would switch a
+        # monitor to wide gamut there, which bands colours and makes
+        # Hyprland warn that the display is not in 10-bit mode.
+        "    render = {",
+        "        cm_auto_hdr = 0,",
+        "    },",
         "})",
         "",
     ]

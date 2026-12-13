@@ -37,6 +37,9 @@ hl.config({
     misc = {
         disable_hyprland_logo = true,
     },
+    render = {
+        cm_auto_hdr = 0,
+    },
 })
 
 hl.curve("nova", { type = "bezier", points = { {0.2, 0.0}, {0.0, 1.0} } })

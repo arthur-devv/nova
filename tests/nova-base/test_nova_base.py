@@ -264,7 +264,8 @@ class TestAT05Lua(Base):
                     "decoration.rounding", "decoration.blur.enabled", "decoration.blur.size",
                     "decoration.blur.passes", "decoration.shadow.enabled", "decoration.shadow.range",
                     "decoration.shadow.color", "animations.enabled", "input.follow_mouse",
-                    "input.touchpad.tap_to_click", "misc.disable_hyprland_logo"):
+                    "input.touchpad.tap_to_click", "misc.disable_hyprland_logo",
+                    "render.cm_auto_hdr"):
             self.assertIn(key, keys)
         text = novabase.render("base", self.inputs()[0])
         for ln in text.splitlines():
