@@ -1,5 +1,16 @@
 # Nova release notes
 
+## 1.7.1 — reliable installer checks and release verification
+
+- CI installs JetBrains Mono Nerd Font, fixing the installer check that
+  failed when the required terminal font was missing.
+- CI reads Nova dependencies from packages/dependencies.tsv. A new check
+  catches differences between the package list, workflow and installation
+  guide. The guide now includes Satty for screenshot annotation.
+- The release tool waits for GitHub CI to pass on the exact main commit
+  before tagging. It waits again for the tag before publishing. Failed,
+  cancelled, missing or timed-out runs stop publication.
+
 ## 1.7.0 — system health and software updates
 
 - New Settings page, System health: how full each disk is, what can be freed

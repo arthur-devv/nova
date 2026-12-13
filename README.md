@@ -9,7 +9,7 @@ Quickshell: a bottom bar, control centre, launcher, notification centre, lock
 screen, settings app and Guide, with matching theming for GTK, Qt, kitty and
 the file manager.
 
-**[Nova 1.7.0](https://github.com/arthur-devv/nova/releases/tag/v1.7.0)** is the latest stable release.
+**[Nova 1.7.1](https://github.com/arthur-devv/nova/releases/tag/v1.7.1)** is the latest stable release.
 Try it in a test account first and review the [hardware limitations](#hardware-limitations).
 
 ![Nova desktop with the bottom bar](docs/screenshots/desktop.png)
