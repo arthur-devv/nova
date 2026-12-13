@@ -1,5 +1,11 @@
 # Nova release notes
 
+## 1.4.0 — Nova logo in the terminal
+
+- The terminal summary (fastfetch) now shows the Nova logo in its own blues
+  instead of the distribution's logo. It is drawn with text characters, so it
+  appears in any terminal.
+
 ## 1.3.0 — new lock and login screens
 
 - The lock screen and the login screen have a new look: a large clock and the

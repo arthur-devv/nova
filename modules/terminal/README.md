@@ -8,7 +8,8 @@ kitty belongs to the core layer because Nova's keybinds launch it.
 - **Prompt** (`starship`): the prompt configuration shipped by this module.
 - **Summary** (`fastfetch`): `~/.config/fastfetch/config.jsonc`. A compact
   summary (OS, kernel, uptime, packages, shell, window manager, terminal, CPU,
-  GPU, memory, root disk, colour blocks) with the small built-in logo. It fits
+  GPU, memory, root disk, colour blocks) beside the Nova logo, drawn in its
+  two blues with block characters so it shows in any terminal. It fits
   80 columns and shows no user name, host name or IP address, and reads no
   network.
 - **Visualiser** (`nova-cava`): `~/.local/bin/nova-cava` starts `cava` in

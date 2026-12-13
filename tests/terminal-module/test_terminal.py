@@ -96,6 +96,15 @@ class T(unittest.TestCase):
                     self.assertNotRegex(k.lower(), r"shell$|exec|command|script")
                     self.assertNotEqual(k, "shell")
 
+    def test_nova_logo(self):
+        logo = json.loads(strip_jsonc(FF.read_text()))["logo"]
+        self.assertEqual(logo["type"], "data")
+        self.assertIn("$1", logo["source"]); self.assertIn("$2", logo["source"])
+        self.assertEqual(set(logo["color"]), {"1", "2"})
+        rows = [re.sub(r"\$\d", "", l) for l in logo["source"].split("\n")]
+        self.assertLessEqual(max(map(len, rows)), 26)
+        self.assertLessEqual(len(rows), 13)
+
     def test_AT02(self):
         ff = shutil.which("fastfetch")
         if not ff: self.skipTest("no fastfetch")

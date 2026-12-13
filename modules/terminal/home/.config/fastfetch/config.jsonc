@@ -2,9 +2,12 @@
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
   "logo": {
-    // Built-in small logo for the running distribution.
-    "type": "small",
-    "padding": { "right": 2 }
+    // The Nova mark in its two brand blues, drawn with block characters so it
+    // works in any terminal ($1 light stripe, $2 darker shards).
+    "type": "data",
+    "source": "    $1██████▄             $2▄█\n     $1▀█████▄          $2▄███\n       $1██████       $2▄█████\n    $2▄█  $1▀█████▄     $2██████\n  $2▄████  $1▀██████    $2██████\n $2▄█████    $1▀█████▄  $2██████\n$2███████     $1▀█████▄  $2███▀\n$2███████       $1██████▄ $2▀▀\n$2██████▀        $1▀█████▄\n$2████▀            $1██████\n$2██▀               $1▀▀▀▀▀▀\n$2▀",
+    "color": { "1": "#d8e1fb", "2": "#94a5cf" },
+    "padding": { "top": 1, "right": 3 }
   },
   "display": {
     "separator": ":",
