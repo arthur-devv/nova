@@ -517,3 +517,4 @@ scripts/build.sh	5ba477095f5aaeb21416a1061a7a2dc86252ea74602cd27bc861dd5ad8d5d14
 scripts/scan-gitleaks.sh	05bee69c03faf05d51379aa25c42282aef6ba2346ce3b285419e129686f4875b	original	M0b: hash, similarity, guard and history review passed
 tests/nova-base/fixtures/aurora-theme.json	e078b2d8516c771918c74e4e5d7c3dc738a39d757696531fd93d9d2d94f82394	original	CR-005: unchanged copy of an original Nova file, used as a test fixture
 tests/nova-base/fixtures/aurora-appearance.json	3519b78e2b4fa86a0a30274b2d8ecf5d08621e2ec6289229a26bb3bbc38d0c5b	original	CR-005: unchanged copy of an original Nova file, used as a test fixture
+system/sddm/nova/charcoal.png	d88f455c14fdaa9c9e167bba48aeedb00f551e8a267cf689e4e2a63fb6ec6a87	original	CR-113: approved identical copy of assets/wallpapers/nova-charcoal-plain-3840x2160.png for the login theme

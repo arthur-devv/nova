@@ -1,0 +1,34 @@
+id: CR-113
+component: review of login theme, terminal schema and test palette
+licence: MIT
+status: implemented
+spec:
+  source: Maintainer review of the four matches for 1.7.1 and 1.8.0
+decision: >
+  On 2026-12-13 the maintainer approved these exact matches for Nova
+  1.7.1 and 1.8.0. The login background is byte-identical to the approved
+  plain Nova charcoal wallpaper. The text matches are standard schema keys
+  and generic colour names. No permission extends to changed content.
+verification:
+  checks: SHA-256 comparison and full clean-room gates
+reviewed:
+  - path: modules/terminal/home/.config/fastfetch/config.jsonc
+    sha256: "cb222362d7c74cf6df485020db2f157a8048e0d8cf02d4b38f42eca0a2da8f4e"
+    reason: "Fastfetch schema keys only (logo, display, separator, modules)"
+  - path: tests/bar/stubs/NovaColors.qml
+    sha256: "c0b582caed5665a2445ef9706c01fb2e27d7cc0ab0ccd2a8594636bc03df976c"
+    reason: "Generic colour roles in the Nova test stub, no matching text"
+  - path: system/sddm/nova/metadata.desktop
+    sha256: "af88e31b8062cebc15cc4a852baa841e1d9bf89fdfbc8f7a999ef5a65cabbf0b"
+    reason: "Standard SDDM keys, Version=1.7.1"
+  - path: system/sddm/nova/metadata.desktop
+    sha256: "d1b49ce53808486faab4c9c32fe4b7b58f06b47d81b2119622cddb1d02f11619"
+    reason: "Standard SDDM keys, Version=1.8.0"
+  - path: system/sddm/nova/charcoal.png
+    sha256: "d88f455c14fdaa9c9e167bba48aeedb00f551e8a267cf689e4e2a63fb6ec6a87"
+    reason: "Identical Nova wallpaper at the login theme path"
+files:
+  - system/sddm/nova/charcoal.png
+  - system/sddm/nova/metadata.desktop
+  - modules/terminal/home/.config/fastfetch/config.jsonc
+  - tests/bar/stubs/NovaColors.qml
