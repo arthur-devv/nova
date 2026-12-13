@@ -1,5 +1,17 @@
 # Nova release notes
 
+## 1.8.0 — measured update progress and visible password prompts
+
+- Settings steps aside for the Hyprland password dialog and returns to
+  the same page after you approve or cancel.
+- Software updates shows a percentage and matching progress bar for each
+  measured stage. Downloads show transferred bytes, speed and time left
+  when available. Open Show details to follow the log.
+- Installation and Flatpak progress count completed items. A failed
+  Flatpak update now reports an error and offers a retry.
+- Old check warnings stay hidden during an update. An incomplete check
+  no longer reports that everything is up to date.
+
 ## 1.7.1 — reliable installer checks and release verification
 
 - CI installs JetBrains Mono Nerd Font, fixing the installer check that
