@@ -38,8 +38,8 @@ QtObject {
     property var auroraTokens:AuroraStyle {}
     // Aurora Horizon: geometry and type roles shared by every first-party surface.
     readonly property int radiusControl: auroraTokens.radiusControl
-    readonly property int radiusCard: auroraTokens.radiusCard
-    readonly property int radiusPanel: auroraTokens.radiusPanel
+    readonly property int radiusCard: auroraTokens.radiusCard + spaceUnit
+    readonly property int radiusPanel: auroraTokens.radiusPanel + spaceUnit
     readonly property int spaceUnit: auroraTokens.spaceUnit
     readonly property int spaceSmall: auroraTokens.spaceSmall
     readonly property int spaceMedium: auroraTokens.spaceMedium
@@ -58,17 +58,19 @@ QtObject {
     readonly property real disabledOpacity: UiPreferences.highContrast?1.0:auroraTokens.disabledOpacity
     readonly property int iconApplication: auroraTokens.iconApplication
     // Shared state hierarchy: selection stays recognisable while pressing/hovering.
-    function controlSurface(pressed,hovered,selected,quiet){
-        if(selected)return pressed?Qt.tint(selection,Qt.alpha(blue,0.14)):hovered?Qt.tint(selection,Qt.alpha(blue,0.07)):selection;
-        return pressed?surface1:hovered?Qt.tint(surface0,Qt.alpha(text,0.035)):quiet?"transparent":surface0;
+    function controlSurface(pressed, hovered, selected, quiet) {
+        if (selected) return Qt.tint(selection, Qt.alpha(blue, pressed ? 0.18 : hovered ? 0.10 : 0))
+        if (pressed) return surface2
+        if (hovered) return Qt.tint(cardHighlight, Qt.alpha(text, 0.075))
+        return quiet ? "transparent" : surface0
     }
-    readonly property color panel: base
+    readonly property color panel: UiPreferences.highContrast ? base : Qt.tint(crust, Qt.alpha(base, 0.28))
     // A restrained elevation scale for panels, cards and icon wells.
-    readonly property color panelHighlight: UiPreferences.highContrast ? panel : Qt.tint(panel,Qt.alpha(text,0.035))
-    readonly property color cardHighlight: UiPreferences.highContrast ? surface0 : desktopPalette.surface0
+    readonly property color panelHighlight: UiPreferences.highContrast ? panel : Qt.tint(panel, Qt.alpha(blue, 0.075))
+    readonly property color cardHighlight: UiPreferences.highContrast ? surface0 : Qt.tint(panel, Qt.alpha(text, 0.065))
     readonly property color cardOutline: UiPreferences.highContrast ? outline : Qt.alpha(text,0.065)
-    readonly property color iconWell: UiPreferences.highContrast ? Qt.alpha(blue,0.18) : desktopPalette.surface1
+    readonly property color iconWell: UiPreferences.highContrast ? surface1 : Qt.alpha(blue, 0.12)
     readonly property color panelOutline: UiPreferences.highContrast ? outline : Qt.alpha(text,0.14)
-    readonly property color sidebar: mantle
-    readonly property color selection: UiPreferences.highContrast ? Qt.alpha(blue,0.30) : Qt.tint(surface0, Qt.alpha(blue,0.10))
+    readonly property color sidebar: UiPreferences.highContrast ? mantle : Qt.tint(panel, Qt.alpha(text, 0.035))
+    readonly property color selection: UiPreferences.highContrast ? Qt.alpha(blue,0.30) : Qt.tint(panel, Qt.alpha(blue,0.21))
 }

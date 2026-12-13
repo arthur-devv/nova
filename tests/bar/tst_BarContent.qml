@@ -165,7 +165,8 @@ TestCase {
         compare(item("notificationsIcon").unread, false)
     }
     function test_AT09_navigation() {
-        var cases = [["novaButton", Qt.LeftButton, "toggle|controlcenter|"],
+        var cases = [["novaButton", Qt.LeftButton, "toggle|applauncher|"],
+            ["novaButton", Qt.RightButton, "toggle|controlcenter|"],
             ["agendaPill", Qt.LeftButton, "toggle|calendar|"],
             ["agendaPill", Qt.MiddleButton, "toggle|clock|"],
             ["controlCenterItem", Qt.LeftButton, "toggle|controlcenter|"],
@@ -181,7 +182,7 @@ TestCase {
         item("workspaceStrip").activateRequested("4"); compare(dispatched[0], "workspace 4")
         // selected state follows activeWidget
         statusStub.network = { available: true, state: "disconnected" }
-        var map = { controlcenter: "novaButton", clock: "agendaPill", agenda: "agendaPill",
+        var map = { applauncher: "novaButton", controlcenter: "controlCenterItem", clock: "agendaPill", agenda: "agendaPill",
             network: "networkItem", volume: "soundItem",
             battery: "batteryItem", notifications: "notificationsItem" }
         for (var w in map) {
@@ -269,6 +270,12 @@ TestCase {
         compare(last(), "toggle|settings|health")
         statusStub.health = { available: true, overall: "critical", count: 1, headline: "Drive problem" }
         compare(item("healthItem").critical, true)
+        Shell.AuroraControl.preferences = { hideHealthFromBar: true }
+        compare(item("healthItem").visible, false)
+        statusStub.health = { available: true, overall: "warn" }
+        compare(item("healthItem").visible, false)
+        Shell.AuroraControl.preferences = { hideHealthFromBar: false }
+        compare(item("healthItem").visible, true)
         statusStub.health = null
         compare(item("healthItem").visible, false)
     }

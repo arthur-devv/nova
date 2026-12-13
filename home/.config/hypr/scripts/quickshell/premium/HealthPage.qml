@@ -173,6 +173,17 @@ Panel {
 
             PanelNotice { Layout.fillWidth: true; text: root.message; error: root.failed }
 
+            PreferenceToggle {
+                objectName: "hideHealthFromBar"
+                Layout.fillWidth: true
+                visible: !root.updatesMode
+                title: "Hide from bottom bar"
+                description: "Hides the icon even for critical alerts. Checks and notifications are unchanged."
+                iconName: "health"
+                checked: !!AuroraControl.preferences.hideHealthFromBar
+                onToggled: value => AuroraControl.run("health-bar", [value ? "hide" : "show"])
+            }
+
             // ------------------------------------------------ restart banner
             PanelNotice {
                 objectName: "restartBanner"

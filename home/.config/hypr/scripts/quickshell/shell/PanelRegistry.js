@@ -21,7 +21,7 @@ var PANELS = [
     row(["settings"], "settings/SettingsHome.qml", "centre", 920, 660, { argumentProperty: "activeMode" }),
     row(["wallpaper"], "settings/SettingsHome.qml", "centre", 920, 660, { argumentProperty: "activeMode", fixedArgument: "appearance" }),
     row(["desktopsettings"], "premium/DesktopSettings.qml", "centre", 920, 660),
-    row(["volume"], "volume/VolumePopup.qml", "corner", 420, 580),
+    row(["volume"], "volume/VolumePopup.qml", "corner", 420, 640),
     row(["notifications"], "premium/NotificationsPopup.qml", "corner", 440, 660),
     row(["quietmode"], "controlcenter/QuietMode.qml", "corner", 420, 520),
     row(["controlcenter", "power"], "premium/ControlPopup.qml", "corner", 440, 700),

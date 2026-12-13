@@ -1,0 +1,18 @@
+id: CR-117
+component: Nova 2.0.0 release
+licence: MIT
+status: implemented
+spec:
+  source: Maintainer request to release Nova 2.0.0
+implementation:
+  notes: >
+    Wrote the release notes from the changes since 1.8.0. Updated the
+    version and README release link using scripts/release.sh. Only the
+    Version field changed in the SDDM theme metadata.
+verification:
+  checks: scripts/release.sh check and scripts/ci.sh
+files:
+  - README.md
+  - home/.config/hypr/CHANGELOG.md
+  - home/.config/hypr/VERSION
+  - system/sddm/nova/metadata.desktop

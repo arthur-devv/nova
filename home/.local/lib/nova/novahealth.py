@@ -133,7 +133,7 @@ def check_disks(mounts_text=None, statvfs=os.statvfs):
     return disks
 
 
-def disk_issues(disks):
+def disk_issues(disks, has_cleanup=False):
     out = []
     for d in disks:
         name = "Your main drive" if d["mount"] == "/" else f"The drive at {d['mount']}"
@@ -143,12 +143,11 @@ def disk_issues(disks):
                       "can fail. Free some space now.")
         elif d["percent"] >= DISK_WARN:
             level = "warn"
-            detail = (f"{human(d['free'])} free of {human(d['total'])}. Clearing caches and old "
-                      "packages below is safe and usually frees several gigabytes.")
+            detail = f"{human(d['free'])} free of {human(d['total'])}."
         else:
             continue
         out.append(issue(f"disk:{d['mount']}", level, f"{name} is {d['percent']:.0f}% full", detail,
-                         [action("open-space", "See what uses space")], "space"))
+                         [action("open-space", "Review cleanup options")] if has_cleanup else [], "space"))
     return out
 
 
@@ -162,6 +161,29 @@ def dir_size(runner, path, timeout=60):
         return 0
 
 
+# Keep the newest copy of installed packages and no copies of uninstalled ones.
+PACKAGE_CACHE_RULES = ("-k1", "-uk0")
+
+
+def package_cache_savings(runner):
+    if not runner.which("paccache"):
+        return 0
+    candidates = set()
+    for rule in PACKAGE_CACHE_RULES:
+        # -vv lists absolute paths, unlike the translated summary. Both passes
+        # can select the same old versions of an uninstalled package.
+        code, out, _ = runner.run(["/usr/bin/paccache", "-dvv", rule], timeout=60)
+        if code == 0:
+            candidates.update(line for line in out.splitlines() if os.path.isabs(line))
+    total = 0
+    for path in candidates:
+        try:
+            total += os.lstat(path).st_size
+        except OSError:
+            continue  # The cache may change during a scan.
+    return total
+
+
 def check_space(runner, home=None):
     """Reclaimable space, largest first. Each entry has a clean action."""
     home = Path(home or os.path.expanduser("~"))
@@ -169,10 +191,10 @@ def check_space(runner, home=None):
     xdg_data = Path(os.environ.get("XDG_DATA_HOME") or home / ".local" / "share")
     items = []
 
-    pkg = dir_size(runner, "/var/cache/pacman/pkg")
-    if pkg and runner.which("paccache"):
+    pkg = package_cache_savings(runner)
+    if pkg:
         items.append({"id": "pkg-cache", "name": "Downloaded package files",
-                      "detail": "Copies of every package version ever installed. Keeping the latest one is enough.",
+                      "detail": "Removes older versions and downloads for uninstalled packages.",
                       "bytes": pkg, "action": action("clean-pkg-cache", "Clean", root=True)})
 
     caches = [xdg_cache / "thumbnails", xdg_cache / "yay", xdg_cache / "pip", xdg_cache / "go-build",
@@ -367,7 +389,9 @@ def gather(runner=None, refresh_updates=False, with_space=True):
     restart = check_restart(runner)
     drives = check_drives(runner)
     updates = check_updates(runner, sd / "updates.json", refresh=refresh_updates)
-    issues = disk_issues(disks) + drive_issues(drives) + service_issues(services) + update_issues(updates)
+    space = check_space(runner) if with_space else []
+    issues = (disk_issues(disks, has_cleanup=bool(space)) + drive_issues(drives)
+              + service_issues(services) + update_issues(updates))
     if restart.get("needed"):
         issues.append(issue("restart", "warn", "Restart to finish updating",
                             "A new kernel was installed. Until you restart, some devices (USB drives, "
@@ -380,7 +404,7 @@ def gather(runner=None, refresh_updates=False, with_space=True):
               "issues": issues, "disks": disks, "services": services, "restart": restart,
               "drives": drives, "updates": updates}
     if with_space:
-        report["space"] = check_space(runner)
+        report["space"] = space
     try:
         write_json(sd / "report.json", report)
     except OSError:
@@ -409,11 +433,13 @@ def do_action(aid, args, runner=None, home=None):
         return {"ok": ok, "message": msg, "output": (out + err)[-4000:]}
 
     if aid == "clean-pkg-cache":
-        c, o, e = runner.run(root_cmd(["/usr/bin/paccache", "-rk1"]), timeout=600)
-        if c == 0:
-            c2, o2, e2 = runner.run(root_cmd(["/usr/bin/paccache", "-ruk0"]), timeout=600)
-            o, e = o + o2, e + e2
-        return result(c, o, e, "Old package files removed.")
+        output = ""
+        for rule in PACKAGE_CACHE_RULES:
+            code, out, err = runner.run(root_cmd(["/usr/bin/paccache", "-r", rule]), timeout=600)
+            if code:
+                return result(code, output + out, err, "")
+            output += out + err
+        return result(0, output, "", "Old package files removed.")
     if aid == "clean-user-cache":
         for p in [xdg_cache / "thumbnails", xdg_cache / "yay", xdg_cache / "pip", xdg_cache / "go-build",
                   home / ".npm" / "_cacache", xdg_cache / "pnpm", xdg_cache / "yarn"]:

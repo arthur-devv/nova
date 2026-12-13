@@ -10,13 +10,37 @@ Panel {
     id: root
     headerIcon:showSettings?"power":"settings"
     accentColor:theme.blue
-    panelColor: Qt.tint(theme.mantle, Qt.alpha(theme.blue, 0.035))
+    headerActions: [
+        ToolButton {
+            id: more
+            objectName: "controlMenu"
+            visible: !root.showSettings
+            implicitWidth: 40; implicitHeight: 40
+            hoverEnabled: true
+            focusPolicy: Qt.StrongFocus
+            Accessible.name: "More controls"
+            onClicked: panelMenu.popup(more, width - panelMenu.width, height + 6)
+            contentItem: Row {
+                spacing: 4
+                leftPadding: (width - 20) / 2
+                topPadding: (height - 4) / 2
+                Repeater { model: 3; Rectangle { width: 4; height: 4; radius: 2; color: root.theme.text } }
+            }
+            background: Rectangle {
+                radius: height / 2
+                color: root.theme.controlSurface(more.down, more.hovered, panelMenu.visible, true)
+                border.width: more.visualFocus ? 2 : 0
+                border.color: root.theme.focusRing
+            }
+            AuroraToolTip { visible: more.hovered && !panelMenu.visible; text: more.Accessible.name }
+        }
+    ]
     showHeader: true
     radius: theme.radiusPanel
     border.width: 1
     border.color: theme.panelOutline
 
-    title: showSettings?"Power":"Control Centre"
+    title: showSettings ? "Power" : showTools ? "More controls" : "Control Centre"
     onVisibleChanged:if(!visible){pendingPower="";showSettings=false;showTools=false}
     subtitle: ""
     property string actionError: ""
@@ -68,9 +92,15 @@ Panel {
     Timer { interval: 5000; repeat: true; running: root.visible; onTriggered: { if(!reader.running) reader.running = true } }
     Timer { id: volumeCommit; interval: 80; onTriggered: Quickshell.execDetached(["wpctl","set-volume","@DEFAULT_AUDIO_SINK@",root.volume + "%"]) }
 
-    readonly property real targetMasterHeight: showSettings ? headerHeight+16+powerView.implicitHeight+20 : Math.min(740,Screen.height-100)
-    showBack:showSettings || DesktopNavigation.canGoBack
-    function back() { if(showSettings) {powerControls.reset();showSettings=false;} else DesktopNavigation.navigate("back"); }
+    // The power sheet stays anchored to the bar as the confirmation replaces the grid.
+    readonly property real preferredPanelHeight: showSettings
+        ? headerHeight + theme.spaceMedium + powerView.implicitHeight + panelPadding : 0
+    showBack: showSettings || showTools || DesktopNavigation.canGoBack
+    function back() {
+        if (showSettings) { powerControls.reset(); showSettings = false }
+        else if (showTools) showTools = false
+        else DesktopNavigation.navigate("back")
+    }
     function performPower(action) {
         if(powerAction.running)return;
         actionError="";
@@ -143,44 +173,53 @@ Panel {
         Layout.fillWidth: true
         Layout.preferredWidth: 1
         property string caption: ""
-        implicitHeight: Math.max(68, captionText.implicitHeight + 48)
+        implicitHeight: Math.max(76, captionText.implicitHeight + 50)
+        opacity: enabled ? 1 : root.theme.disabledOpacity
         hoverEnabled: true
         focusPolicy: Qt.StrongFocus
         Accessible.name: label
         contentItem: Item {
             Text {
+                visible: quick.transport
                 anchors.centerIn: parent
-                anchors.verticalCenterOffset: quick.transport ? 0 : -11
-                text: quick.symbol
+                text: quick.transport ? quick.symbol : ""
                 font.family: "Iosevka Nerd Font"
-                font.pixelSize: quick.transport ? 18 : 23
+                font.pixelSize: 18
                 color: quick.selected ? quick.badgeColor : root.theme.text
             }
-            Text {
-                id: captionText
+            Column {
                 visible: !quick.transport
-                anchors.horizontalCenter: parent.horizontalCenter
-                anchors.bottom: parent.bottom
-                anchors.bottomMargin: 5
+                anchors.centerIn: parent
                 width: parent.width
-                horizontalAlignment: Text.AlignHCenter
-                elide: Text.ElideRight
-                text: quick.caption
-                color: quick.selected ? quick.badgeColor : root.theme.text
-                font.family: UiPreferences.fontFamily
-                font.pixelSize: UiPreferences.fontSize(11)
-                font.weight: Font.Medium
+                spacing: 8
+                AuroraIcon {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    width: 23; height: 23
+                    iconName: quick.transport ? "" : quick.symbol
+                    colored: false
+                }
+                Text {
+                    id: captionText
+                    width: parent.width
+                    horizontalAlignment: Text.AlignHCenter
+                    elide: Text.ElideRight
+                    text: quick.caption
+                    color: quick.selected ? quick.badgeColor : root.theme.text
+                    font.family: UiPreferences.fontFamily
+                    font.pixelSize: root.theme.typeDetail
+                    font.weight: Font.Medium
+                }
             }
         }
         background: Rectangle {
             radius: root.theme.radiusCard
-            color: quick.down || quick.hovered ? root.theme.surface1
-                : quick.transport ? "transparent"
-                : quick.selected ? Qt.alpha(quick.badgeColor, 0.15) : root.theme.surface0
+            color: quick.selected
+                ? Qt.tint(root.theme.cardHighlight, Qt.alpha(quick.badgeColor, quick.down ? 0.32 : quick.hovered ? 0.23 : 0.15))
+                : quick.down || quick.hovered ? root.theme.surface1 : quick.transport ? "transparent" : root.theme.cardHighlight
             border.width: quick.visualFocus ? 2 : quick.transport ? 0 : 1
             border.color: quick.visualFocus ? root.theme.focusRing
-                : quick.selected ? Qt.alpha(quick.badgeColor, 0.36) : root.theme.outline
-            Behavior on color { ColorAnimation { duration: UiPreferences.reducedMotion ? 0 : 120 } }
+                : quick.selected ? Qt.alpha(quick.badgeColor, 0.42) : quick.hovered ? root.theme.hoverOutline : root.theme.cardOutline
+            Behavior on color { ColorAnimation { duration: root.theme.motionFast } }
         }
         AuroraToolTip {visible:quick.hovered||quick.visualFocus;text:quick.label}
     }
@@ -233,7 +272,7 @@ Panel {
                 NavigationRow {Layout.fillWidth:true;title:"Your day";iconName:"calendar";onClicked:root.open("lifedashboard")}
                 NavigationRow {Layout.fillWidth:true;title:"Reading & comfort";iconName:"reading";onClicked:root.open("settings","reading")}
                 NavigationRow {Layout.fillWidth:true;title:"Window overview";iconName:"displays";onClicked:root.open("windowoverview")}
-                NavigationRow {Layout.fillWidth:true;title:"Desktop status";iconName:"tools";onClicked:root.open("settings","recovery")}
+                NavigationRow {Layout.fillWidth:true;title:"Desktop status";iconName:"health";onClicked:root.open("settings","recovery")}
                 PanelButton {label:"Take screenshot";Layout.fillWidth:true;onClicked:{Quickshell.execDetached(["bash","-c",'sleep 0.6; exec bash "$1"',"desktop-screenshot",Quickshell.env("HOME")+"/.config/hypr/scripts/screenshot-current-monitor.sh"]);root.close();}}
             }
         }
@@ -254,16 +293,16 @@ Panel {
             QuietControl {visible:!root.showTools;Layout.fillWidth:true;theme:root.theme;showTimerButton:false}
             Rectangle {
                 Layout.fillWidth: true
-                implicitHeight: levels.implicitHeight + 20
+                implicitHeight: levels.implicitHeight + 24
                 radius: root.theme.radiusCard
-                color: root.theme.surface0
-                border.color: root.theme.outline
+                color: root.theme.cardHighlight
+                border.color: root.theme.cardOutline
                 ColumnLayout {
                     id: levels
                     x: 12
-                    y: 10
+                    y: 12
                     width: parent.width - 24
-                    spacing: 6
+                    spacing: 8
                     Button {
                         id: device
                         Layout.fillWidth: true
@@ -283,7 +322,7 @@ Panel {
                             spacing: 10
                             Item {
                                 Layout.preferredWidth: 32; Layout.preferredHeight: 28
-                                AuroraIcon { anchors.centerIn: parent; width: 18; height: 18; iconName: "sound"; colored: false; opacity: 0.8 }
+                                AuroraIcon { anchors.centerIn: parent; width: 18; height: 18; iconName: "headphones"; colored: false }
                             }
                             Text {
                                 Layout.fillWidth: true
@@ -295,7 +334,7 @@ Panel {
                                 font.pixelSize: UiPreferences.fontSize(12)
                                 font.weight: Font.Medium
                             }
-                            Text { text: "›"; color: root.theme.blue; font.pixelSize: 20 }
+                            AuroraIcon { iconName: "bar-chevron-down"; rotation: -90; colored: false; Layout.preferredWidth: 16; Layout.preferredHeight: 16 }
                         }
                         AuroraToolTip { visible: device.hovered; text: device.text }
                     }
@@ -407,34 +446,57 @@ Panel {
             }
         }
         Text {visible:root.actionError!=="";Layout.fillWidth:true;text:root.actionError;color:root.theme.red;font.family:UiPreferences.fontFamily;font.pixelSize:12;wrapMode:Text.WordWrap}
-        RowLayout {id:controlsFooter;visible:root.showTools;Layout.fillWidth:true;spacing:6
-            PanelButton {Layout.fillWidth:true;Layout.preferredWidth:1;leftPadding:6;rightPadding:6;label:"Settings";onClicked:root.open("settings")}
-            PanelButton {Layout.fillWidth:true;Layout.preferredWidth:1;label:"Tools";selected:root.showTools;onClicked:root.showTools=!root.showTools}
-            PanelButton {Layout.fillWidth:true;Layout.preferredWidth:1;label:"Lock";onClicked:root.performPower("lock")}
-            PanelButton {Layout.fillWidth:true;Layout.preferredWidth:1;label:"Power";onClicked:root.showSettings=true}
+        RowLayout {
+            visible: root.showTools
+            Layout.fillWidth: true
+            spacing: 10
+            PanelButton { Layout.fillWidth: true; Layout.preferredWidth: 1; label: "Settings"; onClicked: root.open("settings") }
+            PanelButton { Layout.fillWidth: true; Layout.preferredWidth: 1; label: "Lock"; onClicked: root.performPower("lock") }
         }
         RowLayout {
             Layout.fillWidth: true; spacing: 10
-            QuickControl {objectName:"controlBluetooth";caption:"Bluetooth";symbol:"󰂯";label:"Bluetooth settings";selected:root.bluetooth;onClicked:root.open("network","bt")}
-            QuickControl {objectName:"controlMic";caption:root.micMuted ? "Mic off" : "Mic on";badgeColor:root.theme.red;symbol:root.micMuted?"󰍭":"󰍬";label:root.micMuted?"Unmute microphone":"Mute microphone";selected:root.micMuted;enabled:root.micKnown&&!micToggle.running;onClicked:micToggle.running=true}
-            QuickControl {objectName:"controlMute";caption:root.muted ? "Muted" : "Sound";badgeColor:root.theme.red;symbol:root.muted?"󰖁":"󰕾";label:root.muted?"Unmute speakers":"Mute speakers";selected:root.muted;enabled:root.volumeKnown;onClicked:Quickshell.execDetached(["wpctl","set-mute","@DEFAULT_AUDIO_SINK@","toggle"])}
-            QuickControl {objectName:"controlPower";caption:"Power";symbol:"󰐥";label:"Power menu";onClicked:root.showSettings=true}
+            QuickControl {objectName:"controlBluetooth";caption:"Bluetooth";symbol:"bluetooth";label:"Bluetooth settings";selected:root.bluetooth;onClicked:root.open("network","bt")}
+            QuickControl {objectName:"controlMic";caption:!root.micKnown ? "Mic" : root.micMuted ? "Mic off" : "Mic on";badgeColor:root.theme.red;symbol:root.micMuted?"microphone-muted":"microphone";label:root.micMuted?"Unmute microphone":"Mute microphone";selected:root.micMuted;enabled:root.micKnown&&!micToggle.running;onClicked:micToggle.running=true}
+            QuickControl {objectName:"controlMute";caption:root.muted ? "Muted" : "Sound";badgeColor:root.theme.red;symbol:root.muted?"bar-sound-muted":"bar-sound-high";label:root.muted?"Unmute speakers":"Mute speakers";selected:root.muted;enabled:root.volumeKnown;onClicked:Quickshell.execDetached(["wpctl","set-mute","@DEFAULT_AUDIO_SINK@","toggle"])}
+            QuickControl {objectName:"controlPower";caption:"Power";symbol:"power";label:"Power menu";onClicked:root.showSettings=true}
         }
     }
     TapHandler {acceptedButtons:Qt.RightButton;onTapped:panelMenu.popup()}
     AuroraMenu {
         id:panelMenu
-        AuroraMenuItem {text:"Settings";onTriggered:root.open("settings")}
-        AuroraMenuItem {text:root.showTools?"Hide tools":"More controls";onTriggered:root.showTools=!root.showTools}
-        AuroraMenuItem {text:"Power";onTriggered:root.showSettings=true}
-        AuroraMenuItem {text:"Lock";onTriggered:root.performPower("lock")}
-        AuroraMenuItem {text:"Close";onTriggered:root.close()}
+        AuroraMenuItem {iconName:"settings";text:"Settings";onTriggered:root.open("settings")}
+        AuroraMenuItem {iconName:"workflow";text:root.showTools?"Hide tools":"More controls";onTriggered:root.showTools=!root.showTools}
+        AuroraMenuItem {iconName:"power";text:"Power";onTriggered:root.showSettings=true}
+        AuroraMenuItem {iconName:"lock";text:"Lock";onTriggered:root.performPower("lock")}
+        AuroraMenuItem {iconName:"close";keyHint:"Esc";text:"Close";onTriggered:root.close()}
     }
-    ColumnLayout {
-        id:powerView;visible:root.showSettings;anchors.fill:parent;spacing:16
-        PowerActions {id:powerControls;objectName:"controlPowerActions";Layout.fillWidth:true;busy:powerAction.running;error:root.actionError;onActionRequested:action=>root.performPower(action)}
-        NavigationRow {objectName:"powerSettings";Layout.fillWidth:true;title:"Power & locking settings";iconName:"settings";onClicked:root.open("settings","power")}
-        Item {Layout.fillHeight:true}
+    ScrollView {
+        id: powerScroll
+        visible: root.showSettings
+        anchors.fill: parent
+        clip: true
+        contentWidth: availableWidth
+        ScrollBar.vertical: MenuScrollBar {}
+        ColumnLayout {
+            id: powerView
+            width: powerScroll.availableWidth
+            spacing: 16
+            PowerActions {
+                id: powerControls
+                objectName: "controlPowerActions"
+                Layout.fillWidth: true
+                busy: powerAction.running
+                error: root.actionError
+                onActionRequested: action => root.performPower(action)
+            }
+            NavigationRow {
+                objectName: "powerSettings"
+                Layout.fillWidth: true
+                title: "Power & locking settings"
+                iconName: "settings"
+                onClicked: root.open("settings", "power")
+            }
+        }
     }
     Process { id: micToggle; command: ["wpctl", "set-mute", "@DEFAULT_AUDIO_SOURCE@", "toggle"]; onExited: (code, status) => { root.actionError = code === 0 ? "" : "Could not change microphone mute."; if (!reader.running) reader.running = true; } }
     Process { id:powerAction;onExited:(code,status)=>{root.actionError=code===0?"":"Power action could not be completed.";} }

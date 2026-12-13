@@ -4,6 +4,7 @@ Rectangle {
     property var notifModel: "unset"
     property var liveNotifs: "unset"
     property bool embedded: true
+    property real preferredPanelHeight: 0
     property string initialMode: "unset"
     property bool maximized: false
     color: "transparent"

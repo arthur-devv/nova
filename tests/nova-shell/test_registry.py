@@ -12,7 +12,7 @@ REGISTRY = Path(__file__).resolve().parents[2] / "home/.config/hypr/scripts/quic
 EXPECTED = {
     "settings": ("settings/SettingsHome.qml", "centre", 920, 660),
     "desktopsettings": ("premium/DesktopSettings.qml", "centre", 920, 660),
-    "volume": ("volume/VolumePopup.qml", "corner", 420, 580),
+    "volume": ("volume/VolumePopup.qml", "corner", 420, 640),
     "notifications": ("premium/NotificationsPopup.qml", "corner", 440, 660),
     "quietmode": ("controlcenter/QuietMode.qml", "corner", 420, 520),
     "controlcenter": ("premium/ControlPopup.qml", "corner", 440, 700),

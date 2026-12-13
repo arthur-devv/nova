@@ -65,9 +65,7 @@ def linked_brightness(level=None):
         fcntl.flock(lock,fcntl.LOCK_EX)
         return _linked_brightness(level)
 
-def _linked_brightness(level=None):
-    monitors=json.loads(run(['hyprctl','monitors','-j']))
-    if level is not None and not 0<=level<=100:raise ValueError('Brightness must be between 0 and 100 percent')
+def _brightness_buses(monitors):
     detected=run(['ddcutil','detect','--terse'],timeout=12)
     buses={}
     for block in re.split(r'Display \d+',detected):
@@ -76,28 +74,67 @@ def _linked_brightness(level=None):
         if bus and identity:
             for m in monitors:
                 if m.get('serial') and identity[1].strip().endswith(':'+m['serial']):buses[m['serial']]=int(bus[1])
+    return buses
+
+
+def _linked_brightness(level=None):
+    monitors=json.loads(run(['hyprctl','monitors','-j']))
+    if level is not None and not 0<=level<=100:raise ValueError('Brightness must be between 0 and 100 percent')
+    # Only reuse DDC routes for the same connectors and physical displays.
+    # A full read also refreshes the maximum (not all panels use 0..100).
+    cache = Path(os.environ.get('XDG_RUNTIME_DIR') or Path.home()/'.cache/quickshell') / 'nova-brightness.json'
+    topology = [[m['name'], m.get('serial'), m.get('model')] for m in monitors]
+    saved = read(cache, {})
+    if not isinstance(saved, dict):
+        saved = {}
+    warm = (saved.get('topology') == topology and isinstance(saved.get('detected'), (int, float))
+            and 0 <= time.time() - saved['detected'] < 300
+            and isinstance(saved.get('buses'), dict) and isinstance(saved.get('maxima'), dict)
+            and all(type(saved['buses'].get(m.get('serial'))) is int
+                    and type(saved['maxima'].get(m.get('serial'))) is int
+                    and saved['maxima'][m['serial']] > 0 for m in monitors))
+    if warm:
+        buses = saved['buses']
+    else:
+        buses = _brightness_buses(monitors)
     def change(m):
         name=m['name'];serial=m.get('serial','')
         try:
             if not serial or serial not in buses:raise ValueError('No monitor identity')
             selector=['ddcutil','--bus',str(buses[serial])]
-            value=run(selector+['getvcp','10','--terse'],timeout=12)
-            match=re.search(r'VCP 10 C (\d+) (\d+)',value)
-            if not match or int(match[2])<=0:raise ValueError('Brightness unavailable')
-            current,maximum=map(int,match.groups())
+            def command(args):
+                if warm:
+                    try:
+                        return run(selector + ['--skip-ddc-checks'] + args, timeout=12)
+                    except subprocess.CalledProcessError:
+                        # Older ddcutil versions may not support the fast path.
+                        pass
+                return run(selector + args, timeout=12)
+
+            if warm and level is not None:
+                maximum = saved['maxima'][serial]
+            else:
+                value = command(['getvcp', '10', '--terse'])
+                match = re.search(r'VCP 10 C (\d+) (\d+)', value)
+                if not match or int(match[2]) <= 0:
+                    raise ValueError('Brightness unavailable')
+                current, maximum = map(int, match.groups())
             if level is not None:
-                target=round(maximum*level/100)
-                run(selector+['setvcp','10',str(target)],timeout=12)
-                value=run(selector+['getvcp','10','--terse'],timeout=12)
-                match=re.search(r'VCP 10 C (\d+) (\d+)',value)
-                if not match:raise ValueError('Could not confirm brightness')
-                current,maximum=map(int,match.groups())
-                if abs(current-target)>1:raise ValueError('Monitor did not accept the brightness')
+                target = round(maximum * level / 100)
+                # setvcp verifies the value itself. Avoid a second readback.
+                command(['--verify', 'setvcp', '10', str(target)])
+                current = target
             return {'name':name,'serial':serial,'level':round(current/maximum*100),'value':current,'maximum':maximum,'available':True}
         except Exception:return {'name':name,'serial':serial,'available':False}
     with ThreadPoolExecutor(max_workers=3) as pool:results=list(pool.map(change,monitors))
     available=[m for m in results if m['available']]
     failed=[m['name'] for m in results if not m['available']]
+    if failed:
+        cache.unlink(missing_ok=True)
+    elif available:
+        save(cache, json.dumps({'topology': topology, 'buses': buses,
+                                'detected': saved['detected'] if warm else time.time(),
+                                'maxima': {m['serial']: m['maximum'] for m in available}}))
     return {'brightness':available[0]['level'] if available else 0,'maximum':100,'brightnessMonitors':results,'mixed':len({m['level'] for m in available})>1,'message':('Brightness updated on all '+str(len(results))+' monitors' if level is not None else str(len(available))+' monitors connected') if not failed else 'Brightness unavailable on '+', '.join(failed),'error':('Brightness unavailable on '+', '.join(failed)) if failed else ''}
 
 def main(args):

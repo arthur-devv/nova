@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Effects
 import QtQuick.Layouts
 import QtQuick.Controls
 import Quickshell
@@ -28,17 +29,24 @@ Rectangle {
     signal moveRequested(real dx, real dy)
     default property alias content: body.data
     property alias headerActions: headerActionsRow.data
-    // Opt-in background override. Panels that must sit flush against another
-    // surface (the Sound panel matches the bar) set this; everything else keeps
-    // the shared translucent panel colour.
     property color panelColor: palette.panel
     color: embedded ? "transparent" : panelColor
     gradient: embedded ? null : surfaceGradient
     Gradient {
         id: surfaceGradient
-        GradientStop {position:0;color:UiPreferences.highContrast?root.panelColor:Qt.tint(root.panelColor,Qt.alpha(palette.text,0.035))}
-        GradientStop {position:0.42;color:root.panelColor}
-        GradientStop {position:1;color:root.panelColor}
+        GradientStop { position: 0; color: UiPreferences.highContrast ? root.panelColor : Qt.tint(root.panelColor, Qt.alpha(root.accentColor, 0.075)) }
+        GradientStop { position: 0.48; color: root.panelColor }
+        GradientStop { position: 1; color: root.panelColor }
+    }
+    RectangularShadow {
+        parent: root
+        anchors.fill: parent
+        visible: !root.embedded && !UiPreferences.highContrast
+        z: -1
+        radius: root.radius
+        offset: Qt.vector2d(0, 8)
+        blur: 28
+        color: "#60000000"
     }
     radius: palette.panelRadius
     border.width: embedded ? 0 : 1
@@ -52,8 +60,9 @@ Rectangle {
     }
     Keys.onEscapePressed: event => { close(); event.accepted = true }
     readonly property bool hasSubtitle: purpose.trim().length > 0
-    readonly property real headerHeight: !showHeader ? 0 : Math.max(embedded ? (hasSubtitle ? (compactChrome?64:72) : (compactChrome?40:48)) : (hasSubtitle ? (compactChrome?72:84) : (compactChrome?48:56)), headerLabels.implicitHeight + (compactChrome?20:24))
-    Rectangle {visible:!root.embedded; x:root.radius;y:1;width:parent.width-root.radius*2;height:1;radius:0;color:Qt.alpha(palette.text,0.07)}
+    readonly property real headerHeight: !showHeader ? 0 : Math.max(
+        embedded ? (hasSubtitle ? 64 : 40) : (hasSubtitle ? 80 : 64),
+        headerLabels.implicitHeight + (compactChrome ? 20 : 24))
     Item {
         visible:root.showHeader
         x:root.panelPadding;y:0;width:parent.width-root.panelPadding*2;height:root.headerHeight
@@ -69,12 +78,17 @@ Rectangle {
                 background:Rectangle {radius:palette.radiusControl;color:palette.controlSurface(backButton.down,backButton.hovered,false,true);border.width:backButton.visualFocus?2:0;border.color:palette.focusRing;Behavior on color {ColorAnimation {duration:UiPreferences.reducedMotion?0:palette.motionFast}}}
                 AuroraToolTip {visible:(backButton.hovered||backButton.visualFocus);text:"Back"}
             }
-            Rectangle {visible:root.headerIcon!=="";Layout.preferredWidth:32;Layout.preferredHeight:32;radius:10;color:UiPreferences.highContrast?palette.surface1:palette.iconWell
-                AuroraIcon {anchors.centerIn:parent;width:20;height:20;iconName:root.headerIcon;colored:false}
+            Rectangle {
+                visible: root.headerIcon !== "" && !root.showBack
+                Layout.preferredWidth: 36
+                Layout.preferredHeight: 36
+                radius: 12
+                color: palette.iconWell
+                AuroraIcon { anchors.centerIn: parent; width: 21; height: 21; iconName: root.headerIcon }
             }
             ColumnLayout {
-                id:headerLabels;Layout.fillWidth:true;spacing:4
-                Text {Layout.fillWidth:true;text:root.title;textFormat:Text.PlainText;color:palette.text;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;font.pixelSize:palette.typeTitle;font.weight:Font.DemiBold;wrapMode:Text.WordWrap;maximumLineCount:2;elide:Text.ElideRight}
+                id:headerLabels;Layout.fillWidth:true;Layout.minimumWidth:0;spacing:2
+                Text {Layout.fillWidth:true;text:root.title;textFormat:Text.PlainText;color:palette.text;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing-0.45;font.wordSpacing:UiPreferences.wordSpacing;font.pixelSize:palette.typeTitle;font.weight:Font.DemiBold;wrapMode:Text.WordWrap;maximumLineCount:2;elide:Text.ElideRight}
                 Text {visible:root.hasSubtitle;Layout.fillWidth:true;text:root.purpose;textFormat:Text.PlainText;color:palette.subtext0;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;font.pixelSize:palette.detailTextSize;wrapMode:Text.WordWrap;maximumLineCount:2;elide:Text.ElideRight}
             }
             // Opt-in slot for panel-specific header controls (e.g. a settings or
@@ -96,7 +110,15 @@ Rectangle {
                 Keys.onReturnPressed:event=>{if(enabled)clicked();event.accepted=true}
                 Keys.onEnterPressed:event=>{if(enabled)clicked();event.accepted=true}
                 contentItem:AuroraIcon {iconName:"close";colored:false}
-                background:Rectangle {radius:palette.radiusControl;color:palette.controlSurface(closeButton.down,closeButton.hovered,false,true);border.width:closeButton.visualFocus?2:0;border.color:palette.focusRing;Behavior on color {ColorAnimation {duration:UiPreferences.reducedMotion?0:palette.motionFast}}}
+                background: Rectangle {
+                    radius: height / 2
+                    color: closeButton.hovered || closeButton.down
+                        ? palette.controlSurface(closeButton.down, closeButton.hovered, false, true)
+                        : Qt.alpha(palette.text, 0.055)
+                    border.width: closeButton.visualFocus ? 2 : 0
+                    border.color: palette.focusRing
+                    Behavior on color { ColorAnimation { duration: palette.motionFast } }
+                }
                 AuroraToolTip {visible:(closeButton.hovered||closeButton.visualFocus);text:"Close · Esc"}
             }
         }
@@ -110,7 +132,7 @@ Rectangle {
         onPositionChanged:mouse=>{if(pressed){let p=mapToGlobal(mouse.x,mouse.y);root.moveRequested(p.x-lastPoint.x,p.y-lastPoint.y);lastPoint=p}}
     }
     
-    Rectangle {visible:!root.embedded&&root.showHeader;x:root.panelPadding;y:root.headerHeight;width:parent.width-root.panelPadding*2;height:1;color:palette.cardOutline}
+    Rectangle {visible:!root.embedded&&root.showHeader&&!root.sidebarLayout;x:root.panelPadding;y:root.headerHeight;width:parent.width-root.panelPadding*2;height:1;color:palette.cardOutline}
     MouseArea {
         parent:root;objectName:"menuResizeGrip";visible:root.resizable&&!root.maximized&&!root.embedded;z:20
         anchors.right:parent.right;anchors.bottom:parent.bottom;width:26;height:26
@@ -120,5 +142,5 @@ Rectangle {
         onPositionChanged:mouse=>{if(pressed){let p=mapToGlobal(mouse.x,mouse.y);root.resizeRequested(p.x-lastPoint.x,p.y-lastPoint.y);lastPoint=p;}}
         Text {anchors.centerIn:parent;text:"◢";font.pixelSize:UiPreferences.fontSize(14);color:palette.subtext0}
     }
-    Item {id:body;x:root.sidebarLayout?0:root.embedded?0:root.panelPadding;y:root.headerHeight+(root.sidebarLayout?0:root.embedded?8:root.compactChrome?16:20);width:parent.width-x*2;height:Math.max(0,parent.height-y-(root.sidebarLayout?0:root.embedded?0:root.panelPadding));clip:true}
+    Item {id:body;x:root.sidebarLayout?0:root.embedded?0:root.panelPadding;y:root.headerHeight+(root.sidebarLayout?0:root.embedded?(root.showHeader?8:0):root.compactChrome?16:20);width:parent.width-x*2;height:Math.max(0,parent.height-y-(root.sidebarLayout?0:root.embedded?0:root.panelPadding));clip:true}
 }

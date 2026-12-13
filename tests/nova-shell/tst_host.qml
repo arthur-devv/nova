@@ -60,6 +60,18 @@ ShellRoot {
         cmd("open", "settings", "")
         t.eq("AT-02.clamped", [host.instance.width, host.instance.height], [768, 568])
 
+        // A content-sized corner sheet keeps its bottom edge fixed and can
+        // return to the registry size without displacing the next panel.
+        reset()
+        cmd("open", "notifications", "")
+        var bottom = host.slot.y + host.slot.height
+        host.instance.preferredPanelHeight = 350
+        t.eq("AT-02.sheet", [host.slot.height, host.slot.y + host.slot.height], [350, bottom])
+        host.instance.preferredPanelHeight = 900
+        t.eq("AT-02.maxSheet", host.slot.height, 660)
+        host.instance.preferredPanelHeight = 0
+        t.eq("AT-02.restoreSheet", host.slot.height, 660)
+
         // AT-03
         reset()
         cmd("toggle", "settings", ""); t.eq("AT-03.open", host.activeName, "settings")
@@ -135,7 +147,7 @@ ShellRoot {
         var m = 16, bar = 46
         cmd("open", "volume", "")
         var s = host.slot
-        t.eq("AT-09.corner (AT-02: bottom-right above the bar)", [s.x + s.width, s.y + s.height, s.width, s.height], [1920 - m, 1080 - bar - m, 420, 580])
+        t.eq("AT-09.corner (AT-02: bottom-right above the bar)", [s.x + s.width, s.y + s.height, s.width, s.height], [1920 - m, 1080 - bar - m, 420, 640])
         cmd("open", "settings", "")
         t.eq("AT-09.centre", [s.x, s.y], [(1920 - 920) / 2, (1080 - 660) / 2])
         cmd("open", "windowoverview", "")

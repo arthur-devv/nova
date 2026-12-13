@@ -1,0 +1,21 @@
+id: CR-115
+component: System health cleanup and bottom bar visibility
+licence: MIT
+status: implemented
+spec:
+  source: Maintainer report of persistent cleanup suggestions and request for a health icon preference
+implementation:
+  notes: >
+    Count distinct paccache dry-run candidates and propagate cleanup failures.
+    Save the health icon visibility choice through the existing preferences
+    backend and apply it independently of health checks and notifications.
+verification:
+  checks: tests/nova-health and tests/bar
+files:
+  - home/.local/lib/nova/novahealth.py
+  - home/.config/hypr/scripts/aurora-control.py
+  - home/.config/hypr/scripts/quickshell/bar/BarContent.qml
+  - home/.config/hypr/scripts/quickshell/premium/HealthPage.qml
+  - tests/nova-health/test_health.py
+  - tests/bar/stubs/AuroraControl.qml
+  - tests/bar/tst_BarContent.qml

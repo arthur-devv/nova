@@ -15,7 +15,7 @@ Slider {
         x: control.horizontal ? control.leftPadding : (control.width-width)/2
         y: control.horizontal ? (control.height-height)/2 : control.topPadding
         width: control.horizontal ? control.availableWidth : 6
-        height: control.horizontal ? (control.wideTrack ? 12 : 6) : control.availableHeight
+        height: control.horizontal ? (control.wideTrack ? 10 : 6) : control.availableHeight
         radius: control.wideTrack ? 6 : 3; color: palette.surface2
         Rectangle {
             x: control.horizontal && control.mirrored ? parent.width-width : 0
@@ -28,16 +28,16 @@ Slider {
     handle: Rectangle {
         x: control.horizontal ? control.leftPadding+control.visualPosition*(control.availableWidth-width) : (control.width-width)/2
         y: control.horizontal ? (control.height-height)/2 : control.topPadding+control.visualPosition*(control.availableHeight-height)
-        implicitWidth: control.wideTrack ? 16 : 22; implicitHeight: implicitWidth; radius: implicitWidth / 2
+        implicitWidth: control.wideTrack ? 18 : 20; implicitHeight: implicitWidth; radius: implicitWidth / 2
         color: control.pressed ? control.accentColor : palette.text
-        border.width: control.visualFocus ? 2 : 1
-        border.color: control.visualFocus ? palette.focusRing : Qt.alpha(palette.crust,0.25)
+        border.width: 2
+        border.color: palette.panel
         Rectangle {
             anchors.fill:parent;anchors.margins:-4;radius:parent.radius+4
             visible:control.visualFocus||control.hovered; color:"transparent"
             border.width:control.visualFocus?2:1;border.color:control.visualFocus?palette.focusRing:Qt.alpha(control.accentColor,0.35)
         }
-        scale: control.pressed ? 1.1 : control.hovered ? 1.04 : 1
+        scale: control.pressed ? 1.16 : control.hovered ? 1.08 : 1
         Behavior on scale {NumberAnimation {duration:UiPreferences.reducedMotion ? 0 : control.motionDuration}}
     }
 }

@@ -1,5 +1,24 @@
 # Nova release notes
 
+## 2.0.0 — redesigned menus and faster brightness controls
+
+- Click the larger Nova logo on the bottom bar to search apps, files and
+  commands. Right-click it to open Control Centre. Super+D still opens search.
+- Settings groups related pages together. Control Centre puts quick controls
+  within reach and has a new More controls menu. Calendar, notifications,
+  network settings and power controls share the new look.
+- Sound puts devices first, with room for three rows above the volume and
+  microphone sliders. Both mute buttons stay at the bottom.
+- Brightness shows the last reading as soon as you reopen Control Centre.
+  Dragging updates the slider immediately, and the final change still
+  reaches your monitors if you close the menu.
+- Clock keeps your timer running when you close the menu.
+- System health counts only package downloads that Clean can remove.
+  Choose Hide from bottom bar to hide the health icon, including critical
+  warnings, while keeping checks and notifications active.
+- Nova disables automatic HDR on its 8-bit display configuration to avoid
+  colour banding and wide-gamut warnings in fullscreen apps.
+
 ## 1.8.0 — measured update progress and visible password prompts
 
 - Settings steps aside for the Hyprland password dialog and returns to

@@ -263,8 +263,10 @@ Panel {
         }
         Behavior on dragOffset {enabled:!dragHandler.active&&!UiPreferences.reducedMotion;NumberAnimation{duration:180;easing.type:Easing.OutCubic}}
         background:Rectangle {
-            radius:root.theme.radiusCard;color:card.down?root.theme.surface1:card.hovered?Qt.lighter(root.theme.surface0,1.06):root.theme.surface0
-            border.width:card.visualFocus?2:1;border.color:card.visualFocus?root.theme.focusRing:card.item.isRead?root.theme.outline:Qt.alpha(root.theme.blue,0.28)
+            radius: root.theme.radiusCard
+            color: card.down ? root.theme.surface2 : card.hovered ? root.theme.surface1
+                : card.item.isRead ? root.theme.cardHighlight : Qt.tint(root.theme.cardHighlight, Qt.alpha(root.theme.blue, 0.06))
+            border.width:card.visualFocus?2:1;border.color:card.visualFocus?root.theme.focusRing:card.item.isRead?root.theme.cardOutline:Qt.alpha(root.theme.blue,0.24)
             Behavior on color {ColorAnimation {duration:UiPreferences.reducedMotion?0:150}}
         }
         contentItem:ColumnLayout {
@@ -328,8 +330,9 @@ Panel {
         QuietControl {visible:root.showQuietControl;Layout.fillWidth:true;theme:root.theme}
         RowLayout {
             Layout.fillWidth:true;Layout.preferredHeight:34
-            Text {Layout.fillWidth:true;text:root.referenceStyle?"Notifications":"History";color:root.theme.text;font.family:UiPreferences.fontFamily;font.pixelSize:18;font.weight:Font.DemiBold}
+            Text {Layout.fillWidth:true;text:root.referenceStyle?"Notifications":"History";color:root.theme.text;font.family:UiPreferences.fontFamily;font.pixelSize:root.theme.typeSection;font.weight:Font.DemiBold}
             ToolButton {
+                visible: root.notificationCount > 0
                 id:referenceClear;objectName:"referenceClearNotifications";implicitWidth:36;implicitHeight:28;hoverEnabled:true;Accessible.name:"Clear all notifications";enabled:root.notificationCount>0
                 onClicked:root.clearAll()
                 contentItem:Text {text:"󰆴";font.family:"Iosevka Nerd Font";font.pixelSize:15;color:referenceClear.enabled?root.theme.text:root.theme.subtext1;horizontalAlignment:Text.AlignHCenter;verticalAlignment:Text.AlignVCenter}
@@ -349,7 +352,7 @@ Panel {
                 id:group;required property var modelData
                 readonly property int unread: modelData.items.filter(n => !n.isRead).length
                 readonly property bool expanded:root.expandedGroups[modelData.name]===true
-                width:Math.max(0,list.width-10);spacing:5
+                width:Math.max(0,list.width-(list.contentHeight>list.height?10:0));spacing:6
                 RowLayout {
                     width:parent.width;spacing:8
                     AppLogo {appName:group.modelData.name;iconHint:group.modelData.iconPath;Layout.preferredWidth:28;Layout.preferredHeight:28}
@@ -380,8 +383,6 @@ Panel {
                 }
                 DisclosureButton {objectName:"expandGroup-"+group.modelData.name;visible:group.modelData.items.length>1;expanded:group.expanded;section:group.modelData.name;label:group.expanded?"Show less":"Show "+(group.modelData.items.length-1)+" more";onClicked:root.toggleGroup(group.modelData.name)}
             }
-            // Empty state: Nova's mark in a quiet well, a title and one line of
-            // guidance. It eases in when the last notification is cleared.
             Column {
                 id: emptyState
                 objectName: "notificationEmptyState"
@@ -396,29 +397,27 @@ Panel {
                 Behavior on opacity { NumberAnimation { duration: UiPreferences.reducedMotion ? 0 : root.theme.motionPanel; easing.type: Easing.OutCubic } }
                 Behavior on scale { NumberAnimation { duration: UiPreferences.reducedMotion ? 0 : root.theme.motionPanel; easing.type: Easing.OutCubic } }
                 spacing: root.theme.spaceSmall
-                Rectangle {
+                Item {
+                    visible: list.height >= 196
                     anchors.horizontalCenter: parent.horizontalCenter
-                    width: 64
-                    height: 64
-                    radius: root.theme.radiusCard + 4
-                    color: Qt.alpha(root.theme.surface0, 0.7)
-                    border.width: 1
-                    border.color: root.theme.outline
+                    width: 168; height: 88
+                    Image {
+                        anchors.fill: parent
+                        source: "../icons/nova-orbit.svg"
+                        sourceSize: Qt.size(336, 176)
+                    }
                     Image {
                         anchors.centerIn: parent
                         source: "../AuroraMarkBar.svg"
-                        width: 40
-                        height: 32
-                        fillMode: Image.PreserveAspectFit
-                        sourceSize: Qt.size(104,84)
-                        opacity: 0.9
+                        width: 34; height: 34
+                        sourceSize: Qt.size(68, 68)
                     }
                 }
-                Item { width: 1; height: root.theme.spaceUnit }
                 Text {
                     width: parent.width
                     horizontalAlignment: Text.AlignHCenter
                     text: "You're all caught up"
+                    wrapMode: Text.WordWrap
                     color: root.theme.text
                     font.family: UiPreferences.fontFamily
                     font.pixelSize: root.theme.typeBody
@@ -428,6 +427,7 @@ Panel {
                     width: parent.width
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.WordWrap
+                    visible: list.height >= 100
                     text: AuroraControl.quietEnabled || AuroraControl.dndEnabled
                         ? "Do Not Disturb is on. New notifications will wait here quietly."
                         : "New notifications will appear here."

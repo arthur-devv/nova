@@ -223,9 +223,11 @@ Scope {
         if (!_entry) return { w: 0, h: 0 }
         if (_entry.placement === "full") return { w: monitorWidth, h: monitorHeight }
         var availH = _entry.placement === "corner" ? _maxH - barHeight : _maxH
+        // A content-sized sheet can request less space within its registry slot.
+        var preferred = _instance && _has(_instance, "preferredPanelHeight") ? _instance.preferredPanelHeight : 0
         return {
             w: Math.min(NovaScale.px(_entry.width), _maxW),
-            h: Math.min(NovaScale.px(_entry.height), availH)
+            h: Math.min(NovaScale.px(_entry.height), availH, preferred > 0 ? preferred : availH)
         }
     }
 

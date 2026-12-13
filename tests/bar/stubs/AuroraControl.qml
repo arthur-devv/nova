@@ -1,3 +1,6 @@
 pragma Singleton
 import QtQuick
-QtObject { function workspaceName(id) { return "" } }
+QtObject {
+    property var preferences: ({})
+    function workspaceName(id) { return "" }
+}

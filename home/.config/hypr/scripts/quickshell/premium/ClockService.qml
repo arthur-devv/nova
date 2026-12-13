@@ -1,7 +1,8 @@
+pragma Singleton
 import QtQuick
 import QtCore
 import Quickshell
-Item {
+Singleton {
     id: root
     property string statePath: Quickshell.env("HOME") + "/.cache/quickshell/desktop-clock.ini"
     property double now: Date.now()

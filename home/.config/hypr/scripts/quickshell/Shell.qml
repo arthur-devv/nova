@@ -28,6 +28,9 @@ ShellRoot {
     property bool ipcEnabled: true
     property bool headless: false        // tests: no layer shell, no notification bus
 
+    // Prime display controls before the first panel is opened.
+    Component.onCompleted: if (!headless) BrightnessService.refresh()
+
     readonly property alias barLoader: bar
     readonly property alias storeLoader: store
     readonly property alias hostLoader: host

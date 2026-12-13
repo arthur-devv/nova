@@ -62,6 +62,9 @@ def main(args):
             if days not in [1,7,30]:raise ValueError('Choose 1, 7 or 30 days')
             d['retentionDays']=days
         if not d['persistHistory']:(STATE/'notification-history.json').unlink(missing_ok=True)
+    elif cmd=='health-bar':
+        if args[1] not in ('hide','show'):raise ValueError('Invalid health icon visibility')
+        d['hideHealthFromBar']=args[1]=='hide'
     elif cmd=='app-popups':
         name=args[1][:200];d['appPopups'][name]=args[2]=='on'
     elif cmd in ['silence','silence-clear','bell-toggle']:

@@ -20,9 +20,11 @@ Rectangle {
     readonly property bool timed: AuroraControl.preferences.silenceUntil > AuroraControl.now
     readonly property string timerText: timed ? "Until " + Qt.formatTime(new Date(AuroraControl.preferences.silenceUntil), "HH:mm") : ""
 
-    implicitHeight: showTimerButton ? 40 : 44
-    radius: theme.radiusControl
-    color: !showTimerButton && hover.hovered ? Qt.alpha(theme.text, 0.05) : "transparent"
+    implicitHeight: timed ? 60 : 52
+    radius: theme.radiusCard
+    color: theme.controlSurface(false, hover.hovered, quietSwitch.checked, false)
+    border.width: 1
+    border.color: quietSwitch.checked ? Qt.alpha(theme.blue, 0.32) : theme.cardOutline
     Behavior on color { ColorAnimation { duration: UiPreferences.reducedMotion ? 0 : row.theme.motionFast } }
 
     function openTimerMenu(item, x, y) {
@@ -52,10 +54,10 @@ Rectangle {
 
     RowLayout {
         anchors.fill: parent
-        anchors.leftMargin: row.showTimerButton ? 0 : row.theme.spaceSmall
-        anchors.rightMargin: row.showTimerButton ? 0 : row.theme.spaceUnit
+        anchors.leftMargin: 17
+        anchors.rightMargin: 12
         spacing: 6
-        Image { Layout.preferredWidth: 26; Layout.preferredHeight: 26; source: "../icons/bar-quiet-focus.svg" }
+        AuroraIcon { Layout.preferredWidth: 22; Layout.preferredHeight: 22; iconName: "sleep"; colored: false }
         ColumnLayout {
             Layout.fillWidth: true
             Layout.leftMargin: row.showTimerButton ? 0 : 4
@@ -104,7 +106,7 @@ Rectangle {
             }
             indicator:Rectangle {x:2;y:5;width:36;height:20;radius:10;color:quietSwitch.checked?row.theme.blue:row.theme.surface2;border.width:quietSwitch.visualFocus?2:0;border.color:row.theme.focusRing
                 Behavior on color {ColorAnimation {duration:UiPreferences.reducedMotion?0:row.theme.motionFast}}
-                Rectangle {x:quietSwitch.checked?18:2;y:2;width:16;height:16;radius:8;color:row.theme.text
+                Rectangle {x:quietSwitch.checked?18:2;y:2;width:16;height:16;radius:8;color:quietSwitch.checked?row.theme.onAccent:row.theme.text
                     Behavior on x {NumberAnimation {duration:UiPreferences.reducedMotion?0:row.theme.motionFast;easing.type:Easing.OutCubic}}}}
         }
     }

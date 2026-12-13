@@ -133,15 +133,16 @@ Item {
 
         BarItem {
             objectName: "novaButton"
-            name: "Nova menu"
-            tooltipText: "Nova"
-            selected: root.activeWidget === "controlcenter"
+            padding: Shell.NovaScale.px(2)
+            name: "Nova search"
+            tooltipText: "Search apps, files and commands"
+            selected: root.activeWidget === "applauncher"
             anchors.verticalCenter: parent.verticalCenter
-            onClicked: root.navigate("controlcenter")
+            onClicked: button => root.navigate(button === Qt.LeftButton ? "applauncher" : "controlcenter")
             Image {
                 source: Qt.resolvedUrl("../AuroraMarkBar.svg")
-                sourceSize: Qt.size(Shell.NovaScale.px(40), Shell.NovaScale.px(40))
-                width: Shell.NovaScale.px(20); height: width
+                sourceSize: Qt.size(Shell.NovaScale.px(56), Shell.NovaScale.px(56))
+                width: Shell.NovaScale.px(28); height: width
                 fillMode: Image.PreserveAspectFit
             }
         }
@@ -340,7 +341,8 @@ Item {
             objectName: "healthItem"
             readonly property var health: root.status ? root.status.health : null
             readonly property bool critical: !!health && health.overall === "critical"
-            visible: !!health && !!health.available && (health.overall === "warn" || critical)
+            visible: !Shell.AuroraControl.preferences.hideHealthFromBar
+                     && !!health && !!health.available && (health.overall === "warn" || critical)
             name: "System health, " + (health && health.headline ? health.headline : "needs attention")
             tooltipText: health && health.headline ? health.headline : ""
             anchors.verticalCenter: parent.verticalCenter

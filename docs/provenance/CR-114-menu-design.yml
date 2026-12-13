@@ -1,0 +1,43 @@
+id: CR-114
+component: Nova desktop menus
+licence: MIT
+status: implemented
+spec:
+  source: Maintainer request to modernise Nova menus for 2.0.0
+implementation:
+  notes: >
+    Shared panel styling and controls, grouped settings navigation, launcher
+    hints, notification and calendar states, sound and network controls,
+    a content-sized power sheet and a compact Clock menu connected to the
+    existing timer service. Original SVG artwork for the orbit behind the
+    existing Nova mark and the workspace icon.
+verification:
+  checks: scripts/ci.sh and offscreen Quickshell renders
+files:
+  - home/.config/hypr/scripts/quickshell/AuroraMenu.qml
+  - home/.config/hypr/scripts/quickshell/AuroraMenuItem.qml
+  - home/.config/hypr/scripts/quickshell/AuroraSlider.qml
+  - home/.config/hypr/scripts/quickshell/MenuScrollBar.qml
+  - home/.config/hypr/scripts/quickshell/MenuTheme.qml
+  - home/.config/hypr/scripts/quickshell/applauncher/Launcher.qml
+  - home/.config/hypr/scripts/quickshell/icons/nova-orbit.svg
+  - home/.config/hypr/scripts/quickshell/icons/workflow-accent.svg
+  - home/.config/hypr/scripts/quickshell/icons/workflow-active.svg
+  - home/.config/hypr/scripts/quickshell/icons/workflow.svg
+  - home/.config/hypr/scripts/quickshell/premium/ClockPopup.qml
+  - home/.config/hypr/scripts/quickshell/premium/ClockService.qml
+  - home/.config/hypr/scripts/quickshell/premium/ControlPopup.qml
+  - home/.config/hypr/scripts/quickshell/premium/LinkedBrightness.qml
+  - home/.config/hypr/scripts/quickshell/premium/MonthPopup.qml
+  - home/.config/hypr/scripts/quickshell/premium/NavigationRow.qml
+  - home/.config/hypr/scripts/quickshell/premium/NetworkPopup.qml
+  - home/.config/hypr/scripts/quickshell/premium/NotificationsPopup.qml
+  - home/.config/hypr/scripts/quickshell/premium/Panel.qml
+  - home/.config/hypr/scripts/quickshell/premium/PanelButton.qml
+  - home/.config/hypr/scripts/quickshell/premium/PowerActions.qml
+  - home/.config/hypr/scripts/quickshell/premium/QuietControl.qml
+  - home/.config/hypr/scripts/quickshell/settings/SettingsHome.qml
+  - home/.config/hypr/scripts/quickshell/shell/PanelHost.qml
+  - home/.config/hypr/scripts/quickshell/volume/VolumePopup.qml
+  - tests/nova-shell/qml/stubs/Stub.qml
+  - tests/nova-shell/tst_host.qml

@@ -103,10 +103,28 @@ Panel {
     Timer {interval:3000;running:root.visible;repeat:true;onTriggered:root.refresh()}
     ColumnLayout {
         anchors.fill:parent;spacing:10
-        RowLayout {
-            visible:!root.embedded;Layout.fillWidth:true;spacing:8
-            Repeater {model:[{label:"Wi-Fi",mode:"wifi"},{label:"Bluetooth",mode:"bt"},{label:"Ethernet",mode:"eth"}]
-                PanelButton {required property var modelData;objectName:"networkTab-"+modelData.mode;Layout.fillWidth:true;Layout.preferredWidth:1;label:modelData.label;selected:root.activeMode===modelData.mode;enabled:!root.busy&&!scan.running;onClicked:root.activeMode=modelData.mode}
+        Rectangle {
+            visible: !root.embedded
+            Layout.fillWidth: true
+            implicitHeight: root.theme.buttonHeight + 4
+            radius: root.theme.radiusControl + 4
+            color: root.theme.cardHighlight
+            RowLayout {
+                anchors.fill: parent; anchors.margins: 3; spacing: 2
+                Repeater {
+                    model: [{label:"Wi-Fi",mode:"wifi"}, {label:"Bluetooth",mode:"bt"}, {label:"Ethernet",mode:"eth"}]
+                    PanelButton {
+                        required property var modelData
+                        objectName: "networkTab-" + modelData.mode
+                        Layout.fillWidth: true; Layout.preferredWidth: 1
+                        leftPadding: 4; rightPadding: 4
+                        quiet: true
+                        label: modelData.label
+                        selected: root.activeMode === modelData.mode
+                        enabled: !root.busy && !scan.running
+                        onClicked: root.activeMode = modelData.mode
+                    }
+                }
             }
         }
         RowLayout {
@@ -138,7 +156,21 @@ Panel {
                 Repeater {model:root.connected;DeviceRow {required property var modelData;device:modelData;isConnected:true;Layout.fillWidth:true}}
                 Text {visible:root.available.length>0;Layout.fillWidth:true;Layout.topMargin:root.connected.length?6:0;text:root.activeMode==="bt"?"Devices":root.activeMode==="wifi"?"Networks":"Wired connection";color:root.theme.subtext0;font.family:UiPreferences.fontFamily;font.pixelSize:root.theme.typeDetail;font.weight:Font.Medium}
                 Repeater {model:root.available;DeviceRow {required property var modelData;device:modelData;Layout.fillWidth:true}}
-                Text {Layout.fillWidth:true;visible:root.connected.length===0&&root.available.length===0;text:!root.loaded?(root.failed?"Device information is unavailable.":"Looking for devices…"):!root.state.present?"No "+root.title+" adapter detected.":root.activeMode==="eth"?"Connect an Ethernet cable to get online.":root.state.power!=="on"?"Turn on "+root.title+" to see available devices.":scan.running?"Looking for nearby "+(root.activeMode==="bt"?"devices…":"networks…"):"No "+(root.activeMode==="bt"?"devices":"networks")+" found. Select Scan to look again.";textFormat:Text.PlainText;wrapMode:Text.Wrap;lineHeight:UiPreferences.lineHeight;color:root.theme.subtext0;font.family:UiPreferences.fontFamily;font.pixelSize:root.theme.typeBody}
+                MenuEmptyState {
+                    visible: root.connected.length === 0 && root.available.length === 0
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: Math.max(implicitHeight, deviceScroll.availableHeight)
+                    iconName: root.headerIcon
+                    title: !root.loaded ? (root.failed ? "Device information unavailable" : "Looking for devices…")
+                        : !root.state.present ? "No " + root.title + " adapter detected"
+                        : root.activeMode === "eth" ? "Ethernet disconnected"
+                        : root.state.power !== "on" ? root.title + " is off"
+                        : scan.running ? "Searching nearby…" : root.activeMode === "bt" ? "No devices found" : "No networks found"
+                    detail: !root.loaded || !root.state.present ? ""
+                        : root.activeMode === "eth" ? "Connect an Ethernet cable to get online."
+                        : root.state.power !== "on" ? "Turn on " + root.title + " to see available devices."
+                        : scan.running ? "" : "Select Scan to look again."
+                }
             }
         }
     }

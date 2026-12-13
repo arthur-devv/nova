@@ -20,6 +20,9 @@ Premium.Panel {
     accentColor:theme.blue
     sidebarLayout: true
     showBack: false
+    function categoryIcon(key) {
+        return ({layouts: "workflow", workflow: "launcher", monitors: "displays"})[key] || key
+    }
     function sidebarName(category) {return ({reading:"Reading",keyboard:"Keyboard",layouts:"Workspaces",recovery:"Recovery",versions:"Versions"})[category.key] || category.name;}
     property alias searchShortcut: settingsSearchShortcut
     property string activeMode: "overview"
@@ -119,16 +122,24 @@ Premium.Panel {
         } }
     }
     RowLayout {
-        anchors.fill: parent; spacing: 0
+        anchors.fill: parent; anchors.margins: 12; anchors.topMargin: 4; spacing: 4
         Rectangle {
             Layout.preferredWidth:root.width<1000?220:240;Layout.minimumWidth:root.width<1000?220:240;Layout.maximumWidth:root.width<1000?220:240;Layout.fillHeight:true
-            color:root.theme.sidebar
+            color: root.theme.sidebar
+            radius: root.theme.radiusCard
+            border.width: 1
+            border.color: root.theme.cardOutline
             ColumnLayout {
                 anchors.fill:parent;anchors.margins:12;spacing:10
                 Shell.AuroraTextField {
                     id:search;objectName:"auroraSettingsSearch";clearButtonEnabled:true;Layout.fillWidth:true;implicitHeight:42
                     placeholderText:"Find a setting…";placeholderTextColor:root.theme.subtext1;color:root.theme.text
-                    font.family:Shell.UiPreferences.fontFamily;font.letterSpacing:Shell.UiPreferences.letterSpacing;font.wordSpacing:Shell.UiPreferences.wordSpacing;font.pixelSize:root.theme.typeBody;leftPadding:12;selectByMouse:true
+                    font.family:Shell.UiPreferences.fontFamily;font.letterSpacing:Shell.UiPreferences.letterSpacing;font.wordSpacing:Shell.UiPreferences.wordSpacing;font.pixelSize:root.theme.typeBody;leftPadding:38;selectByMouse:true
+                    Shell.AuroraIcon {
+                        anchors.left: parent.left; anchors.leftMargin: 12
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: 18; height: 18; iconName: "launcher"; colored: false
+                    }
                     onAccepted:if(root.filtered.length)root.choose(root.filtered[0].key)
                     Accessible.name:"Search settings";Accessible.description:"Find a setting. Ctrl+K focuses this field"
                     Keys.onDownPressed:event=>{root.focusCategory(0);event.accepted=true}
@@ -141,10 +152,10 @@ Premium.Panel {
                     delegate:Item {
                         id:category;property alias button:categoryButton;required property var modelData;required property int index
                         readonly property bool groupStart:!root.searching && (index===0 || root.filtered[index-1].group!==modelData.group)
-                        width:ListView.view.width;height:categoryButton.height+(groupStart?28:0)
-                        Text {visible:category.groupStart;x:10;y:3;text:category.modelData.group;color:root.theme.subtext1;font.family:Shell.UiPreferences.fontFamily;font.letterSpacing:Shell.UiPreferences.letterSpacing;font.wordSpacing:Shell.UiPreferences.wordSpacing;font.pixelSize:root.theme.typeDetail;font.weight:Font.DemiBold}
+                        width:ListView.view.width;height:categoryButton.height+(groupStart?32:0)
+                        Text {visible:category.groupStart;x:10;y:6;text:category.modelData.group;color:root.theme.subtext1;font.family:Shell.UiPreferences.fontFamily;font.letterSpacing:Shell.UiPreferences.letterSpacing;font.wordSpacing:Shell.UiPreferences.wordSpacing;font.pixelSize:root.theme.typeDetail;font.weight:Font.DemiBold}
                         Button {
-                            id:categoryButton;objectName:"settingsCategory-"+category.modelData.key;y:category.groupStart?28:0;width:parent.width-10;height:Math.max(42,categoryCaption.implicitHeight+14);padding:10;hoverEnabled:true
+                            id:categoryButton;objectName:"settingsCategory-"+category.modelData.key;y:category.groupStart?32:0;width:parent.width-10;height:Math.max(42,categoryCaption.implicitHeight+14);padding:10;hoverEnabled:true
                             Shell.AuroraToolTip {visible:categoryButton.hovered||categoryButton.visualFocus;text:category.modelData.name+" · "+category.modelData.detail}
                             Accessible.name:category.modelData.name
                             Accessible.description:root.activeMode===category.modelData.key?"Current settings page":"Open "+category.modelData.name+" settings"
@@ -158,10 +169,13 @@ Premium.Panel {
                             background:Rectangle {radius:root.theme.radiusControl;color:root.theme.controlSurface(categoryButton.down,categoryButton.hovered,root.activeMode===category.modelData.key,true);border.width:categoryButton.visualFocus?2:root.activeMode===category.modelData.key?1:0;border.color:categoryButton.visualFocus?root.theme.focusRing:Qt.alpha(root.theme.blue,0.30);Behavior on color {ColorAnimation {duration:Shell.UiPreferences.reducedMotion?0:root.theme.motionFast}}}
                             contentItem:RowLayout {
                                 spacing:10
-                                Rectangle {Layout.preferredWidth:24;Layout.preferredHeight:24;radius:7;color:root.activeMode===category.modelData.key?Qt.alpha(root.theme.blue,0.13):root.theme.iconWell
- Shell.AuroraIcon {anchors.centerIn:parent;width:20;height:20;iconName:category.modelData.key==="layouts"?"workflow":category.modelData.key==="monitors"?"displays":category.modelData.key;colored:Shell.UiPreferences.colorfulControls}}
+                                Shell.AuroraIcon {
+                                    Layout.preferredWidth: 20; Layout.preferredHeight: 20
+                                    iconName: root.categoryIcon(category.modelData.key)
+                                    colored: Shell.UiPreferences.colorfulControls && root.activeMode === category.modelData.key
+                                }
                                 ColumnLayout {id:categoryCaption;Layout.fillWidth:true;Layout.minimumWidth:0;spacing:4
-                                    Text {Layout.fillWidth:true;text:root.sidebarName(category.modelData);color:root.theme.text;font.family:Shell.UiPreferences.fontFamily;font.letterSpacing:Shell.UiPreferences.letterSpacing;font.wordSpacing:Shell.UiPreferences.wordSpacing;font.pixelSize:root.theme.typeBody;font.weight:root.activeMode===category.modelData.key?Font.DemiBold:Font.Normal;maximumLineCount:1;elide:Text.ElideRight;wrapMode:Text.NoWrap;lineHeight:Shell.UiPreferences.lineHeight}
+                                    Text {Layout.fillWidth:true;text:root.sidebarName(category.modelData);color:root.activeMode===category.modelData.key?root.theme.sapphire:root.theme.text;font.family:Shell.UiPreferences.fontFamily;font.letterSpacing:Shell.UiPreferences.letterSpacing;font.wordSpacing:Shell.UiPreferences.wordSpacing;font.pixelSize:root.theme.typeBody;font.weight:root.activeMode===category.modelData.key?Font.DemiBold:Font.Normal;maximumLineCount:1;elide:Text.ElideRight;wrapMode:Text.NoWrap;lineHeight:Shell.UiPreferences.lineHeight}
                                     Text {visible:root.searching;Layout.fillWidth:true;text:category.modelData.detail;color:root.theme.subtext0;font.family:Shell.UiPreferences.fontFamily;font.pixelSize:root.theme.typeDetail;wrapMode:Text.WordWrap;lineHeight:Shell.UiPreferences.lineHeight}
                                 }
                             }
@@ -172,9 +186,8 @@ Premium.Panel {
                 Text {Layout.fillWidth:true;text:root.searching ? root.filtered.length+" matching "+(root.filtered.length===1?"category":"categories") : "Ctrl+K to search";color:root.theme.subtext1;font.family:Shell.UiPreferences.fontFamily;font.letterSpacing:Shell.UiPreferences.letterSpacing;font.wordSpacing:Shell.UiPreferences.wordSpacing;font.pixelSize:root.theme.typeDetail}
             }
         }
-        Rectangle {Layout.fillHeight:true;Layout.preferredWidth:1;color:root.theme.outline}
         ColumnLayout {
-            Layout.fillWidth:true;Layout.fillHeight:true;Layout.minimumWidth:0;Layout.margins:16;spacing:12
+            Layout.fillWidth:true;Layout.fillHeight:true;Layout.minimumWidth:0;Layout.margins:12;Layout.topMargin:4;spacing:12
             Rectangle {
                 visible:root.activeMode==="power";Layout.fillWidth:true;implicitHeight:58;radius:root.theme.radiusCard;color:Qt.alpha(root.theme.surface0,0.7)
                 Text {anchors.left:parent.left;anchors.leftMargin:16;anchors.verticalCenter:parent.verticalCenter;text:"Keep Awake · "+(Shell.KeepAwake.enabled?"On":"Off");color:root.theme.text;font.family:Shell.UiPreferences.fontFamily;font.letterSpacing:Shell.UiPreferences.letterSpacing;font.wordSpacing:Shell.UiPreferences.wordSpacing;font.pixelSize:root.theme.typeBody}
@@ -221,21 +234,43 @@ Premium.Panel {
             ScrollBar.vertical:Shell.MenuScrollBar {}
             ColumnLayout {
                 width:overviewScroll.contentWidth;spacing:12
-                Text {text:"Overview";color:root.theme.text;font.family:Shell.UiPreferences.fontFamily;font.letterSpacing:Shell.UiPreferences.letterSpacing;font.wordSpacing:Shell.UiPreferences.wordSpacing;font.pixelSize:root.theme.typeTitle;font.weight:Font.DemiBold}
-                Text {Layout.fillWidth:true;text:"Choose a category or search for a setting";color:root.theme.subtext0;font.family:Shell.UiPreferences.fontFamily;font.letterSpacing:Shell.UiPreferences.letterSpacing;font.wordSpacing:Shell.UiPreferences.wordSpacing;font.pixelSize:Shell.UiPreferences.fontSize(15);wrapMode:Text.WordWrap;lineHeight:Shell.UiPreferences.lineHeight}
                 GridLayout {
-                    Layout.fillWidth:true;columns:width<640?1:2;uniformCellWidths:true;columnSpacing:12;rowSpacing:16
+                    Layout.fillWidth:true;columns:width<570?1:2;uniformCellWidths:true;columnSpacing:16;rowSpacing:18
                     Repeater {
                         model:Array.from(new Set(root.categories.filter(c=>c.key!=="overview").map(c=>c.group)))
                         ColumnLayout {
                             id:settingsGroup;required property string modelData
-                            Layout.fillWidth:true;Layout.alignment:Qt.AlignTop;spacing:10
-                            Premium.SectionLabel {text:modelData}
+                            Layout.fillWidth: true
+                            Layout.alignment: Qt.AlignTop
+                            spacing: 8
+                            Premium.SectionLabel {
+                                Layout.leftMargin: 4
+                                text: settingsGroup.modelData
+                                color: root.theme.text
+                                font.pixelSize: root.theme.typeSection
+                            }
                             Rectangle {
-                                Layout.fillWidth:true;implicitHeight:rows.implicitHeight;radius:root.theme.radiusCard;color:Qt.alpha(root.theme.surface0,0.7)
-                                ColumnLayout {id:rows;width:parent.width;spacing:0
-                                    Repeater {model:root.categories.filter(c=>c.key!=="overview"&&c.group===settingsGroup.modelData)
-                                        Premium.NavigationRow {required property var modelData;Layout.fillWidth:true;title:modelData.name;detail:"";Accessible.description:modelData.detail;iconName:modelData.key==="layouts"?"workflow":modelData.key==="monitors"?"displays":modelData.key;onClicked:root.choose(modelData.key)}
+                                Layout.fillWidth: true
+                                implicitHeight: rows.implicitHeight + 8
+                                radius: root.theme.radiusCard
+                                color: root.theme.cardHighlight
+                                border.width: 1
+                                border.color: root.theme.cardOutline
+                                ColumnLayout {
+                                    id: rows
+                                    x: 4; y: 4; width: parent.width - 8
+                                    spacing: 0
+                                    Repeater {
+                                        model: root.categories.filter(c => c.key !== "overview" && c.group === settingsGroup.modelData)
+                                        Premium.NavigationRow {
+                                            required property var modelData
+                                            Layout.fillWidth: true
+                                            grouped: true
+                                            title: modelData.name
+                                            Accessible.description: modelData.detail
+                                            iconName: root.categoryIcon(modelData.key)
+                                            onClicked: root.choose(modelData.key)
+                                        }
                                     }
                                 }
                             }

@@ -57,6 +57,8 @@ class T(unittest.TestCase):
         issues = nh.disk_issues(disks)
         self.assertEqual([(i["id"], i["level"]) for i in issues], [("disk:/", "warn"), ("disk:/data", "critical")])
         self.assertIn("Your main drive is 90% full", issues[0]["title"])
+        self.assertEqual(issues[0]["actions"], [])
+        self.assertEqual(nh.disk_issues(disks, has_cleanup=True)[0]["actions"][0]["id"], "open-space")
         self.assertEqual(nh.disk_issues([dict(disks[0], percent=40.0, free=600 * 1024 ** 3)]), [])
 
     def test_updates_parse_cache_and_issue(self):
@@ -118,7 +120,10 @@ class T(unittest.TestCase):
         trash = Path(os.environ["XDG_DATA_HOME"]) / "Trash"
         (trash / "files").mkdir(parents=True)
         (trash / "files" / "old.txt").write_text("x")
-        r = FakeRunner({"du -sb -- /var/cache/pacman/pkg": (0, "900000000\t/x\n", ""),
+        old = Path(self.tmp.name) / "old.pkg.tar.zst"
+        with old.open("wb") as f:
+            f.truncate(900000000)
+        r = FakeRunner({"/usr/bin/paccache -dvv -k1": (0, f"==> Candidate packages:\n{old}\n", ""),
                         "du -sb -- " + os.environ["XDG_CACHE_HOME"] + "/thumbnails": (0, "60000000\t/x\n", ""),
                         "du -sb -- " + str(trash): (0, "10\t/x\n", ""),
                         "journalctl --disk-usage": (0, "Archived and active journals take up 2.0G in the file system.", ""),
@@ -132,6 +137,33 @@ class T(unittest.TestCase):
         res = nh.do_action("empty-trash", [], runner=r, home=home)
         self.assertTrue(res["ok"])
         self.assertEqual(list((trash / "files").iterdir()), [])
+
+    def test_package_cache_only_counts_removable_files_once(self):
+        cache = Path(self.tmp.name) / "package cache"
+        cache.mkdir()
+        old, removed, kept = (cache / name for name in ("old", "removed", "kept"))
+        for path, size in ((old, 60000000), (removed, 70000000), (kept, 5200000000)):
+            with path.open("wb") as f:
+                f.truncate(size)
+        r = FakeRunner({
+            "/usr/bin/paccache -dvv -k1": (0, f"==> Candidates:\n{old}\n{cache}/gone\n", ""),
+            "/usr/bin/paccache -dvv -uk0": (0, f"{old}\n{removed}\n==> finished\n", ""),
+            "du -sb -- /var/cache/pacman/pkg": (0, "5200000000 /cache", ""),
+        })
+        with patch.object(nh.os.path, "isdir", return_value=True):
+            self.assertEqual(nh.check_space(r)[0]["bytes"], 130000000)
+            for rule in ("-k1", "-uk0"):
+                r.answers["/usr/bin/paccache -dvv " + rule] = (0, "==> no candidates", "")
+            self.assertEqual(nh.check_space(r), [])
+        self.assertTrue(kept.exists())
+        self.assertFalse(any(call[0] == "pkexec" for call in r.calls))
+
+    def test_package_cache_second_pass_cancelled(self):
+        r = FakeRunner({"pkexec /usr/bin/paccache -r -k1": (0, "done", ""),
+                        "pkexec /usr/bin/paccache -r -uk0": (126, "", "Cancelled")})
+        result = nh.do_action("clean-pkg-cache", [], runner=r)
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["message"], "Cancelled.")
 
     def test_root_actions_use_pkexec_and_cancel(self):
         r = FakeRunner({"pkexec /usr/bin/journalctl": (126, "", "Error executing command as another user: Not authorized")})

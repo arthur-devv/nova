@@ -213,8 +213,8 @@ FocusScope {
     function rowItem(index) { return list.itemAtIndex(index - firstResult); }
 
     FontMetrics { id: detailMetrics; font.pixelSize: NovaScale.type("detail") }
-    readonly property real sectionHeight: Math.ceil(detailMetrics.height) + NovaScale.space("small")
-    readonly property real rowHeight: iconSize + 2 * NovaScale.space("small")
+    readonly property real sectionHeight: Math.ceil(detailMetrics.height) + NovaScale.space("medium")
+    readonly property real rowHeight: iconSize + 3 * NovaScale.space("small")
     readonly property real resultsHeight: visibleRows.length * rowHeight + Rows.sectionStarts(visibleRows).length * sectionHeight
 
     // ---- view
@@ -244,28 +244,33 @@ FocusScope {
         Item {
             id: fieldBox
             width: parent.width
-            height: Math.max(NovaScale.px(60), field.implicitHeight + NovaScale.space("large"))
+            height: Math.max(NovaScale.px(68), field.implicitHeight + NovaScale.space("large"))
 
-            Rectangle {
-                id: lens
-                x: NovaScale.px(21)
+            AuroraIcon {
+                x: NovaScale.px(20)
                 anchors.verticalCenter: parent.verticalCenter
-                anchors.verticalCenterOffset: -NovaScale.px(2)
-                width: NovaScale.px(15)
-                height: width
-                radius: width / 2
-                color: "transparent"
-                border.width: NovaScale.px(2)
-                border.color: NovaColors.textSecondary
-                Rectangle {
-                    x: parent.width * 0.8
-                    y: parent.height * 0.8
-                    width: NovaScale.px(8)
-                    height: NovaScale.px(2)
-                    radius: height / 2
+                width: NovaScale.px(24); height: width
+                iconName: "launcher"
+                colored: false
+            }
+            Rectangle {
+                id: escapeHint
+                visible: parent.width > NovaScale.px(430)
+                anchors.right: parent.right
+                anchors.rightMargin: NovaScale.space("medium")
+                anchors.verticalCenter: parent.verticalCenter
+                width: hint.implicitWidth + NovaScale.space("medium")
+                height: hint.implicitHeight + NovaScale.space("small")
+                radius: NovaScale.px(7)
+                color: Qt.alpha(NovaColors.textPrimary, 0.065)
+                border.color: Qt.alpha(NovaColors.textPrimary, 0.12)
+                Text {
+                    id: hint
+                    anchors.centerIn: parent
+                    text: "Esc"
                     color: NovaColors.textSecondary
-                    transformOrigin: Item.Left
-                    rotation: 45
+                    font.family: UiPreferences.fontFamily
+                    font.pixelSize: NovaScale.type("detail")
                 }
             }
             Rectangle {
@@ -280,8 +285,9 @@ FocusScope {
                 id: field
                 objectName: "searchField"
                 anchors.fill: parent
-                anchors.leftMargin: NovaScale.px(54)
-                anchors.rightMargin: NovaScale.space("medium")
+                anchors.leftMargin: NovaScale.px(58)
+                anchors.rightMargin: escapeHint.visible ? escapeHint.width + 2 * NovaScale.space("medium") : NovaScale.space("medium")
+                font.family: UiPreferences.fontFamily
                 verticalAlignment: TextInput.AlignVCenter
                 color: NovaColors.textPrimary
                 selectionColor: NovaColors.accent
@@ -295,7 +301,10 @@ FocusScope {
                 Text {
                     visible: field.text === "" && !field.inputMethodComposing
                     anchors.verticalCenter: parent.verticalCenter
+                    width: parent.width
+                    elide: Text.ElideRight
                     text: "Search apps, windows and settings"
+                    font.family: UiPreferences.fontFamily
                     color: NovaColors.textMuted
                     font.pixelSize: NovaScale.type("section")
                 }
@@ -359,13 +368,13 @@ FocusScope {
                     id: label
                     visible: del.showLabel
                     height: del.showLabel ? root.sectionHeight : 0
-                    verticalAlignment: Text.AlignBottom
+                    verticalAlignment: Text.AlignVCenter
                     leftPadding: NovaScale.space("small")
                     text: del.modelData.sectionLabel
                     color: NovaColors.textMuted
                     font.pixelSize: NovaScale.type("detail")
-                    font.capitalization: Font.AllUppercase
-                    font.letterSpacing: 1
+                    font.family: UiPreferences.fontFamily
+                    font.weight: Font.DemiBold
                 }
                 Rectangle {
                     id: rowBox
@@ -378,6 +387,8 @@ FocusScope {
                         id: bg
                         anchors.fill: parent
                         radius: parent.radius
+                        border.width: del.selected ? 1 : 0
+                        border.color: UiPreferences.highContrast ? NovaColors.focusRing : Qt.alpha(NovaColors.accent, 0.26)
                         color: del.selected ? root.selectedColor : Qt.alpha(NovaColors.accent, 0)
                         Behavior on color {
                             enabled: root.motionEnabled
@@ -403,13 +414,26 @@ FocusScope {
                             id: badgeBox
                             anchors.fill: parent
                             visible: !del.hasImage
-                            radius: width / 2
-                            color: NovaColors.surfaceRaised
+                            radius: NovaScale.radius("control")
+                            color: Qt.alpha(NovaColors.accent, 0.14)
+                            readonly property string settingIcon: ({
+                                "setting:bluetooth":"bluetooth", "setting:network":"network", "setting:volume":"sound",
+                                "setting:monitors":"displays", "setting:notifications":"notifications",
+                                "setting:settings":"appearance", "setting:clipboard":"tools"
+                            })[del.modelData.appId] || ""
                             Text {
                                 anchors.centerIn: parent
+                                visible: !badgeBox.settingIcon
                                 text: Rows.firstLetter(del.modelData.name)
                                 color: NovaColors.textPrimary
                                 font.pixelSize: NovaScale.type("body")
+                            }
+                            AuroraIcon {
+                                visible: badgeBox.settingIcon !== ""
+                                anchors.centerIn: parent
+                                width: NovaScale.px(20); height: width
+                                iconName: badgeBox.settingIcon
+                                colored: false
                             }
                         }
                     }
@@ -420,6 +444,9 @@ FocusScope {
                         anchors.right: subtitle.left
                         anchors.rightMargin: NovaScale.space("small")
                         anchors.verticalCenter: parent.verticalCenter
+                        font.family: UiPreferences.fontFamily
+                        font.weight: del.selected ? Font.DemiBold : Font.Medium
+                        textFormat: Text.PlainText
                         text: del.modelData.name
                         elide: Text.ElideRight
                         color: NovaColors.textPrimary
@@ -427,14 +454,26 @@ FocusScope {
                     }
                     Text {
                         id: subtitle
-                        anchors.right: parent.right
+                        anchors.right: del.selected ? returnHint.left : parent.right
                         anchors.rightMargin: NovaScale.space("medium")
                         anchors.verticalCenter: parent.verticalCenter
+                        font.family: UiPreferences.fontFamily
+                        textFormat: Text.PlainText
                         width: Math.min(implicitWidth, parent.width * 0.4)
                         text: del.modelData.subtitle || ""
                         elide: Text.ElideRight
                         color: NovaColors.textSecondary
                         font.pixelSize: NovaScale.type("detail")
+                    }
+                    Text {
+                        id: returnHint
+                        visible: del.selected
+                        anchors.right: parent.right
+                        anchors.rightMargin: NovaScale.space("medium")
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: "↵"
+                        color: NovaColors.accent
+                        font.pixelSize: NovaScale.type("section")
                     }
                     MouseArea {
                         anchors.fill: parent

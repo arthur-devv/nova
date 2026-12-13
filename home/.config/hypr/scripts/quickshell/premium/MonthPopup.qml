@@ -72,7 +72,7 @@ Panel {
  }
  RowLayout {
  id:calendarRow
- anchors.fill:parent;anchors.topMargin:root.dashboardMode?128:0;spacing:root.theme.spaceLarge
+ anchors.fill:parent;anchors.topMargin:root.dashboardMode?128:0;spacing:root.theme.spaceMedium
  ColumnLayout {
  objectName:"calendarMonth";enabled:!root.editing
  Layout.preferredWidth:Math.max(260,calendarRow.width*0.45);Layout.minimumWidth:Layout.preferredWidth;Layout.maximumWidth:Layout.preferredWidth;Layout.fillHeight:true;spacing:root.theme.spaceMedium
@@ -80,8 +80,8 @@ Panel {
  Layout.fillWidth:true;spacing:root.theme.spaceSmall
  Text{Layout.fillWidth:true;Layout.minimumWidth:0;wrapMode:Text.WordWrap;maximumLineCount:2;text:Qt.formatDateTime(root.month,"MMMM yyyy");color:root.theme.text;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;font.pixelSize:root.theme.typeSection;font.weight:Font.DemiBold}
  PanelButton{objectName:"calendarToday";enabled:!root.isToday;label:"Today";quiet:true;onClicked:root.select(new Date(),true)}
- PanelButton{objectName:"calendarPreviousMonth";label:"‹";implicitWidth:root.theme.buttonHeight;Accessible.name:"Previous month";onClicked:root.moveMonth(-1)}
- PanelButton{objectName:"calendarNextMonth";label:"›";implicitWidth:root.theme.buttonHeight;Accessible.name:"Next month";onClicked:root.moveMonth(1)}
+ PanelButton{objectName:"calendarPreviousMonth";contentItem:AuroraIcon {iconName:"bar-chevron-down";colored:false;rotation:90} padding:12;implicitWidth:root.theme.buttonHeight;Accessible.name:"Previous month";onClicked:root.moveMonth(-1)}
+ PanelButton{objectName:"calendarNextMonth";contentItem:AuroraIcon {iconName:"bar-chevron-down";colored:false;rotation:-90} padding:12;implicitWidth:root.theme.buttonHeight;Accessible.name:"Next month";onClicked:root.moveMonth(1)}
  }
  GridLayout {
  Layout.fillWidth:true;columns:7;uniformCellWidths:true;columnSpacing:3;rowSpacing:5
@@ -115,7 +115,7 @@ Panel {
      }
  }
  }
- background:Rectangle{radius:root.theme.radiusControl;color:day.chosen?root.theme.blue:day.hovered?root.theme.surface1:"transparent";border.width:day.visualFocus?2:day.currentDay&&!day.chosen?1:0;border.color:day.visualFocus?root.theme.focusRing:Qt.alpha(root.calendarColor,0.6);Behavior on color{ColorAnimation{duration:UiPreferences.reducedMotion?0:root.theme.motionFast}}}
+ background:Item { Rectangle {anchors.centerIn:parent;width:Math.min(parent.width,parent.height);height:width;radius:width/2;color:day.chosen?root.theme.blue:day.hovered?root.theme.surface1:"transparent";border.width:day.visualFocus?2:day.currentDay&&!day.chosen?1:0;border.color:day.visualFocus?root.theme.focusRing:Qt.alpha(root.calendarColor,0.6);Behavior on color{ColorAnimation{duration:UiPreferences.reducedMotion?0:root.theme.motionFast}}} }
  }
  }
  }
@@ -126,7 +126,6 @@ Panel {
  PanelButton{objectName:"calendarSettings";label:root.settingsOpen?"Done":"Settings";quiet:true;onClicked:root.settingsOpen=!root.settingsOpen}
  }
  }
- Rectangle{Layout.fillHeight:true;Layout.preferredWidth:1;color:root.theme.outline}
  ScrollView {
      visible:root.editing; Layout.fillWidth:true;Layout.fillHeight:true;clip:true;contentWidth:availableWidth
      EventEditor {
@@ -164,10 +163,15 @@ Panel {
      }
      Item {Layout.fillHeight:true}
  }
- ColumnLayout {
+ Rectangle {
  visible:!root.editing&&!root.settingsOpen
-
- Layout.fillWidth:true;Layout.minimumWidth:0;Layout.fillHeight:true;spacing:root.theme.spaceMedium
+ Layout.fillWidth:true;Layout.minimumWidth:0;Layout.fillHeight:true
+ radius: root.theme.radiusCard
+ color: root.theme.cardHighlight
+ border.width: 1
+ border.color: root.theme.cardOutline
+ ColumnLayout {
+ anchors.fill:parent;anchors.margins:root.theme.spaceMedium;spacing:root.theme.spaceMedium
  RowLayout {
  Layout.fillWidth:true
  Text{Layout.fillWidth:true;Layout.minimumWidth:0;wrapMode:Text.WordWrap;text:root.detail?"Event details":Qt.formatDateTime(root.selected,"dddd, d MMMM");color:root.theme.text;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;font.pixelSize:root.theme.typeSection;font.weight:Font.DemiBold}
@@ -195,7 +199,14 @@ Panel {
  Accessible.name:(modelData.summary||"Event")+", "+root.timeLabel(modelData)
  background:Rectangle{radius:root.theme.radiusCard;color:eventCard.hovered?root.theme.surface1:eventCard.eventState==="Now"?Qt.alpha(root.calendarColor,0.10):root.theme.surface0;border.width:eventCard.visualFocus?2:1;border.color:eventCard.visualFocus?root.theme.focusRing:eventCard.hovered?root.theme.controlOutline:root.theme.outline;Behavior on color{ColorAnimation{duration:UiPreferences.reducedMotion?0:root.theme.motionFast}}}
  }
- Text{anchors.centerIn:parent;width:parent.width-32;visible:root.selectedEvents.length===0;text:CalendarService.loaded?"No saved events for this day":"Loading events…";horizontalAlignment:Text.AlignHCenter;wrapMode:Text.WordWrap;lineHeight:UiPreferences.lineHeight;color:root.theme.subtext0;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;font.pixelSize:root.theme.typeBody}
+ MenuEmptyState {
+     parent: agenda
+     anchors.fill: parent
+     visible: root.selectedEvents.length === 0
+     iconName: "calendar"
+     title: CalendarService.loaded ? "No events scheduled" : "Loading events…"
+     detail: CalendarService.loaded ? "Choose another day or add an event." : ""
+ }
  }
  ScrollView {
  id:detailScroll;Layout.fillWidth:true;Layout.fillHeight:true;visible:!!root.detail;contentWidth:availableWidth;clip:true;ScrollBar.vertical:MenuScrollBar{}
@@ -209,4 +220,5 @@ Panel {
  }
  }
  }
+}
 }

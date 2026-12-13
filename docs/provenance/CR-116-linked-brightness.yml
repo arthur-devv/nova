@@ -1,0 +1,19 @@
+id: CR-116
+component: Linked monitor brightness
+licence: MIT
+status: implemented
+spec:
+  source: Maintainer report of slow Control Centre brightness reads and writes
+implementation:
+  notes: >
+    Prime a shell-wide brightness service, coalesce slider updates and retain
+    the last reading between panels. Reuse DDC routes for unchanged monitors
+    and let ddcutil verify writes.
+verification:
+  checks: tests/brightness and isolated Quickshell slider tests
+files:
+  - home/.config/hypr/scripts/desktop-settings.py
+  - home/.config/hypr/scripts/quickshell/Shell.qml
+  - home/.config/hypr/scripts/quickshell/BrightnessService.qml
+  - home/.config/hypr/scripts/quickshell/premium/LinkedBrightness.qml
+  - tests/brightness/test_brightness.py

@@ -18,9 +18,7 @@ Premium.Panel {
     accentColor: theme.blue
     readonly property color cardColour: theme.cardHighlight
     readonly property color cardHoverColour: theme.surface1
-    readonly property color wellColour: theme.crust
-    // Quick toggles, styled as control-centre pills: the icon takes the accent and
-    // the fill warms while the toggle is on.
+    readonly property color wellColour: theme.cardHighlight
     component PillToggle: Button {
         id:pill
         required property string iconName
@@ -34,16 +32,27 @@ Premium.Panel {
         Keys.onEnterPressed:event=>{if(enabled)clicked();event.accepted=true}
         Accessible.name: label
         AuroraToolTip {visible:pill.hovered||pill.visualFocus;text:pill.label}
-        contentItem:Item {
-            Rectangle {anchors.centerIn:parent;width:30;height:30;radius:15;color:pill.on?root.theme.blue:"#bf8060"}
-            Text {anchors.centerIn:parent;text:pill.iconName.indexOf("microphone")>=0?(root.micMuted?"󰍭":"󰍬"):(root.masterMuted?"󰖁":"󰕾");font.family:"Iosevka Nerd Font";font.pixelSize:18;color:root.theme.text}
+        contentItem: RowLayout {
+            spacing: 8
+            Item { Layout.fillWidth: true }
+            AuroraIcon { iconName: pill.iconName; colored: false; Layout.preferredWidth: 20; Layout.preferredHeight: 20 }
+            Text {
+                text: pill.label
+                color: pill.on ? root.theme.text : root.theme.red
+                font.family: UiPreferences.fontFamily
+                font.pixelSize: root.theme.typeBody
+                font.weight: Font.Medium
+                elide: Text.ElideRight
+            }
+            Item { Layout.fillWidth: true }
         }
-        background:Rectangle {
-            radius:12
-            color:pill.hovered?root.theme.surface1:root.theme.cardHighlight
-            border.width:pill.visualFocus?2:0
-            border.color:pill.visualFocus?root.theme.focusRing:pill.on?Qt.alpha(root.accentColor,0.40):root.theme.cardOutline
-            Behavior on color {ColorAnimation {duration:UiPreferences.reducedMotion?0:root.theme.motionFast}}
+        background: Rectangle {
+            radius: root.theme.radiusCard
+            color: pill.down ? root.theme.surface2 : pill.hovered ? root.theme.surface1
+                : pill.on ? root.theme.cardHighlight : Qt.tint(root.theme.cardHighlight, Qt.alpha(root.theme.red, 0.11))
+            border.width: pill.visualFocus ? 2 : 1
+            border.color: pill.visualFocus ? root.theme.focusRing : pill.on ? root.theme.cardOutline : Qt.alpha(root.theme.red, 0.4)
+            Behavior on color { ColorAnimation { duration: root.theme.motionFast } }
         }
     }
     // Circular transport controls, matching the media popup's buttons.
@@ -191,123 +200,16 @@ Premium.Panel {
 
 
     ColumnLayout {
-        anchors.fill:parent;spacing:10
+        anchors.fill: parent
+        spacing: mediaCard.visible || height < 510 ? 6 : 10
 
-        // The two sound states worth reaching in a single click.
         RowLayout {
-            Layout.fillWidth:true;spacing:8
-            PillToggle {
-                objectName:"masterMute"
-                iconName:root.masterMuted?"quiet":"sound";label:root.masterMuted?"Muted":"Sound on";on:!root.masterMuted
-                enabled:!!root.masterOutput&&AudioService.available&&!operation.running&&!root.dragging
-                Accessible.name:root.masterMuted?"Unmute output":"Mute output"
-                onClicked:root.runMaster("toggle-mute")
-            }
-            PillToggle {
-                objectName:"microphoneMute"
-                iconName:root.micMuted?"microphone-muted":"microphone";label:root.micMuted?"Mic muted":"Mic on";on:!root.micMuted
-                enabled:!!root.masterInput&&AudioService.available&&!operation.running&&!root.dragging
-                Accessible.name:root.micMuted?"Unmute microphone":"Mute microphone"
-                onClicked:root.toggleMicrophone()
-            }
+            visible: !mediaCard.visible || parent.height >= 510
+            Layout.fillWidth:true;spacing:10
+            Text {Layout.fillWidth:true;textFormat:Text.PlainText;elide:Text.ElideRight;color:root.theme.text;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;font.pixelSize:root.theme.typeSection;font.weight:Font.DemiBold;text:root.masterOutput?root.displayName(root.masterOutput):root.loaded?"No output connected":"Loading output…"}
+            Text {textFormat:Text.PlainText;color:root.masterMuted?root.accentColor:root.theme.subtext0;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;font.pixelSize:root.theme.typeDetail;text:root.masterMuted?"Muted":"Output"}
         }
 
-        Rectangle {
-            id:mediaCard;visible:MediaService.hasPlayback
-            Layout.fillWidth:true;implicitHeight:120;radius:14;color:root.theme.cardHighlight;clip:true
-            Image {anchors.fill:parent;source:MediaService.art;fillMode:Image.PreserveAspectCrop;opacity:0.3;visible:status===Image.Ready;layer.enabled:true;layer.effect:MultiEffect {blurEnabled:true;blurMax:32;blur:1.0}}
-            RowLayout {
-                anchors.fill:parent;anchors.margins:14;spacing:12
-                Rectangle {Layout.preferredWidth:52;Layout.preferredHeight:52;radius:8;color:root.theme.iconWell;clip:true
-                    Image {id:mediaArt;anchors.fill:parent;source:MediaService.art;fillMode:Image.PreserveAspectCrop}
-                    Text {anchors.centerIn:parent;visible:mediaArt.status!==Image.Ready;text:"♫";font.pixelSize:28;color:root.theme.subtext0}
-                }
-                ColumnLayout {
-                    Layout.fillWidth:true;spacing:4
-                    Text {Layout.fillWidth:true;text:MediaService.player?(MediaService.player.trackTitle||"Untitled track"):"Nothing playing";textFormat:Text.PlainText;elide:Text.ElideRight;font.family:UiPreferences.fontFamily;font.pixelSize:16;font.weight:Font.DemiBold;color:root.theme.text}
-                    Text {Layout.fillWidth:true;text:MediaService.player?(MediaService.player.trackArtist||MediaService.player.identity):"Spotify";textFormat:Text.PlainText;elide:Text.ElideRight;font.family:UiPreferences.fontFamily;font.pixelSize:12;color:root.theme.subtext0}
-                    RowLayout {Layout.fillWidth:true;spacing:6
-                        TransportButton {objectName:"soundPrevious";iconName:"previous";label:"Previous track";enabled:!!MediaService.player&&MediaService.player.canGoPrevious;onClicked:MediaService.player.previous()}
-                        TransportButton {objectName:"soundPlayPause";iconName:MediaService.player&&MediaService.player.isPlaying?"pause":"play";label:MediaService.player&&MediaService.player.isPlaying?"Pause":"Play";enabled:!!MediaService.player&&MediaService.player.canTogglePlaying;onClicked:MediaService.player.togglePlaying()}
-                        TransportButton {objectName:"soundNext";iconName:"next";label:"Next track";enabled:!!MediaService.player&&MediaService.player.canGoNext;onClicked:MediaService.player.next()}
-                    }
-                }
-            }
-        }
-
-        // Output and microphone levels: icon, slider, reading.
-        Rectangle {
-            Layout.fillWidth:true;implicitHeight:levels.implicitHeight+8
-            radius:10;color:"transparent";border.width:0;border.color:root.theme.cardOutline
-            ColumnLayout {
-                id:levels;x:0;y:4;width:parent.width;spacing:4
-                RowLayout {
-                    Layout.fillWidth:true;spacing:10
-                    Text {Layout.fillWidth:true;textFormat:Text.PlainText;elide:Text.ElideRight;color:root.theme.text;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;font.pixelSize:root.theme.typeSection;font.weight:Font.DemiBold;text:root.masterOutput?root.displayName(root.masterOutput):root.loaded?"No output connected":"Loading output…"}
-                    Text {textFormat:Text.PlainText;color:root.masterMuted?root.accentColor:root.theme.subtext0;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;font.pixelSize:root.theme.typeDetail;text:root.masterMuted?"Muted":"Output"}
-                }
-                RowLayout {
-                    Layout.fillWidth:true;spacing:12
-                    AuroraIcon {iconName:root.masterMuted?"quiet":"sound";colored:false;Layout.preferredWidth:20;Layout.preferredHeight:20}
-                    AuroraSlider {
-        background:Rectangle {x:masterSlider.leftPadding;y:(masterSlider.height-height)/2;width:masterSlider.availableWidth;height:14;radius:7;color:root.theme.surface2
-            Rectangle {width:masterSlider.position*parent.width;height:parent.height;radius:7;color:masterSlider.enabled?root.theme.blue:root.theme.subtext1}}
-        handle:Rectangle {x:masterSlider.leftPadding+masterSlider.visualPosition*(masterSlider.availableWidth-width);y:(masterSlider.height-height)/2;implicitWidth:20;implicitHeight:20;radius:10;color:masterSlider.pressed?root.theme.focusRing:root.theme.text;border.width:masterSlider.visualFocus?2:1;border.color:masterSlider.visualFocus?root.theme.focusRing:"#aaaaaa"}
-
-                        property var device
-                        property string targetType
-                        property var dragDevice: null
-                        implicitHeight:28;from:0;to:100;stepSize:1;wheelEnabled:false
-                        accentColor:device&&device.mute?root.theme.subtext0:root.accentColor
-                        enabled:!!device&&AudioService.available&&!operation.running
-                        Accessible.name:root.displayName(device)+(targetType==="source"?" microphone level":" volume")
-                        // Keep the user's position while an external service update arrives.
-                        Binding {target:masterSlider;property:"value";value:root.settlingVolume&&masterSlider.device&&root.deviceKey(root.settlingVolume.device,root.settlingVolume.type)===root.deviceKey(masterSlider.device,masterSlider.targetType)?root.settlingVolume.value:masterSlider.device?masterSlider.device.volume:0;when:!masterSlider.pressed&&!root.pendingVolume;restoreMode:Binding.RestoreNone}
-                        onPressedChanged:{
-                            if(pressed){dragDevice=device?{id:device.id,name:device.name}:null;root.dragging=true;}
-                            else{root.dragging=false;dragDevice=null;if(root.pendingVolume)commitVolume.restart();}
-                        }
-                        onMoved:root.queueVolume(dragDevice||device,targetType,value)
-                        Component.onDestruction:if(pressed)root.cancelVolume()
-                        id:masterSlider;objectName:"masterVolume";Layout.fillWidth:true;device:root.masterOutput;targetType:"sink"
-                    }
-                    Text {textFormat:Text.PlainText;color:root.theme.text;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;font.pixelSize:root.theme.typeBody;font.weight:Font.DemiBold;Layout.preferredWidth:46;horizontalAlignment:Text.AlignRight;text:Math.round(masterSlider.value)+"%"}
-                }
-                RowLayout {
-                    visible:!!root.masterInput;Layout.fillWidth:true;spacing:12
-                    AuroraIcon {iconName:root.micMuted?"microphone-muted":"microphone";colored:false;Layout.preferredWidth:20;Layout.preferredHeight:20}
-                    AuroraSlider {
-        background:Rectangle {x:micSlider.leftPadding;y:(micSlider.height-height)/2;width:micSlider.availableWidth;height:14;radius:7;color:root.theme.surface2
-            Rectangle {width:micSlider.position*parent.width;height:parent.height;radius:7;color:micSlider.enabled?root.theme.blue:root.theme.subtext1}}
-        handle:Rectangle {x:micSlider.leftPadding+micSlider.visualPosition*(micSlider.availableWidth-width);y:(micSlider.height-height)/2;implicitWidth:20;implicitHeight:20;radius:10;color:micSlider.pressed?root.theme.focusRing:root.theme.text;border.width:micSlider.visualFocus?2:1;border.color:micSlider.visualFocus?root.theme.focusRing:"#aaaaaa"}
-
-                        property var device
-                        property string targetType
-                        property var dragDevice: null
-                        implicitHeight:28;from:0;to:100;stepSize:1;wheelEnabled:false
-                        accentColor:device&&device.mute?root.theme.subtext0:root.accentColor
-                        enabled:!!device&&AudioService.available&&!operation.running
-                        Accessible.name:root.displayName(device)+(targetType==="source"?" microphone level":" volume")
-                        // Keep the user's position while an external service update arrives.
-                        Binding {target:micSlider;property:"value";value:root.settlingVolume&&micSlider.device&&root.deviceKey(root.settlingVolume.device,root.settlingVolume.type)===root.deviceKey(micSlider.device,micSlider.targetType)?root.settlingVolume.value:micSlider.device?micSlider.device.volume:0;when:!micSlider.pressed&&!root.pendingVolume;restoreMode:Binding.RestoreNone}
-                        onPressedChanged:{
-                            if(pressed){dragDevice=device?{id:device.id,name:device.name}:null;root.dragging=true;}
-                            else{root.dragging=false;dragDevice=null;if(root.pendingVolume)commitVolume.restart();}
-                        }
-                        onMoved:root.queueVolume(dragDevice||device,targetType,value)
-                        Component.onDestruction:if(pressed)root.cancelVolume()
-                        id:micSlider;objectName:"microphoneVolume";Layout.fillWidth:true;device:root.masterInput;targetType:"source"
-                    }
-                    Text {textFormat:Text.PlainText;color:root.theme.text;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;font.pixelSize:root.theme.typeBody;font.weight:Font.DemiBold;Layout.preferredWidth:46;horizontalAlignment:Text.AlignRight;text:Math.round(micSlider.value)+"%"}
-                }
-                Text {visible:!root.masterInput&&root.loaded;Layout.fillWidth:true;textFormat:Text.PlainText;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;font.pixelSize:root.theme.typeDetail;color:root.theme.subtext0;text:"No microphone connected"}
-                RowLayout {
-                    visible:root.tab===1&&!!root.masterInput;Layout.fillWidth:true;spacing:12
-                    Text {textFormat:Text.PlainText;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;font.pixelSize:root.theme.typeDetail;color:root.theme.subtext0;text:root.micMuted?"Muted":root.levelAvailable?"Input level":"Listening…"}
-                    ProgressBar {Layout.fillWidth:true;from:0;to:1;value:root.micMuted?0:root.microphoneLevel;Accessible.name:"Microphone input level"}
-                }
-            }
-        }
         Rectangle {
             Layout.fillWidth:true;implicitHeight:root.theme.buttonHeight+4;radius:root.theme.radiusControl+4;color:root.wellColour
             RowLayout {
@@ -331,6 +233,7 @@ Premium.Panel {
             Premium.PanelButton {objectName:"clearSoundSearch";visible:soundSearch.text!=="";label:"Clear";quiet:true;onClicked:{soundSearch.clear();soundSearch.forceActiveFocus();}}
         }
         RowLayout {
+            visible: !mediaCard.visible && !root.error && parent.height >= 510
             Layout.fillWidth:true
             Text {textFormat:Text.PlainText;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;wrapMode:Text.WordWrap;lineHeight:UiPreferences.lineHeight;Layout.fillWidth:true;text:!root.loaded?(root.error?"Sound unavailable":"Loading devices…"):(root.tab===0?"Speakers and headphones":root.tab===1?"Microphones":"Apps playing sound")+" · "+root.devices.length+(root.currentQuery.trim()?" of "+root.allDevices.length:"");font.pixelSize:root.theme.typeDetail;color:root.theme.subtext0}
         }
@@ -341,7 +244,7 @@ Premium.Panel {
         }
         ListView {
             id:list;objectName:"soundDeviceList"
-            Layout.fillWidth:true;Layout.fillHeight:true;Layout.minimumHeight:80
+            Layout.fillWidth:true;Layout.fillHeight:true;Layout.minimumHeight:0
             clip:true;spacing:6;model:deviceModel
             ScrollBar.vertical:MenuScrollBar {}
             delegate:Rectangle {
@@ -372,9 +275,9 @@ Premium.Panel {
                             contentItem:RowLayout {
                                 spacing:12
                                 AuroraIcon {iconName:/HDMI/i.test(card.modelData.description)?"displays":"sound";colored:false;Layout.preferredWidth:22;Layout.preferredHeight:22}
-                                ColumnLayout {id:deviceLabels;Layout.fillWidth:true;spacing:2
-                                    Text {textFormat:Text.PlainText;color:root.theme.text;font.family:UiPreferences.fontFamily;font.pixelSize:root.theme.typeBody;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;wrapMode:Text.WordWrap;lineHeight:UiPreferences.lineHeight;Layout.fillWidth:true;text:root.displayName(card.modelData);font.weight:Font.Medium}
-                                    Text {textFormat:Text.PlainText;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;wrapMode:Text.WordWrap;lineHeight:UiPreferences.lineHeight;Layout.fillWidth:true;visible:card.modelData.is_default || root.busy===card.key || (root.tab===2&&card.modelData.mute);text:root.deviceDetail(card.modelData);font.pixelSize:root.theme.typeDetail;color:card.modelData.is_default?root.theme.blue:root.theme.subtext0}
+                                ColumnLayout {id:deviceLabels;Layout.fillWidth:true;Layout.minimumWidth:0;spacing:2
+                                    Text {textFormat:Text.PlainText;color:root.theme.text;font.family:UiPreferences.fontFamily;font.pixelSize:root.theme.typeBody;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;elide:Text.ElideRight;Layout.fillWidth:true;Layout.minimumWidth:0;text:root.displayName(card.modelData);font.weight:Font.Medium}
+                                    Text {textFormat:Text.PlainText;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;wrapMode:Text.WordWrap;lineHeight:UiPreferences.lineHeight;Layout.fillWidth:true;visible:root.busy===card.key || (root.tab===2&&card.modelData.mute);text:root.deviceDetail(card.modelData);font.pixelSize:root.theme.typeDetail;color:card.modelData.is_default?root.theme.blue:root.theme.subtext0}
                                 }
                                 Text {textFormat:Text.PlainText;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;wrapMode:Text.WordWrap;lineHeight:UiPreferences.lineHeight;visible:!!card.modelData.is_default;text:"✓";color:root.theme.blue;font.pixelSize:UiPreferences.fontSize(20);Accessible.ignored:true}
                             }
@@ -390,27 +293,24 @@ Premium.Panel {
                             RowLayout {
                                 Layout.fillWidth:true;spacing:12
                                 AuroraSlider {
-        background:Rectangle {x:deviceSlider.leftPadding;y:(deviceSlider.height-height)/2;width:deviceSlider.availableWidth;height:14;radius:7;color:root.theme.surface2
-            Rectangle {width:deviceSlider.position*parent.width;height:parent.height;radius:7;color:deviceSlider.enabled?root.theme.blue:root.theme.subtext1}}
-        handle:Rectangle {x:deviceSlider.leftPadding+deviceSlider.visualPosition*(deviceSlider.availableWidth-width);y:(deviceSlider.height-height)/2;implicitWidth:20;implicitHeight:20;radius:10;color:deviceSlider.pressed?root.theme.focusRing:root.theme.text;border.width:deviceSlider.visualFocus?2:1;border.color:deviceSlider.visualFocus?root.theme.focusRing:"#aaaaaa"}
+                                    wideTrack: true
+                                    property var device
+                                    property string targetType
+                                    property var dragDevice: null
+                                    implicitHeight:28;from:0;to:100;stepSize:1;wheelEnabled:false
+                                    accentColor:device&&device.mute?root.theme.subtext0:root.theme.blue
+                                    enabled:!!device&&AudioService.available&&!operation.running
+                                    Accessible.name:root.displayName(device)+(targetType==="source"?" microphone level":" volume")
+                                    // Keep the user's position while an external service update arrives.
+                                    Binding {target:deviceSlider;property:"value";value:root.settlingVolume&&deviceSlider.device&&root.deviceKey(root.settlingVolume.device,root.settlingVolume.type)===root.deviceKey(deviceSlider.device,deviceSlider.targetType)?root.settlingVolume.value:deviceSlider.device?deviceSlider.device.volume:0;when:!deviceSlider.pressed&&!root.pendingVolume;restoreMode:Binding.RestoreNone}
+                                    onPressedChanged:{
+                                        if(pressed){dragDevice=device?{id:device.id,name:device.name}:null;root.dragging=true;}
+                                        else{root.dragging=false;dragDevice=null;if(root.pendingVolume)commitVolume.restart();}
+                                    }
+                                    onMoved:root.queueVolume(dragDevice||device,targetType,value)
+                                    Component.onDestruction:if(pressed)root.cancelVolume()
 
-        property var device
-        property string targetType
-        property var dragDevice: null
-        implicitHeight:28;from:0;to:100;stepSize:1;wheelEnabled:false
-        accentColor:device&&device.mute?root.theme.subtext0:root.theme.blue
-        enabled:!!device&&AudioService.available&&!operation.running
-        Accessible.name:root.displayName(device)+(targetType==="source"?" microphone level":" volume")
-        // Keep the user's position while an external service update arrives.
-        Binding {target:deviceSlider;property:"value";value:root.settlingVolume&&deviceSlider.device&&root.deviceKey(root.settlingVolume.device,root.settlingVolume.type)===root.deviceKey(deviceSlider.device,deviceSlider.targetType)?root.settlingVolume.value:deviceSlider.device?deviceSlider.device.volume:0;when:!deviceSlider.pressed&&!root.pendingVolume;restoreMode:Binding.RestoreNone}
-        onPressedChanged:{
-            if(pressed){dragDevice=device?{id:device.id,name:device.name}:null;root.dragging=true;}
-            else{root.dragging=false;dragDevice=null;if(root.pendingVolume)commitVolume.restart();}
-        }
-        onMoved:root.queueVolume(dragDevice||device,targetType,value)
-        Component.onDestruction:if(pressed)root.cancelVolume()
-    
-id:deviceSlider;objectName:"deviceVolume"+card.index;Layout.fillWidth:true;device:card.modelData;targetType:root.nodeType}
+                                    id:deviceSlider;objectName:"deviceVolume"+card.index;Layout.fillWidth:true;device:card.modelData;targetType:root.nodeType}
                                 Text {textFormat:Text.PlainText;color:root.theme.text;font.family:UiPreferences.fontFamily;font.pixelSize:root.theme.typeBody;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;wrapMode:Text.WordWrap;lineHeight:UiPreferences.lineHeight;Layout.preferredWidth:52;text:Math.round(deviceSlider.value)+"%";horizontalAlignment:Text.AlignRight}
                                 Premium.PanelButton {label:card.modelData.mute?"Unmute":"Mute";selected:card.modelData.mute;enabled:AudioService.available&&!operation.running&&!root.dragging;onClicked:root.run("toggle-mute",card.modelData)}
                             }
@@ -423,23 +323,159 @@ id:deviceSlider;objectName:"deviceVolume"+card.index;Layout.fillWidth:true;devic
                     }
                 }
             }
-            footer:ColumnLayout {
-            width:list.width;visible:root.tab===0;height:visible?implicitHeight:0;spacing:4
-            RowLayout {
-                Layout.fillWidth:true
-                Premium.DisclosureButton {objectName:"soundPreferences";label:"Reconnect preferences";section:"Reconnect preferences";expanded:root.showOutputPreferences;onClicked:root.showOutputPreferences=!root.showOutputPreferences}
-                Text {textFormat:Text.PlainText;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;wrapMode:Text.WordWrap;lineHeight:UiPreferences.lineHeight;Layout.fillWidth:true;text:"Automatic output switching";font.pixelSize:root.theme.typeDetail;color:root.theme.subtext0}
+            footer: ColumnLayout {
+                width: list.width
+                spacing: 4
+                Text {
+                    visible: root.loaded && list.count === 0 && !root.error
+                    Layout.fillWidth: true
+                    Layout.margins: 8
+                    text: root.currentQuery.trim() ? "No matching " + (root.tab === 2 ? "apps" : "devices") + ". Try another name or clear the search."
+                        : root.tab === 2 ? "Apps appear here when they play sound." : "No devices connected."
+                    font.family: UiPreferences.fontFamily
+                    font.pixelSize: root.theme.typeBody
+                    horizontalAlignment: Text.AlignHCenter
+                    wrapMode: Text.WordWrap
+                    color: root.theme.subtext0
+                }
+                Premium.DisclosureButton {
+                    visible: root.tab === 0
+                    objectName: "soundPreferences"
+                    label: "Reconnect preferences"
+                    section: label
+                    expanded: root.showOutputPreferences
+                    onClicked: root.showOutputPreferences = !root.showOutputPreferences
+                }
+                Premium.DisclosureContent {
+                    Layout.fillWidth: true
+                    expanded: root.tab === 0 && root.showOutputPreferences
+                    onImplicitHeightChanged:if(expanded)Qt.callLater(()=>list.positionViewAtEnd())
+                    Premium.PanelCheckBox {Layout.fillWidth:true;text:"Use preferred output when it reconnects";checked:AudioService.preferences.automatic;enabled:!!AudioService.preferences.preferredOutput;onToggled:AudioService.setPreference("automatic",checked?"on":"off")}
+                    Text {textFormat:Text.PlainText;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;wrapMode:Text.WordWrap;lineHeight:UiPreferences.lineHeight;Layout.fillWidth:true;text:AudioService.preferences.preferredDescription?"Preferred: "+AudioService.preferences.preferredDescription+(AudioService.preferences.fallbackDescription?" · Fallback: "+AudioService.preferences.fallbackDescription:""):"Open a device’s Details to choose a preferred or fallback output.";font.pixelSize:root.theme.typeDetail;color:root.theme.subtext0}
+                    Premium.PanelButton {visible:!!AudioService.preferences.preferredOutput;label:"Reset output preferences";quiet:true;onClicked:AudioService.setPreference("forget","")}
+                }
             }
-            Premium.DisclosureContent {
-                Layout.fillWidth:true;expanded:root.showOutputPreferences
-                onImplicitHeightChanged:if(expanded)Qt.callLater(()=>list.positionViewAtEnd())
-                Premium.PanelCheckBox {Layout.fillWidth:true;text:"Use preferred output when it reconnects";checked:AudioService.preferences.automatic;enabled:!!AudioService.preferences.preferredOutput;onToggled:AudioService.setPreference("automatic",checked?"on":"off")}
-                Text {textFormat:Text.PlainText;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;wrapMode:Text.WordWrap;lineHeight:UiPreferences.lineHeight;Layout.fillWidth:true;text:AudioService.preferences.preferredDescription?"Preferred: "+AudioService.preferences.preferredDescription+(AudioService.preferences.fallbackDescription?" · Fallback: "+AudioService.preferences.fallbackDescription:""):"Open a device’s Details to choose a preferred or fallback output.";font.pixelSize:root.theme.typeDetail;color:root.theme.subtext0}
-                Premium.PanelButton {visible:!!AudioService.preferences.preferredOutput;label:"Reset output preferences";quiet:true;onClicked:AudioService.setPreference("forget","")}
-            }
-        }
-            Text {textFormat:Text.PlainText;font.family:UiPreferences.fontFamily;font.pixelSize:root.theme.typeBody;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;wrapMode:Text.WordWrap;lineHeight:UiPreferences.lineHeight;anchors.centerIn:parent;width:parent.width-32;visible:root.loaded&&list.count===0;text:root.currentQuery.trim()?"No matching "+(root.tab===2?"apps":"devices")+". Try another name or clear the search.":root.tab===2?"Apps appear here when they play sound.":"No devices connected.";horizontalAlignment:Text.AlignHCenter;color:root.theme.subtext0}
         }
 
+        Rectangle {
+            id:mediaCard;visible:MediaService.hasPlayback
+            Layout.fillWidth:true;implicitHeight:64;radius:14;color:root.theme.cardHighlight;clip:true
+            Image {anchors.fill:parent;source:MediaService.art;fillMode:Image.PreserveAspectCrop;opacity:0.3;visible:status===Image.Ready;layer.enabled:true;layer.effect:MultiEffect {blurEnabled:true;blurMax:32;blur:1.0}}
+            RowLayout {
+                anchors.fill:parent;anchors.margins:10;spacing:10
+                Rectangle {Layout.preferredWidth:44;Layout.preferredHeight:44;radius:8;color:root.theme.iconWell;clip:true
+                    Image {id:mediaArt;anchors.fill:parent;source:MediaService.art;fillMode:Image.PreserveAspectCrop}
+                    Text {anchors.centerIn:parent;visible:mediaArt.status!==Image.Ready;text:"♫";font.pixelSize:28;color:root.theme.subtext0}
+                }
+                ColumnLayout {
+                    Layout.fillWidth:true;Layout.minimumWidth:0;spacing:2
+                    Text {Layout.fillWidth:true;text:MediaService.player?(MediaService.player.trackTitle||"Untitled track"):"Nothing playing";textFormat:Text.PlainText;elide:Text.ElideRight;font.family:UiPreferences.fontFamily;font.pixelSize:16;font.weight:Font.DemiBold;color:root.theme.text}
+                    Text {Layout.fillWidth:true;text:MediaService.player?(MediaService.player.trackArtist||MediaService.player.identity):"Spotify";textFormat:Text.PlainText;elide:Text.ElideRight;font.family:UiPreferences.fontFamily;font.pixelSize:12;color:root.theme.subtext0}
+                }
+                RowLayout {spacing:4
+                    TransportButton {objectName:"soundPrevious";iconName:"previous";label:"Previous track";enabled:!!MediaService.player&&MediaService.player.canGoPrevious;onClicked:MediaService.player.previous()}
+                    TransportButton {objectName:"soundPlayPause";iconName:MediaService.player&&MediaService.player.isPlaying?"pause":"play";label:MediaService.player&&MediaService.player.isPlaying?"Pause":"Play";enabled:!!MediaService.player&&MediaService.player.canTogglePlaying;onClicked:MediaService.player.togglePlaying()}
+                    TransportButton {objectName:"soundNext";iconName:"next";label:"Next track";enabled:!!MediaService.player&&MediaService.player.canGoNext;onClicked:MediaService.player.next()}
+                }
+            }
+        }
+
+        // Output and microphone levels: icon, slider, reading.
+        Rectangle {
+            Layout.fillWidth:true;implicitHeight:levels.implicitHeight+8
+            radius:10;color:"transparent";border.width:0;border.color:root.theme.cardOutline
+            ColumnLayout {
+                id:levels;x:0;y:4;width:parent.width;spacing:4
+                RowLayout {
+                    Layout.fillWidth:true;spacing:12
+                    AuroraIcon {iconName:root.masterMuted?"quiet":"sound";colored:false;Layout.preferredWidth:20;Layout.preferredHeight:20}
+                    AuroraSlider {
+                        wideTrack: true
+                        property var device
+                        property string targetType
+                        property var dragDevice: null
+                        implicitHeight:28;from:0;to:100;stepSize:1;wheelEnabled:false
+                        accentColor:device&&device.mute?root.theme.subtext0:root.accentColor
+                        enabled:!!device&&AudioService.available&&!operation.running
+                        Accessible.name:root.displayName(device)+(targetType==="source"?" microphone level":" volume")
+                        // Keep the user's position while an external service update arrives.
+                        Binding {target:masterSlider;property:"value";value:root.settlingVolume&&masterSlider.device&&root.deviceKey(root.settlingVolume.device,root.settlingVolume.type)===root.deviceKey(masterSlider.device,masterSlider.targetType)?root.settlingVolume.value:masterSlider.device?masterSlider.device.volume:0;when:!masterSlider.pressed&&!root.pendingVolume;restoreMode:Binding.RestoreNone}
+                        onPressedChanged:{
+                            if(pressed){dragDevice=device?{id:device.id,name:device.name}:null;root.dragging=true;}
+                            else{root.dragging=false;dragDevice=null;if(root.pendingVolume)commitVolume.restart();}
+                        }
+                        onMoved:root.queueVolume(dragDevice||device,targetType,value)
+                        Component.onDestruction:if(pressed)root.cancelVolume()
+                        id:masterSlider;objectName:"masterVolume";Layout.fillWidth:true;device:root.masterOutput;targetType:"sink"
+                    }
+                    Text {textFormat:Text.PlainText;color:root.theme.text;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;font.pixelSize:root.theme.typeBody;font.weight:Font.DemiBold;Layout.preferredWidth:46;horizontalAlignment:Text.AlignRight;text:Math.round(masterSlider.value)+"%"}
+                }
+                RowLayout {
+                    visible:!!root.masterInput;Layout.fillWidth:true;spacing:12
+                    AuroraIcon {iconName:root.micMuted?"microphone-muted":"microphone";colored:false;Layout.preferredWidth:20;Layout.preferredHeight:20}
+                    AuroraSlider {
+                        wideTrack: true
+                        property var device
+                        property string targetType
+                        property var dragDevice: null
+                        implicitHeight:28;from:0;to:100;stepSize:1;wheelEnabled:false
+                        accentColor:device&&device.mute?root.theme.subtext0:root.accentColor
+                        enabled:!!device&&AudioService.available&&!operation.running
+                        Accessible.name:root.displayName(device)+(targetType==="source"?" microphone level":" volume")
+                        // Keep the user's position while an external service update arrives.
+                        Binding {target:micSlider;property:"value";value:root.settlingVolume&&micSlider.device&&root.deviceKey(root.settlingVolume.device,root.settlingVolume.type)===root.deviceKey(micSlider.device,micSlider.targetType)?root.settlingVolume.value:micSlider.device?micSlider.device.volume:0;when:!micSlider.pressed&&!root.pendingVolume;restoreMode:Binding.RestoreNone}
+                        onPressedChanged:{
+                            if(pressed){dragDevice=device?{id:device.id,name:device.name}:null;root.dragging=true;}
+                            else{root.dragging=false;dragDevice=null;if(root.pendingVolume)commitVolume.restart();}
+                        }
+                        onMoved:root.queueVolume(dragDevice||device,targetType,value)
+                        Component.onDestruction:if(pressed)root.cancelVolume()
+                        id:micSlider;objectName:"microphoneVolume";Layout.fillWidth:true;device:root.masterInput;targetType:"source"
+                    }
+                    Text {textFormat:Text.PlainText;color:root.theme.text;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;font.pixelSize:root.theme.typeBody;font.weight:Font.DemiBold;Layout.preferredWidth:46;horizontalAlignment:Text.AlignRight;text:Math.round(micSlider.value)+"%"}
+                }
+                Text {visible:!root.masterInput&&root.loaded;Layout.fillWidth:true;textFormat:Text.PlainText;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;font.pixelSize:root.theme.typeDetail;color:root.theme.subtext0;text:"No microphone connected"}
+                RowLayout {
+                    visible:root.tab===1&&!!root.masterInput;Layout.fillWidth:true;spacing:12
+                    Text {textFormat:Text.PlainText;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;font.pixelSize:root.theme.typeDetail;color:root.theme.subtext0;text:root.micMuted?"Muted":root.levelAvailable?"Input level":"Listening…"}
+                    ProgressBar {
+                        id: inputMeter
+                        Layout.fillWidth: true
+                        padding: 0
+                        value: root.micMuted ? 0 : root.microphoneLevel
+                        Accessible.name: "Microphone input level"
+                        background: Rectangle { implicitHeight: 6; radius: 3; color: root.theme.surface1 }
+                        contentItem: Item {
+                            implicitHeight: 6
+                            Rectangle {
+                                width: parent.width * inputMeter.visualPosition
+                                height: parent.height
+                                radius: 3
+                                color: root.accentColor
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // The two sound states worth reaching in a single click.
+        RowLayout {
+            Layout.fillWidth:true;spacing:8
+            PillToggle {
+                objectName:"masterMute"
+                iconName:root.masterMuted?"quiet":"sound";label:root.masterMuted?"Muted":"Sound on";on:!root.masterMuted
+                enabled:!!root.masterOutput&&AudioService.available&&!operation.running&&!root.dragging
+                Accessible.name:root.masterMuted?"Unmute output":"Mute output"
+                onClicked:root.runMaster("toggle-mute")
+            }
+            PillToggle {
+                objectName:"microphoneMute"
+                iconName:root.micMuted?"microphone-muted":"microphone";label:root.micMuted?"Mic muted":"Mic on";on:!root.micMuted
+                enabled:!!root.masterInput&&AudioService.available&&!operation.running&&!root.dragging
+                Accessible.name:root.micMuted?"Unmute microphone":"Mute microphone"
+                onClicked:root.toggleMicrophone()
+            }
+        }
     }
 }
