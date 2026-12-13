@@ -112,6 +112,24 @@ var settings = [
         "group": "Everyday"
     },
     {
+        "key": "health",
+        "name": "System health",
+        "detail": "Disk space, drive health and stopped services",
+        "words": "health storage disk space clean cache drive smart failed service doctor",
+        "icon": "󰗶",
+        "tint": "#9fd3a8",
+        "group": "Nova"
+    },
+    {
+        "key": "updates",
+        "name": "Software updates",
+        "detail": "Install system and app updates",
+        "words": "update upgrade pacman flatpak aur packages kernel",
+        "icon": "󰚰",
+        "tint": "#8fb8f0",
+        "group": "Nova"
+    },
+    {
         "key": "recovery",
         "name": "Desktop recovery",
         "detail": "Restore the bar and check desktop health",

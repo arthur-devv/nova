@@ -1,5 +1,21 @@
 # Nova release notes
 
+## 1.7.0 — system health and software updates
+
+- New Settings page, System health: how full each disk is, what can be freed
+  (old package files, app caches, logs, Trash, unused packages) with a button
+  for each, drive health and temperature, and background services that
+  stopped. Fixes that need administrator rights ask for your password.
+- New Settings page, Software updates: lists system, AUR and Flatpak updates
+  and installs them with one button while showing progress. AUR packages
+  update in a terminal. Closing Settings does not stop an update that is
+  running. After a kernel update it reminds you to restart.
+- The bar shows a small heart only when something needs attention; click it
+  to open System health.
+- An hourly check (`nova-health.timer`) sends a notification for new
+  problems, and at most one update reminder a day. Turn it on with
+  `systemctl --user enable --now nova-health.timer`.
+
 ## 1.6.0 — centred floating windows and account pictures
 
 - Making a window float (Super+Shift+Space by default) now shrinks it to 60% by

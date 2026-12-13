@@ -49,7 +49,7 @@ Run `./install.sh --help` for every option.
 
 ```sh
 systemctl --user daemon-reload
-systemctl --user enable --now nova-status.service nova-settings-watch.service nova-character.service
+systemctl --user enable --now nova-status.service nova-settings-watch.service nova-character.service nova-health.timer
 systemctl --user enable --now maintain.timer          # optional weekly housekeeping
 ```
 

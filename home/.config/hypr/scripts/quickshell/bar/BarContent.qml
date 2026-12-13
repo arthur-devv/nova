@@ -82,7 +82,7 @@ Item {
     readonly property real musicWidth: 300
     readonly property alias clockTimer: clockTimer
 
-    function navigate(widget) { if (navigation) navigation.navigate("toggle", widget, "") }
+    function navigate(widget, argument) { if (navigation) navigation.navigate("toggle", widget, argument || "") }
 
     function scrollWorkspaces(direction) {
         var target = Logic.scrollTarget(wsEntries, wsActiveIndex, direction)
@@ -332,6 +332,24 @@ Item {
                 color: Shell.NovaColors.textPrimary
                 font.pixelSize: Shell.NovaScale.font(14)
                 font.weight: Font.DemiBold
+            }
+        }
+        // Health (CR-110): only when something needs attention
+        BarItem {
+            id: healthItem
+            objectName: "healthItem"
+            readonly property var health: root.status ? root.status.health : null
+            readonly property bool critical: !!health && health.overall === "critical"
+            visible: !!health && !!health.available && (health.overall === "warn" || critical)
+            name: "System health, " + (health && health.headline ? health.headline : "needs attention")
+            tooltipText: health && health.headline ? health.headline : ""
+            anchors.verticalCenter: parent.verticalCenter
+            onClicked: button => { if (button === Qt.LeftButton) root.navigate("settings", "health") }
+            Image {
+                readonly property string tone: healthItem.critical ? Shell.NovaColors.danger : Shell.NovaColors.warning
+                width: Shell.NovaScale.px(20); height: width
+                sourceSize: Qt.size(width * 2, height * 2)
+                source: "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z" fill="' + tone + '"/><path d="M5.5 12.5h3l1.5-2.5 2.5 4.5 1.5-2h4.5" fill="none" stroke="' + Shell.NovaColors.background + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
             }
         }
         // L6: only when there is no connection

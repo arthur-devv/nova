@@ -198,7 +198,7 @@ Premium.Panel {
             }
             Loader {
                 id:page;Layout.fillWidth:true;Layout.fillHeight:true
-                sourceComponent:root.activeMode==="character"?characterPage:root.activeMode==="reading"?readingPage:root.activeMode==="layouts"?layoutsPage:root.activeMode==="displays"||root.activeMode==="monitors"?displayPage:root.activeMode==="appearance"?appearancePage:["displays","calendar","power","recovery"].includes(root.activeMode)?desktopPage:root.activeMode==="sound"?soundPage:["network","bluetooth"].includes(root.activeMode)?connectionPage:root.activeMode==="notifications"?notificationPage:root.activeMode==="about"?aboutPage:root.activeMode==="overview"?overviewPage:["keyboard","startup","general","monitors"].includes(root.activeMode)?editorPage:["versions","profiles"].includes(root.activeMode)?auroraPage:toolsPage
+                sourceComponent:root.activeMode==="character"?characterPage:root.activeMode==="reading"?readingPage:root.activeMode==="layouts"?layoutsPage:root.activeMode==="displays"||root.activeMode==="monitors"?displayPage:root.activeMode==="appearance"?appearancePage:["displays","calendar","power","recovery"].includes(root.activeMode)?desktopPage:["health","updates"].includes(root.activeMode)?healthPage:root.activeMode==="sound"?soundPage:["network","bluetooth"].includes(root.activeMode)?connectionPage:root.activeMode==="notifications"?notificationPage:root.activeMode==="about"?aboutPage:root.activeMode==="overview"?overviewPage:["keyboard","startup","general","monitors"].includes(root.activeMode)?editorPage:["versions","profiles"].includes(root.activeMode)?auroraPage:toolsPage
             }
         }
     }
@@ -209,6 +209,7 @@ Premium.Panel {
     Component {id:editorPage;Editors.SettingsPopup {embedded:true;currentTab:root.activeMode==="keyboard" ? 2 : root.activeMode==="startup" ? 4 : root.activeMode==="monitors" ? 3 : 0}}
     Component {id:auroraPage;Premium.AuroraPage {embedded:true;activeMode:root.activeMode}}
     Component {id:desktopPage;Premium.DesktopSettings {embedded:true;activeMode:root.activeMode}}
+    Component {id:healthPage;Premium.HealthPage {embedded:true;activeMode:root.activeMode}}
     Component {id:soundPage;Audio.VolumePopup {embedded:true}}
     Component {id:connectionPage;Premium.NetworkPopup {embedded:true;activeMode:root.activeMode==="bluetooth" ? "bt" : root.networkMode;initialMode:activeMode}}
     Component {id:appearancePage;Premium.AppearancePreferences {embedded:true}}

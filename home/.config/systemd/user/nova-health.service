@@ -1,0 +1,9 @@
+[Unit]
+Description=Nova health check (disk space, drives, services, updates)
+Documentation=file://@HOME@/.local/bin/nova-health
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/nova-health notify
+Nice=15
+IOSchedulingClass=idle

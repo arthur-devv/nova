@@ -24,6 +24,7 @@ TestCase {
         property var keyboard: ({ layouts: ["us", "de"], short: "US", layout: "English (US)" })
         property var audio: ({ available: true, volume: 42, muted: false })
         property var power: ({ available: true, combinedPercent: 82, batteries: [{ id: "b", percent: 82, state: "discharging", minutesRemaining: 135 }] })
+        property var health: null
         property var mutes: []
         function setMute(t, v) { mutes.push(t + "|" + v); return true }
     }
@@ -252,6 +253,24 @@ TestCase {
         compare(item("agendaTime").text, "2:32 PM")
         verify(bar.clockTimer.running)
         compare(bar.clockTimer.repeat, false)
+    }
+    function test_health_item() {
+        // CR-110: hidden unless the last health check found a warning
+        compare(item("healthItem").visible, false)
+        statusStub.health = { available: true, overall: "ok", count: 0, headline: "" }
+        compare(item("healthItem").visible, false)
+        statusStub.health = { available: true, overall: "info", count: 0, headline: "" }
+        compare(item("healthItem").visible, false)
+        statusStub.health = { available: true, overall: "warn", count: 1, headline: "Your main drive is 91% full" }
+        compare(item("healthItem").visible, true)
+        compare(item("healthItem").critical, false)
+        verify(item("healthItem").Accessible.name.indexOf("91% full") > 0)
+        clickItem("healthItem")
+        compare(last(), "toggle|settings|health")
+        statusStub.health = { available: true, overall: "critical", count: 1, headline: "Drive problem" }
+        compare(item("healthItem").critical, true)
+        statusStub.health = null
+        compare(item("healthItem").visible, false)
     }
     function test_AT12_AT17_accessibility_and_focus() {
         statusStub.network = { available: true, state: "disconnected" }

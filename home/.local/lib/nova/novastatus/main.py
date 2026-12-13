@@ -13,9 +13,10 @@ from .network import NetworkSource
 from .bluetooth import BluetoothSource
 from .keyboard import KeyboardSource
 from .audio import AudioSource
+from .health import HealthSource
 from .util import Runner, no_exec_from_env, root_from_env
 
-USAGE = ("usage: nova-status run | get [power|profile|system|network|bluetooth|keyboard|audio]"
+USAGE = ("usage: nova-status run | get [power|profile|system|network|bluetooth|keyboard|audio|health]"
          " | set-profile <name>\n"
          "       nova-status volume [sink|source] (set N|up N|down N)"
          " | mute [sink|source] (on|off|toggle)\n"
@@ -31,7 +32,7 @@ def status_dir() -> Path:
 def build_sources(root: Path, runner: Runner):
     return [PowerSource(root, runner), ProfileSource(root, runner), SystemSource(root),
             NetworkSource(runner), BluetoothSource(runner), KeyboardSource(runner),
-            AudioSource(runner)]
+            AudioSource(runner), HealthSource()]
 
 
 def cmd_run() -> int:

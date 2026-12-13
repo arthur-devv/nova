@@ -9,7 +9,7 @@ Quickshell: a bottom bar, control centre, launcher, notification centre, lock
 screen, settings app and Guide, with matching theming for GTK, Qt, kitty and
 the file manager.
 
-**[Nova 1.6.0](https://github.com/arthur-devv/nova/releases/tag/v1.6.0)** is the latest stable release.
+**[Nova 1.7.0](https://github.com/arthur-devv/nova/releases/tag/v1.7.0)** is the latest stable release.
 Try it in a test account first and review the [hardware limitations](#hardware-limitations).
 
 ![Nova desktop with the bottom bar](docs/screenshots/desktop.png)
@@ -31,7 +31,7 @@ git clone https://github.com/arthur-devv/nova.git && cd nova
 ./install.sh                     # dry run: shows what would change
 ./install.sh --apply --live      # install into your home (backs up what it replaces)
 systemctl --user daemon-reload
-systemctl --user enable --now nova-status.service nova-settings-watch.service nova-character.service
+systemctl --user enable --now nova-status.service nova-settings-watch.service nova-character.service nova-health.timer
 ```
 
 Then log out and choose Hyprland. The installer never installs packages,
@@ -64,6 +64,16 @@ Personal, Work and Study calendars work offline. Select a local event to edit
 or delete it. Changes to a repeating event apply to the entire series.
 Local events stay on this computer. Google Calendar and iCalendar files are
 [optional](docs/installation.md#calendar).
+
+## Health and updates
+
+Settings → **System health** shows how full your disks are, what you can
+safely free (old package files, caches, logs, unused packages), drive health
+and any background service that stopped. Settings → **Software updates**
+lists and installs system, AUR and Flatpak updates. A heart appears on the
+bar only when something needs attention. `nova-health check` prints the same
+report in a terminal; `nova-health.timer` checks hourly and notifies you about
+new problems.
 
 ## How Nova is configured
 

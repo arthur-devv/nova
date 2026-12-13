@@ -62,7 +62,7 @@ MATUGEN = {
 DISPLAYS_STUB = {"main": "", "secondary": ""}
 SERVICES = {
     "core": ["nova-status.service", "nova-settings-watch.service", "nova-character.service",
-             "maintain.timer (optional weekly housekeeping)"],
+             "nova-health.timer", "maintain.timer (optional weekly housekeeping)"],
     "files": ["files-recents.path", "files-sidebar.timer"],
 }
 

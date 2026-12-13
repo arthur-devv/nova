@@ -16,6 +16,7 @@ Singleton {
     property var bluetooth: null
     property var keyboard: null
     property var audio: null
+    property var health: null
     // True while the control socket is connected to the service.
     readonly property bool connected: socket.connected
 
@@ -98,7 +99,7 @@ Singleton {
             return false;
         }
         const s = doc.sources;
-        const names = ["power", "profile", "system", "network", "bluetooth", "keyboard", "audio"];
+        const names = ["power", "profile", "system", "network", "bluetooth", "keyboard", "audio", "health"];
         for (const name of names) {
             const value = s[name] === undefined ? null : s[name];
             if (JSON.stringify(value) !== JSON.stringify(root[name]))

@@ -89,7 +89,7 @@ class StaticChecks(unittest.TestCase):
     def test_every_click_uses_toggle_only(self):
         text = source("BarContent.qml")
         self.assertEqual(len(re.findall(r"navigation\.navigate\(", text)), 1)
-        self.assertIn('navigation.navigate("toggle", widget, "")', text)
+        self.assertIn('navigation.navigate("toggle", widget, argument || "")', text)
 
 
 if __name__ == "__main__":

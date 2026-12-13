@@ -439,8 +439,8 @@ class TestLifecycle(TempCase):
         proc = start_process(self)
         wait_ready(self, proc)
         everything = json.loads(run_cli(self, "get").stdout)
-        self.assertEqual(set(everything["sources"]),  # CR-009 adds four sources
-                         {"power", "profile", "system", "network", "bluetooth", "keyboard", "audio"})
+        self.assertEqual(set(everything["sources"]),  # CR-009 adds four sources, CR-110 health
+                         {"power", "profile", "system", "network", "bluetooth", "keyboard", "audio", "health"})
         power = run_cli(self, "get", "power")
         self.assertEqual(power.returncode, 0)
         self.assertEqual(json.loads(power.stdout)["batteries"][0]["id"], "BAT0")

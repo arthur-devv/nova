@@ -1,0 +1,51 @@
+# Maintainer feature after 1.6.0 (not a clean-room replacement).
+id: CR-110
+component: system health centre and software updates
+licence: MIT
+status: implemented
+spec:
+  source: Maintainer request ("health centre", then "software updates")
+implementation:
+  notes: >
+    nova-health (novahealth.py) checks disk space, reclaimable space (package
+    cache, app caches, logs, Trash, unused packages), failed system and user
+    services, a pending restart after a kernel update, drive health from
+    udisks2 over D-Bus (no root) and pending updates (checkupdates, yay -Qua,
+    flatpak; cached for three hours). It writes a report to the Nova state
+    folder; nova-status reads that small file for the bar, which shows an
+    icon only for a warning. Fixes run through "nova-health act"; the ones
+    that need root use pkexec with fixed absolute paths and validated
+    arguments. "nova-health update --log" runs pacman -Syu through pkexec,
+    then Flatpak; the Settings page starts it detached (so closing the page
+    cannot stop pacman halfway), follows its log through "update-state", and a
+    file lock allows one update at a time. AUR updates open
+    in a terminal. nova-health.timer runs "nova-health notify" hourly, which
+    sends a notification only for new or worse problems.
+verification:
+  checks: scripts/ci.sh
+files:
+  - home/.local/lib/nova/novahealth.py
+  - home/.local/bin/nova-health
+  - home/.local/lib/nova/novastatus/health.py
+  - home/.local/lib/nova/novastatus/main.py
+  - home/.config/systemd/user/nova-health.service
+  - home/.config/systemd/user/nova-health.timer
+  - home/.config/hypr/scripts/quickshell/premium/HealthPage.qml
+  - home/.config/hypr/scripts/quickshell/NovaStatus.qml
+  - home/.config/hypr/scripts/quickshell/AuroraCatalog.js
+  - home/.config/hypr/scripts/quickshell/settings/SettingsHome.qml
+  - home/.config/hypr/scripts/quickshell/bar/BarContent.qml
+  - home/.config/hypr/scripts/quickshell/icons/health.svg
+  - home/.config/hypr/scripts/quickshell/icons/health-accent.svg
+  - home/.config/hypr/scripts/quickshell/icons/health-active.svg
+  - home/.config/hypr/scripts/quickshell/icons/updates.svg
+  - home/.config/hypr/scripts/quickshell/icons/updates-accent.svg
+  - home/.config/hypr/scripts/quickshell/icons/updates-active.svg
+  - scripts/nova_install.py
+  - README.md
+  - docs/installation.md
+  - tests/nova-health/test_health.py
+  - tests/nova-status/test_service.py
+  - tests/bar/tst_BarContent.qml
+  - tests/bar/stubs/NovaColors.qml
+  - tests/bar/test_bar_static.py

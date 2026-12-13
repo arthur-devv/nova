@@ -14,4 +14,5 @@ QtObject {
     readonly property string accent: _full.roles.accent
     readonly property string warning: _full.roles.warning
     readonly property string danger: _full.roles.danger
+    readonly property string background: _full.roles.background
 }
