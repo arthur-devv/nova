@@ -1,5 +1,15 @@
 # Nova release notes
 
+## 1.6.0 — centred floating windows and account pictures
+
+- Making a window float (Super+Shift+Space by default) now shrinks it to 60% by
+  65% of the screen and centres it; the same keys put it back. A binding can
+  set its own size with an argument such as `50 50`, or use `plain` for the
+  old toggle.
+- The lock screen shows your account picture (`~/.face`) in the circle above
+  your name, and the login screen shows the picture of the chosen account.
+  Without one, your initial is shown as before.
+
 ## 1.5.1 — summary order
 
 - The terminal summary lists Disk above Memory.

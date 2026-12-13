@@ -186,6 +186,35 @@ def _direction(arg):
     return lua_string(DIRECTIONS[arg])
 
 
+FLOAT_SIZE = (60, 65)  # default floating size, percent of the monitor
+
+
+def _float_centred(arg):
+    """togglefloating: a tiled window floats at a set share of its monitor,
+    centred; a floating window goes back into the layout. The argument is
+    "WIDTH HEIGHT" in percent, or "plain" for Hyprland's own toggle."""
+    if arg == "plain":
+        return 'hl.dsp.window.float({ action = "toggle" })'
+    w, h = FLOAT_SIZE
+    if arg:
+        parts = arg.split()
+        if len(parts) != 2 or not all(p.isdigit() and 10 <= int(p) <= 100 for p in parts):
+            raise _Skip('argument is not "WIDTH HEIGHT" in percent (10-100) or "plain"')
+        w, h = int(parts[0]), int(parts[1])
+    # The window is named by address: focus follows the mouse, so the focused
+    # window can change as soon as this one leaves the layout.
+    return ("function() local w = hl.get_active_window(); if not w then return end; "
+            'local t = "address:" .. w.address; '
+            'if w.floating then hl.dispatch(hl.dsp.window.float({ action = "disable", window = t })); return end; '
+            "local m = w.monitor; local s = (m and m.scale) or 1; "
+            "local mw, mh = ((m and m.width) or 1920) / s, ((m and m.height) or 1080) / s; "
+            "if m and m.transform and m.transform % 2 == 1 then mw, mh = mh, mw end; "
+            'hl.dispatch(hl.dsp.window.float({ action = "enable", window = t })); '
+            f"hl.dispatch(hl.dsp.window.resize({{ x = math.floor(mw * {w / 100}), y = math.floor(mh * {h / 100}), relative = false, window = t }})); "
+            "hl.dispatch(hl.dsp.window.center({ window = t })); "
+            "hl.dispatch(hl.dsp.focus({ window = t })) end")
+
+
 def _dispatcher(action, arg, flags, notes):
     """Return the Lua dispatcher expression; notes collects non-fatal remarks."""
     mouse = "mouse" in flags
@@ -193,7 +222,6 @@ def _dispatcher(action, arg, flags, notes):
         raise _Skip("the mouse flag does not fit this action")
     fixed = {
         "killactive": "hl.dsp.window.close()",
-        "togglefloating": 'hl.dsp.window.float({ action = "toggle" })',
         "fullscreen": "hl.dsp.window.fullscreen()",
         "pseudo": "hl.dsp.window.pseudo()",
         "pin": "hl.dsp.window.pin()",
@@ -203,6 +231,8 @@ def _dispatcher(action, arg, flags, notes):
         if arg:
             notes.append("argument ignored: this action takes none")
         return fixed[action]
+    if action == "togglefloating":
+        return _float_centred(arg)
     if action == "exec":
         if not arg:
             raise _Skip("a command is required")

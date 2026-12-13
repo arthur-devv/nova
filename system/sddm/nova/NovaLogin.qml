@@ -86,6 +86,7 @@ Item {
         delegate: Item {
             required property string name
             required property string realName
+            required property string icon
             visible: false
             width: 0
             height: 0
@@ -114,7 +115,11 @@ Item {
             var it = userRepeater.itemAt(i)
             if (!it) continue
             var rn = String(it.realName || "").split(",")[0].trim()
-            r.push({ name: String(it.name), label: rn !== "" ? rn : String(it.name) })
+            // SDDM hands out its generic silhouette when an account has no picture;
+            // the initial looks better than that.
+            var ic = String(it.icon || "")
+            if (ic.indexOf("/sddm/faces/") >= 0 || ic.charAt(0) !== "/") ic = ""
+            r.push({ name: String(it.name), label: rn !== "" ? rn : String(it.name), icon: ic })
         }
         users = r
     }
@@ -226,6 +231,8 @@ Item {
                   : (userIndex >= 0 && userIndex < users.length ? users[userIndex].label : "")
         return label !== "" ? label.charAt(0).toUpperCase() : ""
     }
+    readonly property string faceIcon:
+        !manualSelected && userIndex >= 0 && userIndex < users.length ? users[userIndex].icon : ""
     function tint(c, a) { return Qt.rgba(c.r, c.g, c.b, a) }
 
     Rectangle {
@@ -327,7 +334,7 @@ Item {
         Rectangle {
             objectName: "avatar"
             anchors.horizontalCenter: parent.horizontalCenter
-            visible: root.initial !== ""
+            visible: root.initial !== "" || faceImage.status === Image.Ready
             width: root.px(64); height: width; radius: width / 2
             gradient: Gradient {
                 GradientStop { position: 0; color: Qt.lighter(root.colorAccent, 1.12) }
@@ -337,11 +344,38 @@ Item {
             border.color: Qt.rgba(1, 1, 1, 0.14)
             Text {
                 anchors.centerIn: parent
+                visible: faceImage.status !== Image.Ready
                 text: root.initial
                 color: root.colorBackdrop
                 font.family: root.typeface
                 font.pixelSize: root.px(28)
                 font.weight: Font.DemiBold
+            }
+            Image {
+                id: faceImage
+                objectName: "face"
+                anchors.fill: parent
+                anchors.margins: 2
+                source: root.faceIcon !== "" ? "file://" + root.faceIcon : ""
+                sourceSize: Qt.size(root.px(128), root.px(128))
+                fillMode: Image.PreserveAspectCrop
+                asynchronous: true
+                visible: false
+                layer.enabled: status === Image.Ready
+            }
+            Item {
+                id: faceMask
+                anchors.fill: faceImage
+                visible: false
+                layer.enabled: true
+                Rectangle { anchors.fill: parent; radius: width / 2 }
+            }
+            MultiEffect {
+                anchors.fill: faceImage
+                source: faceImage
+                visible: faceImage.status === Image.Ready
+                maskEnabled: true
+                maskSource: faceMask
             }
         }
         Text {

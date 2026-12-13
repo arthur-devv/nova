@@ -14,6 +14,10 @@ Item {
     property bool capsLock: false           // fed by the shell when detectable
     property date now: clock.date
     property string wallpaperPointer: _cacheDir() + "/nova/theme/wallpaper"
+    // Account picture: ~/.face, else ~/.face.icon; the initial is shown without one.
+    property var facePaths: [String(Quickshell.env("HOME")) + "/.face", String(Quickshell.env("HOME")) + "/.face.icon"]
+    property int _faceIndex: 0
+    readonly property bool hasFace: face.status === Image.Ready
 
     readonly property string wallpaperPath: Logic.wallpaperPath(pointerFile.text())
     readonly property bool hasWallpaper: wallpaper.status === Image.Ready
@@ -150,7 +154,7 @@ Item {
                 Rectangle {
                     objectName: "avatar"
                     anchors.horizontalCenter: parent.horizontalCenter
-                    visible: root.initial !== ""
+                    visible: root.initial !== "" || root.hasFace
                     width: NovaScale.px(64); height: width; radius: width / 2
                     gradient: Gradient {
                         GradientStop { position: 0; color: NovaColors.mix(NovaColors.accent, "#ffffff", 0.18) }
@@ -160,11 +164,40 @@ Item {
                     border.color: NovaColors.alpha(NovaColors.textPrimary, 0.14)
                     Text {
                         anchors.centerIn: parent
+                        visible: !root.hasFace
                         text: root.initial
                         color: NovaColors.textOnAccent
                         font.family: root.fontFamily
                         font.pixelSize: NovaScale.px(28)
                         font.weight: Font.DemiBold
+                    }
+                    Image {
+                        id: face
+                        objectName: "face"
+                        anchors.fill: parent
+                        anchors.margins: 2
+                        source: root._faceIndex < root.facePaths.length ? "file://" + root.facePaths[root._faceIndex] : ""
+                        sourceSize: Qt.size(NovaScale.px(128), NovaScale.px(128))
+                        fillMode: Image.PreserveAspectCrop
+                        asynchronous: true
+                        cache: false
+                        visible: false
+                        layer.enabled: status === Image.Ready
+                        onStatusChanged: if (status === Image.Error) root._faceIndex++
+                    }
+                    Item {
+                        id: faceMask
+                        anchors.fill: face
+                        visible: false
+                        layer.enabled: true
+                        Rectangle { anchors.fill: parent; radius: width / 2 }
+                    }
+                    MultiEffect {
+                        anchors.fill: face
+                        source: face
+                        visible: root.hasFace
+                        maskEnabled: true
+                        maskSource: faceMask
                     }
                 }
                 Text {

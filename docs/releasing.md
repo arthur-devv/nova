@@ -67,6 +67,11 @@ release. Every new or changed file needs a provenance record
    Nothing is pushed if the tree is dirty, `main` has diverged from GitHub or a
    check fails.
 
+   When `scripts/ci.sh` has already passed for exactly these files (it records
+   a hash in `.git/nova-ci-passed`), publish does not run it a second time. Set
+   `NOVA_RECHECK=1` to run it anyway. The quickest order is therefore: prepare,
+   run `scripts/ci.sh`, commit, publish.
+
 ## After a release
 
 People update by pulling the repository and running the installer again (see

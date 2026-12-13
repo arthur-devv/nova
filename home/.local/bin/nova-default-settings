@@ -63,7 +63,7 @@ def describe(entry):
     if action == "killactive":
         return "Close the window"
     if action == "togglefloating":
-        return "Toggle floating"
+        return "Float the window in the middle, or put it back"
     if action == "fullscreen":
         return "Toggle fullscreen"
     if action == "pin":

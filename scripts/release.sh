@@ -73,12 +73,17 @@ publish() {
   git rev-parse -q --verify "refs/tags/v$v" >/dev/null && die "tag v$v already exists"
   git fetch -q "$REMOTE" main
   git merge-base --is-ancestor "$REMOTE/main" HEAD || die "main has diverged from $REMOTE/main"
-  log=$(mktemp); trap 'rm -f "$log"' EXIT
-  if ! scripts/ci.sh >"$log" 2>&1; then
-    grep -E '^(FAIL|      )' "$log" >&2 || tail -n 20 "$log" >&2
-    die "checks failed; nothing was published"
+  passed="$(git rev-parse --absolute-git-dir)/nova-ci-passed"
+  if [ -z "${NOVA_RECHECK:-}" ] && [ -f "$passed" ] && [ "$(cat "$passed")" = "$(scripts/tree-hash.sh)" ]; then
+    echo "release: scripts/ci.sh already passed for these exact files (NOVA_RECHECK=1 runs it again)"
+  else
+    log=$(mktemp); trap 'rm -f "$log"' EXIT
+    if ! scripts/ci.sh >"$log" 2>&1; then
+      grep -E '^(FAIL|      )' "$log" >&2 || tail -n 20 "$log" >&2
+      die "checks failed; nothing was published"
+    fi
+    tail -n 1 "$log"
   fi
-  tail -n 1 "$log"
   title="Nova $(heading "$v" | sed 's/^## //')"
   if is_pre "$v"; then flags+=(--prerelease); else flags+=(--latest); fi
   git tag -a "v$v" -m "$title"

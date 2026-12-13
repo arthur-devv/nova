@@ -106,6 +106,8 @@ Item {
             var card = child(a.item, "loginCard")
             verify(card.mapToItem(a.item, 0, 0).y > child(a.item, "dateText").mapToItem(a.item, 0, 0).y)
             compare(child(a.item, "avatar").visible, true)
+            // no picture: the initial stays; SDDM's generic silhouette is ignored
+            compare(child(a.item, "face").source.toString(), "")
             verify(child(a.item, "sessionCombo").y > content.y + content.height)
             pw.text = "clear me"
             keyClick(Qt.Key_Escape)

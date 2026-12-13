@@ -1,0 +1,32 @@
+# Maintainer change after 1.5.1 (not a clean-room replacement).
+id: CR-109
+component: centred floating windows, account pictures, faster releases
+licence: MIT
+status: implemented
+spec:
+  source: Maintainer request (follow-up list after 1.5.1)
+implementation:
+  notes: >
+    The togglefloating binding compiles to a Lua function: a tiled window
+    floats at 60 x 65 percent of its monitor (or "WIDTH HEIGHT" from the
+    argument), centred and focused; a floating window goes back into the
+    layout; "plain" keeps Hyprland's own toggle. The window is named by
+    address because focus follows the mouse. The lock screen shows ~/.face or
+    ~/.face.icon in the avatar circle, the login screen the account picture
+    SDDM provides (not its generic silhouette). scripts/ci.sh records a hash of
+    the files it passed; release.sh publish skips a second run for the same
+    files (NOVA_RECHECK=1 forces it).
+verification:
+  checks: scripts/ci.sh
+files:
+  - home/.local/lib/nova/novacompile.py
+  - home/.local/bin/nova-default-settings
+  - home/.local/share/nova/keybindings.md
+  - tests/nova-compile/test_compile.py
+  - home/.config/hypr/scripts/quickshell/lock/LockSurface.qml
+  - system/sddm/nova/NovaLogin.qml
+  - tests/sddm-theme/tst_login.qml
+  - scripts/tree-hash.sh
+  - scripts/ci.sh
+  - scripts/release.sh
+  - docs/releasing.md

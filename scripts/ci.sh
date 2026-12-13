@@ -136,4 +136,8 @@ e=$("${CLEAN[@]}" ./install.sh --target "$TMP/target" --modules all --apply 2>&1
   && ok "installer into temporary home (idempotent)" || bad "installer into temporary home" "$e"$'\n'"${e2:-}"
 
 printf '\nci: %d passed, %d failed, %d skipped or pending\n' "$pass" "$fail" "$skip"
+# Remember which files passed, so release.sh publish need not run this again.
+if [ "$fail" -eq 0 ] && gd=$(git -C "$(dirname "$0")/.." rev-parse --absolute-git-dir 2>/dev/null); then
+  "$(dirname "$0")/tree-hash.sh" > "$gd/nova-ci-passed" 2>/dev/null || rm -f "$gd/nova-ci-passed"
+fi
 [ "$fail" -eq 0 ]

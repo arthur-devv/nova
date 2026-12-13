@@ -169,11 +169,48 @@ class TestCompile(Env):
             rules = [c["args"][0] for c in self.run_stub(text) if c["name"] == "workspace_rule"]
             self.assertEqual(rules, [{"workspace": str(i), "persistent": True} for i in range(1, n + 1)])
 
+    def float_calls(self, argument, floating, width=2560, height=1440, scale=1, transform=0):
+        """Run the compiled togglefloating function against a fake window."""
+        _, diags, text = self.binds([bind("togglefloating", argument)])
+        self.assertEqual(diags, [])
+        fn = text.split('hl.bind("SUPER + a", ', 1)[1].rsplit(")", 1)[0]
+        harness = Path(self.tmp) / "float.lua"
+        harness.write_text(f"""
+local calls = {{}}
+local function d(name) return function(a) return {{ name = name, a = a }} end end
+hl = {{ dsp = {{ focus = d("focus"), window = {{ float = d("float"), resize = d("resize"), center = d("center") }} }},
+  dispatch = function(x) calls[#calls + 1] = x end,
+  get_active_window = function() return {{ address = "0xab", floating = {str(floating).lower()},
+    monitor = {{ width = {width}, height = {height}, scale = {scale}, transform = {transform} }} }} end }}
+local f = {fn}
+f()
+for _, c in ipairs(calls) do
+  local a = c.a or {{}}
+  print(c.name, a.action or "-", a.x or "-", a.y or "-", a.window or "-")
+end
+""")
+        r = subprocess.run([LUA, str(harness)], capture_output=True, text=True, timeout=10)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return [l.split("\t") for l in r.stdout.strip().splitlines()]
+
+    @NEEDS_LUA
+    def test_float_centred(self):
+        self.assertEqual(self.float_calls("", False), [
+            ["float", "enable", "-", "-", "address:0xab"],
+            ["resize", "-", "1536", "936", "address:0xab"],
+            ["center", "-", "-", "-", "address:0xab"],
+            ["focus", "-", "-", "-", "address:0xab"]])
+        self.assertEqual(self.float_calls("", True), [["float", "disable", "-", "-", "address:0xab"]])
+        self.assertEqual(self.float_calls("50 50", False, scale=2)[1][2:4], ["640", "360"])
+        self.assertEqual(self.float_calls("", False, transform=1)[1][2:4], ["864", "1664"])
+        _, diags, _ = self.binds([bind("togglefloating", "huge")])
+        self.assertEqual(len(diags), 1)
+
     def test_AT06_actions_flags_modifiers(self):
         cases = [
             (bind("exec", "  kitty -e x  "), {"dsp": "exec_cmd", "args": ["kitty -e x"]}),
             (bind("killactive"), {"dsp": "window.close", "args": []}),
-            (bind("togglefloating"), {"dsp": "window.float", "args": [{"action": "toggle"}]}),
+            (bind("togglefloating", "plain"), {"dsp": "window.float", "args": [{"action": "toggle"}]}),
             (bind("fullscreen"), {"dsp": "window.fullscreen", "args": []}),
             (bind("pseudo"), {"dsp": "window.pseudo", "args": []}),
             (bind("pin"), {"dsp": "window.pin", "args": []}),
