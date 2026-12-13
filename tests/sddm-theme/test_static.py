@@ -59,7 +59,7 @@ class Metadata(unittest.TestCase):
         self.assertTrue(m["Description"].strip())
         g = theme_conf()
         for k, v in {"background": "charcoal.png", "clock24": "true", "allowManualUser": "false",
-                     "animations": "true", "typeface": "Noto Sans"}.items():
+                     "animations": "true", "typeface": "Inter"}.items():
             self.assertEqual(g[k], v, k)
         with open(os.path.join(THEME, g["background"]), "rb") as image, open(
                 os.path.join(REPO, "assets/wallpapers/nova-charcoal-plain-3840x2160.png"), "rb") as original:

@@ -27,7 +27,7 @@ Button {
         elide: Text.ElideRight
     }
     background: Rectangle {
-        radius: Math.round(10 * control.u)
+        radius: height / 2
         color: control.fill
         border.width: control.activeFocus ? Math.max(2, Math.round(2 * control.u)) : 1
         border.color: control.activeFocus ? control.ring : Qt.rgba(1, 1, 1, 0.12)

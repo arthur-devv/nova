@@ -1,5 +1,13 @@
 # Nova release notes
 
+## 1.3.0 — new lock and login screens
+
+- The lock screen and the login screen have a new look: a large clock and the
+  date, then a frosted card with your initial, your name and a rounded password
+  field with an unlock button. The wallpaper fades into a soft wash of colour.
+- Both screens fade in gently; Reduced Motion turns this off on the lock screen.
+- The login screen now uses Inter, like the rest of Nova.
+
 ## 1.2.0 — quieter bar
 
 - Hovering over items in the bar no longer pops up a label. Screen readers

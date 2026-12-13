@@ -220,7 +220,14 @@ Item {
         NumberAnimation { target: root; property: "shakeX"; to: 0; duration: 50 }
     }
 
-    // ---- visuals
+    // ---- visuals (same design as the Nova lock screen, LockSurface.qml)
+    readonly property string initial: {
+        var label = manualSelected ? manualField.text.trim()
+                  : (userIndex >= 0 && userIndex < users.length ? users[userIndex].label : "")
+        return label !== "" ? label.charAt(0).toUpperCase() : ""
+    }
+    function tint(c, a) { return Qt.rgba(c.r, c.g, c.b, a) }
+
     Rectangle {
         anchors.fill: parent
         color: root.colorBase
@@ -244,20 +251,38 @@ Item {
         blurEnabled: true
         blur: 1
         blurMax: 64
+        // Extra spread turns the picture (and the logo in the middle of Nova's
+        // wallpapers) into a smooth wash of colour.
+        blurMultiplier: 4
+        saturation: 0.15
     }
+    // Shade: darker at the top and bottom, lighter in the middle.
     Rectangle {
         anchors.fill: parent
         visible: bgImage.status === Image.Ready
-        color: "#9916181e"
-        opacity: 0.55
+        gradient: Gradient {
+            GradientStop { position: 0.0; color: root.tint(root.colorBackdrop, 0.72) }
+            GradientStop { position: 0.45; color: root.tint(root.colorBackdrop, 0.35) }
+            GradientStop { position: 1.0; color: root.tint(root.colorBackdrop, 0.85) }
+        }
     }
 
-    // Match LockSurface at Nova's default scale, independent of monitor height.
+    Item {
+        id: stage
+        anchors.fill: parent
+        opacity: root.animationsOn ? 0 : 1
+        transform: Translate { id: rise; y: root.animationsOn ? root.px(16) : 0 }
+        Component.onCompleted: if (root.animationsOn) entrance.start()
+        ParallelAnimation {
+            id: entrance
+            NumberAnimation { target: stage; property: "opacity"; to: 1; duration: 420; easing.type: Easing.OutCubic }
+            NumberAnimation { target: rise; property: "y"; to: 0; duration: 420; easing.type: Easing.OutCubic }
+        }
+
     Column {
         objectName: "lockContent"
         anchors.centerIn: parent
-        width: root.px(320)
-        spacing: root.px(16)
+        spacing: root.px(4)
         Text {
             objectName: "clockText"
             anchors.horizontalCenter: parent.horizontalCenter
@@ -265,8 +290,10 @@ Item {
                                : Qt.formatTime(root.now, "h:mm AP")
             color: root.colorText
             font.family: root.typeface
-            font.pixelSize: root.px(66)
+            font.pixelSize: root.px(112)
             font.weight: Font.Light
+            font.letterSpacing: -root.px(3)
+            font.features: { "tnum": 1 }
         }
         Text {
             objectName: "dateText"
@@ -274,9 +301,49 @@ Item {
             text: Qt.formatDate(root.now, Qt.locale().dateFormat(Locale.LongFormat))
             color: root.colorMuted
             font.family: root.typeface
-            font.pixelSize: root.px(17)
+            font.pixelSize: root.px(19)
+            font.weight: Font.Medium
         }
-        Item { width: 1; height: root.px(24) }
+        Item { width: 1; height: root.px(40) }
+
+        // Frosted card with the person and the password field.
+        Rectangle {
+            id: card
+            objectName: "loginCard"
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: root.px(380)
+            height: cardColumn.implicitHeight + 2 * root.px(28)
+            radius: root.px(28)
+            color: root.tint(root.colorSurface, 0.72)
+            border.width: 1
+            border.color: Qt.rgba(1, 1, 1, 0.08)
+
+        Column {
+            id: cardColumn
+            anchors.centerIn: parent
+            width: parent.width - 2 * root.px(28)
+            spacing: root.px(14)
+
+        Rectangle {
+            objectName: "avatar"
+            anchors.horizontalCenter: parent.horizontalCenter
+            visible: root.initial !== ""
+            width: root.px(64); height: width; radius: width / 2
+            gradient: Gradient {
+                GradientStop { position: 0; color: Qt.lighter(root.colorAccent, 1.12) }
+                GradientStop { position: 1; color: Qt.darker(root.colorAccent, 1.45) }
+            }
+            border.width: 2
+            border.color: Qt.rgba(1, 1, 1, 0.14)
+            Text {
+                anchors.centerIn: parent
+                text: root.initial
+                color: root.colorBackdrop
+                font.family: root.typeface
+                font.pixelSize: root.px(28)
+                font.weight: Font.DemiBold
+            }
+        }
         Text {
             objectName: "userText"
             visible: root.userLabels.length <= 1
@@ -285,6 +352,7 @@ Item {
             color: root.colorText
             font.family: root.typeface
             font.pixelSize: root.px(22)
+            font.weight: Font.DemiBold
             horizontalAlignment: Text.AlignHCenter
             textFormat: Text.PlainText
             elide: Text.ElideRight
@@ -314,12 +382,12 @@ Item {
             placeholderTextColor: root.colorMuted
             font.family: root.typeface
             font.pixelSize: root.px(15)
-            implicitHeight: root.px(44)
-            leftPadding: root.px(12)
+            implicitHeight: root.px(48)
+            leftPadding: root.px(20)
             background: Rectangle {
-                radius: root.px(10)
-                color: root.colorBase
-                border.width: manualField.activeFocus ? Math.max(2, root.px(2)) : 1
+                radius: height / 2
+                color: root.tint(root.colorBackdrop, 0.85)
+                border.width: manualField.activeFocus ? 2 : 1
                 border.color: manualField.activeFocus ? root.colorAccent : Qt.rgba(1, 1, 1, 0.12)
             }
             KeyNavigation.tab: passwordField
@@ -327,58 +395,81 @@ Item {
         }
         Rectangle {
             width: parent.width
-            height: root.px(44)
-            radius: root.px(10)
-            color: root.colorBackdrop
-            border.width: 1
-            border.color: passwordField.activeFocus ? root.colorAccent : "#454b59"
+            height: root.px(48)
+            radius: height / 2
+            color: root.tint(root.colorBackdrop, 0.85)
+            border.width: passwordField.activeFocus ? 2 : 1
+            border.color: root.message !== "" ? root.colorError
+                          : passwordField.activeFocus ? root.colorAccent : "#454b59"
             opacity: root.busy ? 0.6 : 1
             transform: Translate { x: root.shakeX }
 
+            Text {
+                anchors.left: parent.left
+                anchors.leftMargin: root.px(20)
+                anchors.verticalCenter: parent.verticalCenter
+                visible: passwordField.length === 0
+                text: root.busy ? "Signing in…" : "Enter password"
+                color: root.colorMuted
+                font.family: root.typeface
+                font.pixelSize: root.px(15)
+                objectName: "passwordPlaceholder"
+            }
             TextInput {
                 id: passwordField
                 objectName: "passwordField"
                 anchors.fill: parent
-                anchors.leftMargin: root.px(16)
-                anchors.rightMargin: loginButton.width
+                anchors.leftMargin: root.px(20)
+                anchors.rightMargin: loginButton.width + root.px(12)
                 verticalAlignment: TextInput.AlignVCenter
                 focus: true
                 clip: true
                 echoMode: TextInput.Password
-                passwordCharacter: "●"
+                passwordCharacter: "•"
                 enabled: !root.busy
                 color: root.colorText
                 font.family: root.typeface
                 font.pixelSize: root.px(15)
+                font.letterSpacing: root.px(3)
                 inputMethodHints: Qt.ImhSensitiveData | Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase
                 onAccepted: root.doLogin()
                 Keys.onEscapePressed: clear()
                 KeyNavigation.tab: loginButton
             }
+            // Log-in button: fills with the accent once something is typed.
             ToolButton {
                 id: loginButton
                 objectName: "loginButton"
                 anchors.right: parent.right
-                width: parent.height
-                height: parent.height
+                anchors.rightMargin: root.px(6)
+                anchors.verticalCenter: parent.verticalCenter
+                width: root.px(36)
+                height: width
                 enabled: !root.busy
-                opacity: passwordField.length || hovered || activeFocus ? 1 : 0
                 Accessible.name: "Log in"
                 contentItem: Text {
                     text: "→"
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
-                    font.pixelSize: root.px(20)
-                    color: loginButton.hovered || loginButton.activeFocus ? root.colorAccent : root.colorMuted
+                    font.family: root.typeface
+                    font.pixelSize: root.px(18)
+                    font.weight: Font.DemiBold
+                    color: passwordField.length ? root.colorBackdrop : root.colorMuted
                 }
-                background: Item {}
+                background: Rectangle {
+                    radius: width / 2
+                    color: passwordField.length ? root.colorAccent
+                         : loginButton.hovered ? Qt.rgba(1, 1, 1, 0.14) : Qt.rgba(1, 1, 1, 0.08)
+                    border.width: loginButton.activeFocus ? 2 : 0
+                    border.color: root.colorText
+                }
                 onClicked: root.doLogin()
                 KeyNavigation.tab: sessionCombo
             }
         }
         Item {
             width: parent.width
-            height: Math.max(caps.implicitHeight, error.implicitHeight)
+            height: caps.visible || error.visible ? Math.max(caps.implicitHeight, error.implicitHeight) : 0
             Text {
                 id: caps
                 objectName: "capsText"
@@ -388,6 +479,7 @@ Item {
                 color: root.colorMuted
                 font.family: root.typeface
                 font.pixelSize: root.px(13)
+                font.weight: Font.Medium
             }
             Text {
                 id: error
@@ -398,7 +490,10 @@ Item {
                 color: root.colorError
                 font.family: root.typeface
                 font.pixelSize: root.px(13)
+                font.weight: Font.Medium
             }
+        }
+        }
         }
     }
 
@@ -411,7 +506,7 @@ Item {
         width: Math.min(root.px(240), root.width - powerRow.width - root.px(72))
         visible: root.sessions.length > 1
         u: root.u
-        fill: root.colorBase
+        fill: root.tint(root.colorSurface, 0.72)
         fg: root.colorText
         ring: root.colorAccent
         fontName: root.typeface
@@ -429,12 +524,12 @@ Item {
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         anchors.margins: root.px(24)
-        spacing: root.px(12)
+        spacing: root.px(8)
 
         NovaButton {
             objectName: "suspendButton"
             visible: root.sddmApi ? root.sddmApi.canSuspend === true : false
-            u: root.u; fill: root.colorSurface; fg: root.colorText
+            u: root.u; fill: root.tint(root.colorSurface, 0.72); fg: root.colorText
             ring: root.colorAccent; fontName: root.typeface
             text: "Suspend"
             onClicked: root.powerPress("suspend")
@@ -442,7 +537,7 @@ Item {
         NovaButton {
             objectName: "rebootButton"
             visible: root.sddmApi ? root.sddmApi.canReboot === true : false
-            u: root.u; fill: root.colorSurface; fg: root.colorText
+            u: root.u; fill: root.armed === "reboot" ? root.tint(root.colorError, 0.28) : root.tint(root.colorSurface, 0.72); fg: root.colorText
             ring: root.colorAccent; fontName: root.typeface
             text: root.armed === "reboot" ? "Press again to restart" : "Restart"
             onClicked: root.powerPress("reboot")
@@ -450,10 +545,11 @@ Item {
         NovaButton {
             objectName: "powerOffButton"
             visible: root.sddmApi ? root.sddmApi.canPowerOff === true : false
-            u: root.u; fill: root.colorSurface; fg: root.colorText
+            u: root.u; fill: root.armed === "poweroff" ? root.tint(root.colorError, 0.28) : root.tint(root.colorSurface, 0.72); fg: root.colorText
             ring: root.colorAccent; fontName: root.typeface
             text: root.armed === "poweroff" ? "Press again to shut down" : "Shut down"
             onClicked: root.powerPress("poweroff")
         }
+    }
     }
 }

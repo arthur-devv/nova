@@ -16,7 +16,7 @@ ComboBox {
     opacity: enabled ? 1.0 : 0.6
 
     contentItem: Text {
-        leftPadding: Math.round(12 * control.u)
+        leftPadding: Math.round(20 * control.u)
         rightPadding: Math.round(36 * control.u)
         text: control.displayText
         font: control.font
@@ -25,14 +25,14 @@ ComboBox {
         elide: Text.ElideRight
     }
     indicator: Text {
-        x: control.width - width - Math.round(12 * control.u)
+        x: control.width - width - Math.round(18 * control.u)
         y: (control.height - height) / 2
         text: "▾"
         font: control.font
         color: control.fg
     }
     background: Rectangle {
-        radius: Math.round(10 * control.u)
+        radius: height / 2
         color: control.fill
         border.width: control.activeFocus ? Math.max(2, Math.round(2 * control.u)) : 1
         border.color: control.activeFocus ? control.ring : Qt.rgba(1, 1, 1, 0.12)
@@ -64,8 +64,8 @@ ComboBox {
             currentIndex: control.highlightedIndex
         }
         background: Rectangle {
-            radius: Math.round(10 * control.u)
-            color: control.fill
+            radius: Math.round(14 * control.u)
+            color: Qt.rgba(control.fill.r, control.fill.g, control.fill.b, 1)
             border.width: 1
             border.color: Qt.rgba(1, 1, 1, 0.12)
         }

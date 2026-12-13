@@ -1,0 +1,27 @@
+# Maintainer change after 1.2.0 (not a clean-room replacement).
+id: CR-106
+component: lock and login screen design refresh
+licence: MIT
+status: implemented
+spec:
+  source: Maintainer request to make the lock screen and the login screen look better
+implementation:
+  notes: >
+    LockSurface and the SDDM theme share a new layout: a large light clock and
+    the date, then a frosted card with an initial avatar, the name, a rounded
+    password field with a placeholder and an accent unlock button, and the
+    status line. The wallpaper blur spreads further so Nova's centred logo
+    becomes a soft glow, under a top-and-bottom gradient shade. Content fades in
+    unless Reduced Motion (lock) or animations=false (login) is set. Password
+    handling is unchanged. The login theme uses Inter, a core dependency.
+verification:
+  checks: scripts/ci.sh
+files:
+  - home/.config/hypr/scripts/quickshell/lock/LockSurface.qml
+  - system/sddm/nova/NovaLogin.qml
+  - system/sddm/nova/NovaButton.qml
+  - system/sddm/nova/NovaComboBox.qml
+  - system/sddm/nova/theme.conf
+  - tests/sddm-theme/test_static.py
+  - tests/sddm-theme/tst_login.qml
+  - docs/screenshots/lock-screen.png

@@ -99,9 +99,13 @@ Item {
             tryVerify(function() { return content.height > 200 })
             compare(content.x + content.width / 2, host.width / 2)
             verify(Math.abs(content.y + content.height / 2 - host.height / 2) <= 0.5)
-            compare(child(a.item, "clockText").font.pixelSize, 66)
-            compare(pw.parent.width, 320)
-            compare(pw.parent.height, 44)
+            compare(child(a.item, "clockText").font.pixelSize, 112)
+            compare(pw.parent.width, 324)
+            compare(pw.parent.height, 48)
+            // the card sits inside the centred block, below the clock
+            var card = child(a.item, "loginCard")
+            verify(card.mapToItem(a.item, 0, 0).y > child(a.item, "dateText").mapToItem(a.item, 0, 0).y)
+            compare(child(a.item, "avatar").visible, true)
             verify(child(a.item, "sessionCombo").y > content.y + content.height)
             pw.text = "clear me"
             keyClick(Qt.Key_Escape)
