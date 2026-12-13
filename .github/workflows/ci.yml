@@ -13,18 +13,22 @@ jobs:
     container: archlinux:base-devel
     timeout-minutes: 40
     steps:
-      - name: Install tools and Nova's runtime dependencies
-        run: |
-          pacman -Syu --noconfirm --needed git python lua nodejs dbus \
-            qt6-declarative qt6-svg wayland pkgconf shellcheck gitleaks \
-            quickshell hyprland jq inotify-tools awww kitty wl-clipboard \
-            cliphist hypridle swayosd playerctl brightnessctl grim slurp \
-            xdg-user-dirs libnotify qt6ct qt5ct libpulse networkmanager \
-            bluez-utils papirus-icon-theme inter-font dolphin nautilus \
-            adwaita-icon-theme starship fastfetch cava ttf-jetbrains-mono-nerd
+      # Checkout needs git (without it there is no repository for scripts/ci.sh).
+      - name: Install git and Python
+        run: pacman -Syu --noconfirm --needed git python
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      # Nova's own dependencies come from packages/dependencies.tsv; only the
+      # tools that scripts/ci.sh uses to test Nova are named here.
+      - name: Install test tools and Nova's dependencies
+        shell: bash
+        run: |
+          deps=$(python3 -I scripts/deps.py packages core files terminal build)
+          # deps.py validates the names (no spaces), so word splitting is safe
+          # shellcheck disable=SC2086
+          pacman -S --noconfirm --needed lua nodejs dbus qt6-declarative \
+            qt6-svg shellcheck gitleaks $deps
       - name: Run checks as an unprivileged user
         run: |
           useradd -m ci

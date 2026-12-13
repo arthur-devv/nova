@@ -116,6 +116,13 @@ else miss "nova-idle compiles" "cc + wayland-client"; fi
 # 10. Provenance: every file has a recorded origin
 e=$(python3 -I scripts/check-provenance.py "$REPO" 2>&1) && ok "provenance" || bad "provenance" "$e"
 
+# 10a. Dependencies: one well-formed list, matched by the installation guide;
+# GitHub Actions installs from it rather than from a copy
+e=$(python3 -I scripts/deps.py check 2>&1) \
+  && { grep -q 'scripts/deps.py packages core files terminal build' .github/workflows/ci.yml \
+       || { e="ci.yml does not install from scripts/deps.py"; false; }; } \
+  && ok "dependency list" || bad "dependency list" "$e"
+
 # 10b. Version numbers agree (VERSION, SDDM theme, README, changelog)
 e=$(scripts/release.sh check 2>&1) && ok "version consistency" || bad "version consistency" "$e"
 
