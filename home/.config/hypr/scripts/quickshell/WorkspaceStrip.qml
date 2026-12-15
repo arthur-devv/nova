@@ -10,7 +10,10 @@ Rectangle {
  readonly property real markerX:selection.x
  signal activateRequested(string workspaceId)
  signal menuRequested(string workspaceId)
- MenuTheme{id:tones}
+ MenuTheme{id:defaultTones}
+ property var barTheme: null
+ readonly property var tones: barTheme || defaultTones
+ property color activeColor: tones.blue
  implicitWidth:buttons.width+8;implicitHeight:34
  width:implicitWidth;height:implicitHeight;radius:10
  color:Qt.alpha(tones.crust,0.72)
@@ -31,9 +34,9 @@ Rectangle {
   id:selection;objectName:"workspaceSelectionMarker"
   x:4+root.activeIndex*43;y:2;width:40;height:30;radius:10
   readonly property var activeButton:repeater.itemAt(root.activeIndex)
-  color:activeButton&&activeButton.down?Qt.darker(tones.blue,1.12):activeButton&&activeButton.hovered?Qt.lighter(tones.blue,1.09):tones.blue
+  color:activeButton&&activeButton.down?Qt.darker(root.activeColor,1.12):activeButton&&activeButton.hovered?Qt.lighter(root.activeColor,1.09):root.activeColor
   Behavior on color{ColorAnimation{duration:UiPreferences.reducedMotion?0:150;easing.type:Easing.OutCubic}}
-  border.width:1;border.color:Qt.alpha(tones.blue,0.55)
+  border.width:1;border.color:Qt.alpha(root.activeColor,0.55)
   visible:root.activeVisible
   Behavior on x{enabled:root.animationReady&&!UiPreferences.reducedMotion;NumberAnimation{duration:155;easing.type:Easing.OutCubic}}
  }
@@ -59,7 +62,7 @@ Rectangle {
      text:entry.wsId;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing
      font.pixelSize:UiPreferences.fontSize(14);font.weight:entry.wsState==="active"?Font.DemiBold:Font.Medium
      horizontalAlignment:Text.AlignHCenter;verticalAlignment:Text.AlignVCenter
-     color:entry.wsState==="active"?AuroraTheme.onAccent(tones.blue):entry.wsState==="occupied"||entry.hovered?tones.text:tones.subtext1
+     color:entry.wsState==="active"?AuroraTheme.onAccent(root.activeColor):entry.wsState==="occupied"||entry.hovered?tones.text:tones.subtext1
      Behavior on color{ColorAnimation{duration:UiPreferences.reducedMotion?0:150;easing.type:Easing.OutCubic}}
     }
     background:Rectangle{radius:10;color:"transparent";border.width:entry.visualFocus?2:0;border.color:tones.focusRing}

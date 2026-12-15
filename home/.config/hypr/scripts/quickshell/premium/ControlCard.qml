@@ -15,17 +15,18 @@ Rectangle {
     property alias actions: headerActions.data
     default property alias content: body.data
     MenuTheme { id: palette }
-    implicitHeight: layout.implicitHeight + (compact ? 24 : 32)
+    readonly property int inset: compact ? palette.spaceRow : palette.spaceMedium
+    implicitHeight: layout.implicitHeight + 2 * inset
     radius: palette.radiusCard
     color: palette.cardHighlight
     border.width: UiPreferences.highContrast ? 1 : 0
     border.color: palette.cardOutline
     ColumnLayout {
         id: layout
-        x: card.compact ? 12 : 16; y: x; width: parent.width - 2*x
-        spacing: card.compact ? 12 : 16
+        x: card.inset; y: x; width: parent.width - 2*x
+        spacing: card.inset
         RowLayout {
-            Layout.fillWidth: true; spacing: 10
+            Layout.fillWidth: true; spacing: palette.spaceRow
             Rectangle {
                 Layout.preferredWidth: 32; Layout.preferredHeight: 32
                 radius: palette.radiusControl; color: palette.iconWell
@@ -34,10 +35,10 @@ Rectangle {
             Text {
                 Layout.fillWidth: true; text: card.title; textFormat: Text.PlainText
                 color: palette.text; font.family: UiPreferences.fontFamily
-                font.pixelSize: palette.typeBody; font.weight: Font.Medium
+                font.pixelSize: palette.typeBody; font.weight: Font.DemiBold
                 font.letterSpacing: UiPreferences.letterSpacing; font.wordSpacing: UiPreferences.wordSpacing; elide: Text.ElideRight
             }
-            RowLayout { id: headerActions; spacing: 8 }
+            RowLayout { id: headerActions; spacing: palette.spaceSmall }
             DisclosureButton {
                 objectName: card.objectName + "Details"
                 visible: card.collapsible
@@ -45,7 +46,7 @@ Rectangle {
                 onClicked: card.expanded = !card.expanded
             }
         }
-        ColumnLayout { id: body; Layout.fillWidth: true; spacing: 8; visible: implicitHeight > 0 }
+        ColumnLayout { id: body; Layout.fillWidth: true; spacing: palette.spaceSmall; visible: implicitHeight > 0 }
         DisclosureContent { id: detailsBody; Layout.fillWidth: true; expanded: card.collapsible && card.expanded }
     }
 }

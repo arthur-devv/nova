@@ -56,7 +56,7 @@ for n in range(1, 10):
     bind(MS, str(n), "movetoworkspace", str(n))
 bind(M, "bracketleft", "workspace", "e-1")
 bind(M, "bracketright", "workspace", "e+1")
-bind(M, "S", "togglespecialworkspace", "magic")
+bind(["MAIN", "CTRL"], "S", "togglespecialworkspace", "magic")
 bind(MS, "S", "movetoworkspace", "special:magic")
 # Mouse
 bind(M, "mouse:272", "movewindow", "", ["mouse"])
@@ -64,6 +64,7 @@ bind(M, "mouse:273", "resizewindow", "", ["mouse"])
 # Session
 run(M, "L", "nova-lock")
 run([], "Print", "nova-screenshot")
+run(M, "S", "nova-screenshot region")
 # Media
 run([], "XF86AudioRaiseVolume", "nova-status volume sink up 5", ["locked", "repeat"])
 run([], "XF86AudioLowerVolume", "nova-status volume sink down 5", ["locked", "repeat"])

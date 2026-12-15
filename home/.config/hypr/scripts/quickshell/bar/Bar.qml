@@ -21,7 +21,7 @@ PanelWindow {
     WlrLayershell.layer: WlrLayer.Top
     WlrLayershell.namespace: "nova-bar"
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
-    color: Qt.alpha(Shell.NovaColors.surface, Shell.NovaScale._tokens.panelOpacity ?? 0.96)
+    color: content.onyx ? content.colors.surface : Qt.alpha(Shell.NovaColors.surface, Shell.NovaScale._tokens.panelOpacity ?? 0.96)
 
     readonly property var monitor: screen ? Hyprland.monitorFor(screen) : null
 
@@ -42,7 +42,7 @@ PanelWindow {
         objectName: "topLine"
         anchors { left: parent.left; right: parent.right; top: parent.top }
         height: 1
-        color: Shell.NovaColors.border
+        color: content.colors.border
     }
 
     Shell.WorkspacePreview {
@@ -53,6 +53,7 @@ PanelWindow {
 
     BarContent {
         id: content
+        onyx: Shell.NovaColors.onyx
         anchors.fill: parent
         notifModel: bar.notifModel
         workspaces: bar.workspaceList

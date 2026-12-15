@@ -66,7 +66,7 @@ class StaticChecks(unittest.TestCase):
         self.assertIn("top: parent.top", m.group(0))
         self.assertNotIn("bottom: parent.bottom", m.group(0))
         self.assertIn("height: 1", m.group(0))
-        self.assertIn("color: Shell.NovaColors.border", m.group(0))
+        self.assertIn("color: content.colors.border", m.group(0))
 
     def test_AT02_panelhost_corner_bottom_right(self):
         host = (BAR.parent / "shell/PanelHost.qml").read_text(encoding="utf-8")
@@ -88,7 +88,7 @@ class StaticChecks(unittest.TestCase):
         self.assertIn("top: parent.top", m.group(0))
         self.assertNotIn("bottom: parent.bottom", m.group(0))
         self.assertIn("height: 1", m.group(0))
-        self.assertIn("color: Shell.NovaColors.border", m.group(0))
+        self.assertIn("color: content.colors.border", m.group(0))
 
     def test_every_click_uses_toggle_only(self):
         text = source("BarContent.qml")

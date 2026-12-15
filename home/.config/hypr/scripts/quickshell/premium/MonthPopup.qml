@@ -6,6 +6,7 @@ import "../"
 import Quickshell
 import "../calendar/DayAgenda.js" as DayAgenda
 Panel {
+ activityPending: CalendarService.busy
  id:root
  readonly property color calendarColor:theme.blue
  property bool dashboardMode:false

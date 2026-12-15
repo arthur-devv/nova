@@ -23,6 +23,13 @@ Singleton {
     property string overridePath: _xdgDir("XDG_CACHE_HOME", "/.cache") + "/nova/theme/palette.json"
     property string settingsPath: _xdgDir("XDG_CONFIG_HOME", "/.config") + "/nova/settings.json"
 
+    // Only the desktop shell supplies a wallpaper. Other consumers, including
+    // the lock screen, continue to resolve their own theme normally.
+    property string desktopWallpaper: ""
+    property bool desktopHighContrast: false
+    readonly property bool onyx: Logic.isOnyx(desktopWallpaper,
+        desktopHighContrast || highContrast || (_interface && _interface.highContrast))
+
     // Roles.
     readonly property string background: _full.roles.background
     readonly property string surface: _full.roles.surface
@@ -58,7 +65,8 @@ Singleton {
     property var _override: null
     property var _interface: ({})
     property string _lastWarning: ""
-    readonly property var _full: Logic.resolveFull(_theme, _override, _interface, highContrast)
+    readonly property var _full: Logic.resolveFull(_theme,
+        onyx ? Logic.onyxPalette(_override || _theme) : _override, _interface, highContrast)
 
     function _localPath(url) {
         var s = url.toString()

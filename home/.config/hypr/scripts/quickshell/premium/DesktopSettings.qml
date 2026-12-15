@@ -6,6 +6,7 @@ import Quickshell.Io
 import "../"
 Panel {
     id: root
+    activityPending: worker.running
     headerIcon:activeMode==="power"?"power":activeMode==="calendar"?"calendar":activeMode==="displays"?"displays":activeMode==="recovery"?"recovery":"appearance"
     accentColor:theme.blue
 

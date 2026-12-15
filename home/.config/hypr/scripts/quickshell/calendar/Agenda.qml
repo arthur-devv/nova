@@ -6,6 +6,7 @@ import "../"
 import "../premium" as Premium
 import "DayAgenda.js" as DayAgenda
 Premium.Panel {
+ activityPending: CalendarService.busy
  id:root;title:"Upcoming events";subtitle:"";headerIcon:"calendar";accentColor:theme.blue
  showHeader:true
  panelColor: root.theme.panel

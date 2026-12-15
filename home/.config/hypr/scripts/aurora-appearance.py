@@ -50,7 +50,8 @@ def checked(data):
   if not p.is_absolute() or not p.is_file() or p.suffix.lower() not in ['.png','.jpg','.jpeg','.webp']:raise ValueError('Choose a local PNG, JPEG or WebP wallpaper')
   path=str(p.resolve())
  return dict(data,rounding=rounding,borderWidth=border,wallpaper=path)
-COLLECTION = {'charcoal-plain': 'Charcoal', 'orbit': 'Orbit', 'tide': 'Tide', 'ember': 'Ember'}
+COLLECTION = {'charcoal-plain': 'Charcoal', 'orbit': 'Orbit', 'tide': 'Tide', 'ember': 'Ember',
+              'onyx': 'Onyx', 'midnight': 'Midnight'}
 
 def display_wallpaper(path, reduced_motion):
    run('awww','img',path,'--transition-type','none' if reduced_motion else 'fade','--transition-duration','0.2')

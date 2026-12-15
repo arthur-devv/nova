@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 Panel {
+    activityPending: root.busy
     id: root
     headerIcon:activeMode==="profiles"?"profiles":"versions"
     accentColor:theme.blue

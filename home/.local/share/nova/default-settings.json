@@ -410,7 +410,8 @@
       },
       {
         "modifiers": [
-          "MAIN"
+          "MAIN",
+          "CTRL"
         ],
         "key": "S",
         "action": "togglespecialworkspace",
@@ -463,6 +464,15 @@
         "key": "Print",
         "action": "exec",
         "argument": "nova-screenshot",
+        "flags": []
+      },
+      {
+        "modifiers": [
+          "MAIN"
+        ],
+        "key": "S",
+        "action": "exec",
+        "argument": "nova-screenshot region",
         "flags": []
       },
       {

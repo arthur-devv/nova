@@ -16,7 +16,9 @@ Rectangle {
  width:Math.max(0,Math.min(300,availableWidth));height:Math.round(42*UiPreferences.densityFactor)
  radius:10;color:UiPreferences.highContrast?theme.surface0:Qt.alpha(theme.surface0,0.65)
  border.width:1;border.color:selected?Qt.alpha(theme.blue,0.45):Qt.alpha(theme.text,0.08)
- MenuTheme {id:theme}
+ MenuTheme {id:defaultTones}
+ property var barTheme: null
+ readonly property var theme: barTheme || defaultTones
  Timer {interval:1000;repeat:true;running:root.visible&&root.playing;onTriggered:root.positionTick=Date.now()}
  RowLayout {anchors.fill:parent;anchors.leftMargin:4;anchors.rightMargin:4;anchors.bottomMargin:0;spacing:2
   Button {

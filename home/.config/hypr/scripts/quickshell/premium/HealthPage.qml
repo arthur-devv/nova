@@ -7,6 +7,7 @@ import "../"
 // System health and Software updates (CR-110). Both pages read the same
 // report from nova-health; fixes and updates run through it too.
 Panel {
+    activityPending: root.busy && !root.updating
     id: root
     property string activeMode: "health"
     readonly property bool updatesMode: activeMode === "updates"

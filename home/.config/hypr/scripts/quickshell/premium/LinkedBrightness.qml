@@ -47,7 +47,7 @@ Rectangle {
                 Layout.fillWidth: true
                 implicitHeight: root.slim ? 28 : 48
                 motionDuration: palette.motionFast
-                accentColor: root.slim && UiPreferences.colorfulControls ? palette.yellow : palette.blue
+                accentColor: root.slim && UiPreferences.colorfulControls && !NovaColors.onyx ? palette.yellow : palette.blue
                 wideTrack: root.slim
                 from: 0
                 to: 100

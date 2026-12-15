@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 Panel {
+    activityPending: (!root.loaded && !root.failed) || root.busy || scan.running
     id: root
     headerIcon:activeMode==="bt"?"bluetooth":activeMode==="eth"?"ethernet":"network"
     accentColor:theme.blue

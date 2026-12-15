@@ -29,7 +29,7 @@ class CollectionTest(unittest.TestCase):
     def test_collection(self):
         app = self.app
         items = app.collection()["items"]
-        self.assertEqual([i["name"] for i in items], ["Charcoal", "Orbit", "Tide", "Ember"])
+        self.assertEqual([i["name"] for i in items], ["Charcoal", "Orbit", "Tide", "Ember", "Onyx", "Midnight"])
         for item in items:
             image = Path(item["path"]).read_bytes()
             self.assertEqual(struct.unpack(">II", image[16:24]), (3840, 2160))

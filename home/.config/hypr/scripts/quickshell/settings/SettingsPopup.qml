@@ -10,6 +10,7 @@ import "SettingsEditorLogic.js" as Logic
 // Advanced settings editor (CR-020). Edits a draft copy of the settings v2
 // document; talks to the back end only through an argument-list Process.
 Premium.Panel {
+    activityPending: root.busy
     id: root
     title: "Advanced settings"
     showHeader: !embedded

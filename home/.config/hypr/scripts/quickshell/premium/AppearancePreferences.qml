@@ -6,6 +6,7 @@ import QtQuick.Layouts
 import "../"
 Panel {
     id:root
+    activityPending: root.busy
     readonly property bool busy:appearanceRequest.busy
     title:"Appearance";headerIcon:"appearance";accentColor:theme.blue
     property string density:UiPreferences.density
@@ -34,7 +35,7 @@ Panel {
         ScrollBar.vertical:MenuScrollBar {}
         ColumnLayout {
             width:scroll.contentWidth;spacing:16
-            NavigationRow {Layout.fillWidth:true;title:"Nova wallpapers";detail:"Charcoal, Orbit, Tide and Ember";iconName:"appearance";onClicked:root.open("wallpaper")}
+            NavigationRow {Layout.fillWidth:true;title:"Nova wallpapers";detail:"Charcoal, Orbit, Tide, Ember, Onyx and Midnight";iconName:"appearance";onClicked:root.open("wallpaper")}
             NavigationRow {Layout.fillWidth:true;title:"Reading & comfort";detail:"Text size, reading space and still menus";iconName:"reading";onClicked:root.open("settings","reading")}
             Text {text:"Interface size";font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;font.pixelSize:UiPreferences.fontSize(18);color:root.theme.text;font.weight:Font.DemiBold}
             RowLayout {

@@ -10,7 +10,8 @@ CheckBox {
     opacity:enabled?1:colors.disabledOpacity
     background:Rectangle {
         radius:colors.radiusControl
-        color:control.hovered?Qt.alpha(colors.text,0.045):"transparent"
+        color:colors.controlSurface(control.down,control.hovered,false,true)
+        Behavior on color { ColorAnimation { duration: colors.motionFast; easing.type: Easing.OutQuad } }
         border.width:control.visualFocus?2:0
         border.color:colors.focusRing
     }
@@ -25,7 +26,7 @@ CheckBox {
         Rectangle { x: control.checked ? 18 : 2; y: 2; width: 18; height: 18; radius: 9; color: control.checked ? colors.onAccent : colors.text; Behavior on x { NumberAnimation { duration: UiPreferences.reducedMotion ? 0 : colors.motionFast; easing.type:Easing.OutCubic } } }
     }
     contentItem: Text {
-        text: control.text; textFormat: Text.PlainText; font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing; font.pixelSize:UiPreferences.fontSize(14)
+        text: control.text; textFormat: Text.PlainText; font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing; font.pixelSize:colors.typeBody
         color: control.enabled ? colors.text : colors.subtext0
         verticalAlignment: Text.AlignVCenter; leftPadding: 0; rightPadding: control.indicator.width+control.spacing
         wrapMode:Text.WordWrap;lineHeight:UiPreferences.lineHeight

@@ -329,14 +329,14 @@ Scope {
                     progress = 0
                     enter.start()
                 }
-                opacity: 0.25 + 0.75 * progress
+                opacity: 0.10 + 0.90 * progress
                 layer.enabled: enter.running && !full
                 transformOrigin: corner ? Item.BottomRight : Item.Center
-                scale: full || direction ? 1 : 1 - (1 - progress) * (corner ? 0.025 : 0.016)
+                scale: full || direction ? 1 : 1 - (1 - progress) * (corner ? 0.016 : 0.012)
                 transform: Translate {
-                    x: slotItem.direction * NovaScale.px(16) * (1 - slotItem.progress)
+                    x: slotItem.direction * NovaScale.px(12) * (1 - slotItem.progress)
                     y: slotItem.direction || slotItem.full ? 0 :
-                       NovaScale.px(slotItem.corner ? 14 : 8) * (1 - slotItem.progress)
+                       NovaScale.px(slotItem.corner ? 10 : 6) * (1 - slotItem.progress)
                 }
                 NumberAnimation {
                     id: enter
@@ -344,7 +344,7 @@ Scope {
                     property: "progress"
                     to: 1
                     duration: NovaScale.motion(slotItem.direction ? "fast" : "panel")
-                    easing.type: Easing.OutCubic
+                    easing.type: Easing.OutQuart
                 }
                 Connections {
                     target: NovaScale

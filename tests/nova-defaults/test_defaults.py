@@ -169,6 +169,34 @@ print(n)
             self.assertEqual(int(r.stdout.strip()), len(BINDS))
         self.assertEqual(lua.count("hl.bind("), len(BINDS))
 
+    def test_region_screenshot(self):
+        self.assertEqual(find("exec", "nova-screenshot region", "S")[0]["modifiers"], ["MAIN"])
+        self.assertEqual(find("togglespecialworkspace", "magic", "S")[0]["modifiers"], ["MAIN", "CTRL"])
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            scripts = home / ".config/hypr/scripts"
+            scripts.mkdir(parents=True)
+            for name in ("screenshot-current-monitor.sh", "aurora-screenshot.py"):
+                shutil.copy2(REPO / "home/.config/hypr/scripts" / name, scripts)
+            for cmd, body in {
+                "slurp": 'if [ -z "$BOX" ]; then echo "selection cancelled" >&2; exit 1; fi; echo "$BOX"',
+                "grim": 'test "$1" = -g && test "$2" = "$BOX" && echo png > "$3"',
+                "wl-copy": 'cat > "$HOME/copy"',
+                "notify-send": 'touch "$HOME/error"',
+            }.items():
+                tool = home / cmd
+                tool.write_text("#!/bin/sh\n" + body + "\n")
+                tool.chmod(0o755)
+            env = {"PATH": tmp + ":/usr/bin:/bin", "HOME": tmp}
+            command = [BIN / "nova-screenshot", "region"]
+            subprocess.run(command, env=env, check=True, timeout=5)
+            self.assertFalse((home / "Pictures").exists())
+            self.assertFalse((home / "copy").exists())
+            subprocess.run(command, env=dict(env, BOX="-20,180 5200x40"), check=True, timeout=5)
+            self.assertEqual((home / "copy").read_bytes(), b"png\n")
+            self.assertEqual(len(list((home / "Pictures/Screenshots").glob("*.png"))), 1)
+            self.assertFalse((home / "error").exists())
+
     def test_AT09_wrappers(self):
         expect = {
             "nova-shell": ("quickshell", ["-p", "{H}/.config/hypr/scripts/quickshell/Shell.qml", "x y"]),

@@ -288,6 +288,23 @@ function onAccent(accent) {
     return white > black ? "#ffffff" : "#000000"
 }
 
+// The desktop opts into this palette. Keep saved themes and status colours intact.
+function isOnyx(path, highContrast) {
+    if (highContrast) return false
+    return /(?:^|\/)(?:nova-)?onyx(?:-\d+x\d+)?\.png$/i.test(path)
+}
+
+function onyxPalette(base) {
+    return Object.assign({}, base, {
+        base: "#101010", mantle: "#151515", crust: "#090909",
+        surface0: "#222222", surface1: "#303030", surface2: "#484848",
+        text: "#eeeeee", subtext0: "#c5c5c5", subtext1: "#ababab",
+        overlay0: "#999999", overlay1: "#bbbbbb", overlay2: "#dddddd",
+        blue: BUILTIN_THEME.blue, sapphire: "#ededed", mauve: "#bcbcbc",
+        pink: "#d9d9d9", teal: "#b4b4b4", maroon: "#c4c4c4"
+    })
+}
+
 // theme: from loadTheme().theme; override: palette or null;
 // iface: `interface` settings section; highContrast: caller flag.
 function resolveFull(theme, override, iface, highContrast) {

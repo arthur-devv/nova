@@ -21,7 +21,9 @@ Rectangle {
   onClicked:root.toggled(!root.checked)
   Keys.onReturnPressed:clicked()
   Keys.onEnterPressed:clicked()
-  background:Rectangle {radius:palette.radiusCard;color:clickTarget.down?Qt.alpha(palette.text,0.075):clickTarget.hovered?Qt.alpha(palette.text,0.035):"transparent"}
+  background:Rectangle {radius:palette.radiusCard;color:clickTarget.down?Qt.alpha(palette.text,0.075):clickTarget.hovered?Qt.alpha(palette.text,0.035):"transparent"
+   Behavior on color { ColorAnimation { duration: palette.motionFast; easing.type: Easing.OutQuad } }
+  }
   contentItem:RowLayout {spacing:10
    Rectangle {Layout.preferredWidth:32;Layout.preferredHeight:32;radius:10;color:palette.iconWell
     AuroraIcon {anchors.centerIn:parent;iconName:root.iconName;width:palette.iconNavigation;height:palette.iconNavigation}

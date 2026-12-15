@@ -58,6 +58,20 @@ TestCase {
     property var bar: null
     property var dispatched: []
 
+    function test_onyxPalette() {
+        var w = item("workspaceStrip").width
+        bar.onyx = true
+        verify(bar.onyx)
+        compare(bar.colors.surface.toString(), "#090909")
+        compare(item("workspaceStrip").activeColor.toString(), "#9db2e0")
+        compare(item("workspaceStrip").barTheme.blue.toString(), "#cdcdcd")
+        compare(item("soundText").color.toString(), "#eeeeee")
+        compare(item("workspaceStrip").width, w)
+        bar.onyx = false
+        compare(item("workspaceStrip").barTheme, null)
+        compare(bar.colors.accent, Shell.NovaColors.accent)
+    }
+
     function resetStatus() {
         statusStub.network = { available: true, state: "connected", kind: "wifi", name: "Lab", signal: 60 }
         statusStub.bluetooth = { available: true, powered: true, connected: 2, devices: [{ name: "Buds" }, { name: "Pad" }] }

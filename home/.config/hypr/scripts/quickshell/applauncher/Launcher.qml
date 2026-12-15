@@ -234,11 +234,13 @@ FocusScope {
         id: panel
         objectName: "searchPanel"
         showHeader: false
+        activityPending: root.searching || (!AppIndex.loaded && !AppIndex.failed)
+        activityY: fieldBox.height - 2
         sidebarLayout: true
         width: parent.width
         y: (root.height - height) / 2
         opacity: root.motionEnabled ? root.reveal : 1
-        scale: root.motionEnabled ? 0.97 + 0.03 * root.reveal : 1
+        scale: root.motionEnabled ? 0.988 + 0.012 * root.reveal : 1
 
         // Animate only the results area, so opening never grows the field
         // from zero and the panel stays centred even when typing rapidly.
@@ -350,7 +352,11 @@ FocusScope {
                             width: scopeText.implicitWidth + NovaScale.space("medium")
                             height: scopeText.implicitHeight + NovaScale.space("small") * 2
                             radius: NovaScale.px(8)
-                            color: Qt.alpha(NovaColors.accent, active ? 0.19 : hover.containsMouse ? 0.10 : 0)
+                            color: Qt.alpha(NovaColors.accent, hover.pressed ? 0.28 : active ? 0.19 : hover.containsMouse ? 0.10 : 0)
+                            Behavior on color {
+                                enabled: root.motionEnabled
+                                ColorAnimation { duration: NovaScale.motion("fast"); easing.type: Easing.OutQuad }
+                            }
                             Accessible.role: Accessible.Button
                             Accessible.name: modelData[0]
                             function choose() {

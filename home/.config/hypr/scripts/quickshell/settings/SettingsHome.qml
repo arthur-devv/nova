@@ -211,6 +211,23 @@ Premium.Panel {
             }
             Loader {
                 id:page;Layout.fillWidth:true;Layout.fillHeight:true
+                // Fade only the content when navigating. Keep the sidebar and focus stable.
+                property real reveal: 1
+                opacity: Shell.UiPreferences.reducedMotion ? 1 : reveal
+                NumberAnimation {
+                    id: pageEnter
+                    target: page
+                    property: "reveal"
+                    from: 0.35; to: 1
+                    duration: root.theme.motionFast
+                    easing.type: Easing.OutCubic
+                }
+                Connections {
+                    target: root
+                    function onActiveModeChanged() {
+                        if (root.visible && root.theme.motionFast) pageEnter.restart()
+                    }
+                }
                 sourceComponent:root.activeMode==="character"?characterPage:root.activeMode==="reading"?readingPage:root.activeMode==="layouts"?layoutsPage:root.activeMode==="displays"||root.activeMode==="monitors"?displayPage:root.activeMode==="appearance"?appearancePage:["displays","calendar","power","recovery"].includes(root.activeMode)?desktopPage:["health","updates"].includes(root.activeMode)?healthPage:root.activeMode==="sound"?soundPage:["network","bluetooth"].includes(root.activeMode)?connectionPage:root.activeMode==="notifications"?notificationPage:root.activeMode==="about"?aboutPage:root.activeMode==="overview"?overviewPage:["keyboard","startup","general","monitors"].includes(root.activeMode)?editorPage:["versions","profiles"].includes(root.activeMode)?auroraPage:toolsPage
             }
         }

@@ -1,0 +1,23 @@
+id: CR-125
+component: Onyx bottom bar
+licence: MIT
+status: implemented
+spec:
+  source: Match the Nova bottom bar to the Onyx wallpaper
+implementation:
+  notes: >
+    Follow the current wallpaper pointer and use a neutral bar palette for
+    Onyx with the original blue logo and active workspace. Preserve high contrast, alert colours and existing bar geometry.
+verification:
+  checks: Bar component tests, wallpaper switching and installer comparison
+files:
+  - home/.config/hypr/scripts/quickshell/WorkspaceStrip.qml
+  - home/.config/hypr/scripts/quickshell/bar/Bar.qml
+  - home/.config/hypr/scripts/quickshell/bar/BarContent.qml
+  - home/.config/hypr/scripts/quickshell/bar/BarItem.qml
+  - home/.config/hypr/scripts/quickshell/character/CharacterBar.qml
+  - home/.config/hypr/scripts/quickshell/music/MusicBar.qml
+  - tests/bar/stubs/CharacterBar.qml
+  - tests/bar/stubs/MusicBar.qml
+  - tests/bar/test_bar_static.py
+  - tests/bar/tst_BarContent.qml

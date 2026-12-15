@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import "../"
 Panel {
  id:root
+    activityPending: root.busy
     readonly property bool busy:request.busy
  title:"Reading & comfort";headerIcon:"reading"
  property real textScale:UiPreferences.textScale

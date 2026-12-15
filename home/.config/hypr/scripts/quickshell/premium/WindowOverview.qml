@@ -7,6 +7,7 @@ import Quickshell.Hyprland
 import Quickshell.Wayland
 import "../"
 Panel {
+ activityPending: moveRequest.busy
  id:root;title:"Window overview";subtitle:"";headerIcon:"displays"
  property bool showEmpty:false
  property string initialQuery:""

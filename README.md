@@ -9,7 +9,7 @@ Quickshell: a bottom bar, control centre, launcher, notification centre, lock
 screen, settings app and Guide, with matching theming for GTK, Qt, kitty and
 the file manager.
 
-**[Nova 2.1.0](https://github.com/arthur-devv/nova/releases/tag/v2.1.0)** is the latest stable release.
+**[Nova 2.2.0](https://github.com/arthur-devv/nova/releases/tag/v2.2.0)** is the latest stable release.
 Try it in a test account first and review the [hardware limitations](#hardware-limitations).
 
 ![Nova desktop with the bottom bar](docs/screenshots/desktop.png)
@@ -52,6 +52,7 @@ you need first:
 | Super + , | settings |
 | Super + L | lock the screen |
 | Print | screenshot of the active monitor |
+| Super + S | screenshot of an area you select, on any monitor |
 
 Every default binding is listed in
 [home/.local/share/nova/keybindings.md](home/.local/share/nova/keybindings.md),

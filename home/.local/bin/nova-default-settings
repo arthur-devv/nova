@@ -29,6 +29,7 @@ PANEL_NAMES = {"applauncher": "launcher", "clipboard": "clipboard history",
                "controlcenter": "control centre", "windowoverview": "window overview"}
 EXEC_TEXT = {"kitty": "Open a terminal", "nova-files": "Open the file manager",
              "nova-lock": "Lock the screen", "nova-screenshot": "Screenshot of the active monitor",
+             "nova-screenshot region": "Select a screenshot area across displays",
              "nova-status volume sink up 5": "Volume up",
              "nova-status volume sink down 5": "Volume down",
              "nova-status mute sink toggle": "Mute or unmute the speakers",
@@ -98,7 +99,7 @@ def group_of(entry):
     if "locked" in entry["flags"]:
         return "Media"
     if action == "exec":
-        if arg in ("nova-lock", "nova-screenshot"):
+        if arg in ("nova-lock", "nova-screenshot", "nova-screenshot region"):
             return "Session"
         return "Apps & panels"
     if action == "exit":

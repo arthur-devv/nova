@@ -3,6 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import "../"
 Panel {
+ activityPending: request.busy
  id:root;title:"Displays";subtitle:"Arrange physical screens, choose modes and save profiles";headerIcon:"displays"
  property var draft:[];property var profiles:[];property int selected:0;property string pending:"";property int seconds:0;property string message:""
  readonly property var current:draft[selected]||null

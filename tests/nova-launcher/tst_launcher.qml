@@ -55,6 +55,55 @@ TestCase {
     function ids(rows) { return rows.map(function (r) { return r.appId; }); }
     function key(l, k, mod) { l.searchFocused; keyClick(k, mod === undefined ? Qt.NoModifier : mod); }
 
+    function test_onyxTheme() {
+        var original = NovaColors.accent;
+        var warning = NovaColors.warning;
+        var danger = NovaColors.danger;
+        try {
+            NovaColors.desktopWallpaper = "/Pictures/Onyx-2560x1440.png";
+            verify(NovaColors.onyx);
+            compare(NovaColors.accent, "#9db2e0");
+            compare(NovaColors._full.palette.surface0, "#222222");
+            compare(NovaColors.background, "#101010");
+            compare(NovaColors.warning, warning);
+            compare(NovaColors.danger, danger);
+            verify(NovaColors.contrastRatio(NovaColors.textPrimary, NovaColors.surface) >= 7);
+            NovaColors.desktopHighContrast = true;
+            verify(!NovaColors.onyx);
+            compare(NovaColors.accent, original);
+            NovaColors.desktopHighContrast = false;
+            verify(NovaColors.onyx);
+            NovaColors.desktopWallpaper = "/Pictures/nova-onyx-3840x2160.png";
+            verify(NovaColors.onyx);
+            NovaColors.desktopWallpaper = "/Pictures/nova-midnight-3840x2160.png";
+            verify(!NovaColors.onyx);
+            compare(NovaColors.accent, original);
+        } finally {
+            NovaColors.desktopHighContrast = false;
+            NovaColors.desktopWallpaper = "";
+        }
+    }
+
+    function test_delayedActivity() {
+        var launcher = make([]);
+        var track = find(launcher, "menuActivity");
+        verify(track !== null);
+        launcher.query = "short";
+        wait(40);
+        compare(track.visible, false);
+        launcher.query = "";
+        wait(250);
+        compare(track.visible, false);
+        launcher.query = "long";
+        tryCompare(track, "visible", true);
+        var marker = track.children[0];
+        var start = marker.x;
+        wait(100);
+        compare(marker.x, start); // reduced motion
+        launcher.query = "";
+        tryCompare(track, "visible", false);
+    }
+
     // AT-07
     function test_AT07_rows() {
         var l = make([app("Firefox"), app("Open Fire Tool"), app("Campfire"), app("Calculator"), app("Terminal", "t", {keywords: ["shell"]})]);

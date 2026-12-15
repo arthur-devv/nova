@@ -12,7 +12,7 @@ var CATEGORIES = [
     {name: "Sound", detail: "Volume, outputs and microphones", words: "audio speakers headphones microphone mute volume", panel: "volume"},
     {name: "Displays", detail: "Monitors, resolution and layout", words: "screen monitor resolution refresh brightness scale", panel: "monitors"},
     {name: "Notifications", detail: "Alerts, banners and Do Not Disturb", words: "alerts quiet focus mute banner popups", panel: "notifications"},
-    {name: "Wallpapers", detail: "Choose a Nova wallpaper", words: "desktop background orbit tide ember charcoal", panel: "wallpaper"},
+    {name: "Wallpapers", detail: "Choose a Nova wallpaper", words: "desktop background orbit tide ember charcoal onyx midnight black", panel: "wallpaper"},
     {name: "Appearance", detail: "Theme, colours, fonts and wallpaper", words: "theme dark light colors fonts wallpaper accent look motion contrast", panel: "settings", key: "appearance"},
     {name: "Clipboard", detail: "Copied text and images", words: "copy paste history snippets", panel: "clipboard"}
 ];

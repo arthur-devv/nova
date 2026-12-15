@@ -65,7 +65,7 @@ ControlCard {
                 required property var modelData
                 objectName: "profile-" + modelData.name
                 Layout.fillWidth: true; Layout.preferredWidth: 1
-                motionDuration:150;label: modelData.label; selected: root.currentProfile === modelData.name
+                label: modelData.label; selected: root.currentProfile === modelData.name
                 enabled: root.available && !root.busy && root.profiles.indexOf(modelData.name) >= 0
                 Accessible.name: label + (selected ? ", selected" : "")
                 onClicked: root.applyProfile(modelData.name)

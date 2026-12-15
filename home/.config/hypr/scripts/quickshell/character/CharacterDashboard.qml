@@ -4,8 +4,8 @@ import QtQuick.Layouts
 import "../" as Shell
 import "../premium" as Premium
 Rectangle {
- id:root;color:Shell.UiPreferences.highContrast?theme.base:"#14171c"
- readonly property color cardColor:Shell.UiPreferences.highContrast?theme.surface0:"#272b33"
+ id:root;color:Shell.UiPreferences.highContrast || Shell.NovaColors.onyx ?theme.base:"#14171c"
+ readonly property color cardColor:Shell.UiPreferences.highContrast || Shell.NovaColors.onyx ?theme.surface0:"#272b33"
  Shell.MenuTheme {id:theme}
  property string page:"Overview"
  property string selectedAttribute:""
@@ -20,7 +20,7 @@ Rectangle {
  Shortcut {enabled:root.visible;sequence:"Ctrl+N";onActivated:root.logActivity()}
  Shortcut {enabled:root.visible;sequence:"Ctrl+,";onActivated:root.page="Preferences"}
  RowLayout {anchors.fill:parent;spacing:0
-  Rectangle {Layout.preferredWidth:root.width<1000?180:210;Layout.fillHeight:true;Layout.minimumHeight:0;color:"#1d2128"
+  Rectangle {Layout.preferredWidth:root.width<1000?180:210;Layout.fillHeight:true;Layout.minimumHeight:0;color:Shell.NovaColors.onyx?theme.mantle:"#1d2128"
    ScrollView {id:sidebar;objectName:"characterSidebar";anchors.fill:parent;anchors.margins:14;clip:true;contentWidth:availableWidth
     ScrollBar.vertical:Shell.MenuScrollBar {height:parent.height}
     ColumnLayout {width:sidebar.availableWidth;spacing:6

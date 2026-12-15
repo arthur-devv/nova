@@ -51,6 +51,7 @@ TextField {
         radius: palette.radiusControl; color: control.activeFocus ? palette.surface0 : control.hovered ? palette.surface0 : palette.mantle
         border.width: control.activeFocus ? 2 : 1
         border.color: control.activeFocus ? palette.focusRing : control.hovered ? palette.hoverOutline : palette.controlOutline
+        Behavior on color { ColorAnimation { duration: palette.motionFast; easing.type: Easing.OutQuad } }
         Behavior on border.color {ColorAnimation {duration:UiPreferences.reducedMotion?0:palette.motionFast}}
     }
 }

@@ -4,7 +4,9 @@ import QtQuick.Layouts
 import "../" as Shell
 Button {
  id:root;signal openRequested();implicitWidth:90;implicitHeight:32;hoverEnabled:true;focusPolicy:Qt.StrongFocus
- Shell.MenuTheme {id:theme}
+ Shell.MenuTheme {id:defaultTones}
+ property var barTheme: null
+ readonly property var theme: barTheme || defaultTones
  visible:Shell.CharacterStore.loaded&&Shell.CharacterStore.state.preferences.enabled
  readonly property var character:Shell.CharacterStore.state.character
  Accessible.name:"Nova Character, level "+character.level+", "+Shell.CharacterStore.state.pending+" pending suggestions"

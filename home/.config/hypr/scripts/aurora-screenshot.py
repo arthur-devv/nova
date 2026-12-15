@@ -85,19 +85,33 @@ def main(args):
         return data
     if action == 'folder':
         return {'saveFolder': str(remember(args[1])), 'message': 'Screenshot folder saved'}
-    if action == 'monitor':
-        monitors = json.loads(subprocess.check_output(['hyprctl', 'monitors', '-j'], timeout=3))
-        monitor = next((m['name'] for m in monitors if m.get('focused')), None)
-        if not monitor:
-            raise ValueError('No active monitor')
+    if action in ('monitor', 'region'):
+        if action == 'region':
+            selection = subprocess.run(
+                ['slurp', '-d', '-b', '#000000b3', '-s', '#00000000', '-c', '#9db2e0ff'], stdin=subprocess.DEVNULL,
+                capture_output=True, text=True)
+            if selection.returncode:
+                if selection.returncode == 1 and selection.stderr.strip().lower() in ('', 'selection cancelled'):
+                    return {'cancelled': True}
+                return {'error': 'Could not start the screenshot selector.'}
+            geometry = selection.stdout.strip()
+            if not geometry:
+                return {'cancelled': True}
+            options = ['-g', geometry]
+        else:
+            monitors = json.loads(subprocess.check_output(['hyprctl', 'monitors', '-j'], timeout=3))
+            monitor = next((m['name'] for m in monitors if m.get('focused')), None)
+            if not monitor:
+                raise ValueError('No active monitor')
+            options = ['-o', monitor]
         folder = Path(prefs()['saveFolder'])
         folder.mkdir(parents=True, exist_ok=True)
         target = destination(folder)
         try:
-            subprocess.run(['grim', '-o', monitor, str(target)], check=True, timeout=10)
+            subprocess.run(['grim', *options, str(target)], check=True, timeout=10)
         except (OSError, subprocess.SubprocessError):
             target.unlink(missing_ok=True)
-            return {'error': 'Could not capture the active monitor.'}
+            return {'error': 'Could not capture the selected area.' if action == 'region' else 'Could not capture the active monitor.'}
         try:
             copy_image(target)
             return {'copied': True, 'saved': str(target), 'message': 'Saved and copied — ready to paste'}

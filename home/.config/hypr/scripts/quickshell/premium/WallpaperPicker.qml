@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import "../"
 
 Panel {
+    activityPending: root.busy
     id: root
     title: "Nova wallpapers"
     subtitle: "Select a wallpaper for all displays"
@@ -29,7 +30,7 @@ Panel {
         GridLayout {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            columns: 2
+            columns: root.collection.length > 4 ? 3 : 2
             rowSpacing: 14
             columnSpacing: 14
             Repeater {

@@ -11,6 +11,29 @@ Item {
     id: root
     objectName: "barContent"
 
+    property bool onyx: false
+    readonly property var colors: onyx ? graphite : Shell.NovaColors
+    // Local to the bar. Alerts and app artwork retain their original colours.
+    QtObject {
+        id: graphite
+        readonly property color surface: "#090909"
+        readonly property color surfaceRaised: "#1c1c1c"
+        readonly property color border: "#333333"
+        readonly property color textPrimary: "#eeeeee"
+        readonly property color textMuted: "#ababab"
+        readonly property color accent: "#cdcdcd"
+        readonly property color focusRing: "#ffffff"
+        readonly property color crust: "#101010"
+        readonly property color mantle: surface
+        readonly property color surface0: "#262626"
+        readonly property color surface1: "#414141"
+        readonly property color text: textPrimary
+        readonly property color subtext0: "#bcbcbc"
+        readonly property color subtext1: textMuted
+        readonly property color blue: accent
+        readonly property int radiusControl: Shell.NovaScale.radius("control")
+    }
+
     // ---- inputs ---------------------------------------------------------
     property var status: Shell.NovaStatus                // network, bluetooth, ...
     property var navigation: Shell.DesktopNavigation     // navigate(), activeWidget
@@ -133,6 +156,7 @@ Item {
         spacing: Shell.NovaScale.space("small")
 
         BarItem {
+            colors: root.colors
             objectName: "novaButton"
             padding: Shell.NovaScale.px(2)
             name: "Nova Search"
@@ -149,6 +173,8 @@ Item {
         }
         Shell.WorkspaceStrip {
             id: strip
+            activeColor: root.onyx ? "#9db2e0" : tones.blue
+            barTheme: root.onyx ? graphite : null
             objectName: "workspaceStrip"
             anchors.verticalCenter: parent.verticalCenter
             workspaceModel: wsModel
@@ -170,6 +196,7 @@ Item {
         }
         Character.CharacterBar {
             id: characterBar
+            barTheme: root.onyx ? graphite : null
             objectName: "characterBar"
             anchors.verticalCenter: parent.verticalCenter
             onOpenRequested: root.navigate("character")
@@ -187,6 +214,7 @@ Item {
 
         Music.MusicBar {
             id: musicBar
+            barTheme: root.onyx ? graphite : null
             objectName: "musicBar"
             anchors.verticalCenter: parent.verticalCenter
             visible: root.musicWanted && !root.plan.music
@@ -197,6 +225,7 @@ Item {
 
         // L3 agenda pill
         BarItem {
+            colors: root.colors
             id: agendaPill
             objectName: "agendaPill"
             name: "Agenda, " + root.timeText + (Shell.UiPreferences.showCalendar ? ", " + root.agendaText : "")
@@ -206,8 +235,8 @@ Item {
             padding: Shell.NovaScale.px(14)
             itemHeight: Shell.NovaScale.px(32)
             cornerRadius: height / 2
-            baseColor: Shell.NovaColors.surfaceRaised
-            outlineColor: Shell.NovaColors.border
+            baseColor: root.colors.surfaceRaised
+            outlineColor: root.colors.border
             onClicked: button => {
                 if (button === Qt.MiddleButton) root.navigate("clock")
                 else if (button === Qt.LeftButton) root.navigate("calendar")
@@ -219,7 +248,7 @@ Item {
                     objectName: "agendaTime"
                     anchors.verticalCenter: parent.verticalCenter
                     text: root.timeText
-                    color: Shell.NovaColors.textPrimary
+                    color: root.colors.textPrimary
                     font.pixelSize: Shell.NovaScale.font(15)
                     font.weight: Font.DemiBold
                 }
@@ -227,7 +256,7 @@ Item {
                     objectName: "agendaDivider1"
                     anchors.verticalCenter: parent.verticalCenter
                     width: 1; height: Shell.NovaScale.px(16)
-                    color: Shell.NovaColors.border
+                    color: root.colors.border
                     visible: Shell.UiPreferences.showCalendar && (calendarWord.visible || agendaLineText.visible)
                 }
                 Text {
@@ -239,7 +268,7 @@ Item {
                     text: root.agendaTitle
                     textFormat: Text.PlainText
                     elide: Text.ElideRight
-                    color: Shell.NovaColors.textPrimary
+                    color: root.colors.textPrimary
                     font.pixelSize: Shell.NovaScale.font(15)
                     font.weight: Font.DemiBold
                 }
@@ -247,7 +276,7 @@ Item {
                     objectName: "agendaDivider2"
                     anchors.verticalCenter: parent.verticalCenter
                     width: 1; height: Shell.NovaScale.px(16)
-                    color: Shell.NovaColors.border
+                    color: root.colors.border
                     visible: calendarWord.visible && agendaLineText.visible
                 }
                 Text {
@@ -259,7 +288,7 @@ Item {
                     text: root.agendaWhen
                     textFormat: Text.PlainText
                     elide: Text.ElideRight
-                    color: Shell.NovaColors.textMuted
+                    color: root.colors.textMuted
                     font.pixelSize: Shell.NovaScale.font(14)
                 }
             }
@@ -273,6 +302,7 @@ Item {
             spacing: Shell.NovaScale.px(2)
             anchors.verticalCenter: parent.verticalCenter
             BarItem {
+                colors: root.colors
                 id: trayChevron
                 objectName: "trayChevron"
                 name: root.trayExpanded ? "Hide tray icons" : "Show tray icons"
@@ -282,7 +312,7 @@ Item {
                 SvgIcon {
                     objectName: "trayChevronIcon"
                     size: Shell.NovaScale.px(18)
-                    color: Shell.NovaColors.textPrimary
+                    color: root.colors.textPrimary
                     body: root.trayExpanded
                         ? '<path d="M6 15l6-6 6 6" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
                         : '<path d="M6 9l6 6 6-6" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -298,6 +328,7 @@ Item {
                     id: trayRepeater
                     model: root.trayItems
                     BarItem {
+                        colors: root.colors
                         id: trayEntry
                         required property var modelData
                         required property int index
@@ -324,6 +355,7 @@ Item {
         }
 
         BarItem {
+            colors: root.colors
             objectName: "keyboardItem"
             visible: root.kb.visible
             name: "Keyboard layout " + root.kb.tooltip
@@ -332,13 +364,14 @@ Item {
             onClicked: button => { if (button === Qt.LeftButton) root.hyprDispatch("switchxkblayout current next") }
             Text {
                 text: root.kb.text
-                color: Shell.NovaColors.textPrimary
+                color: root.colors.textPrimary
                 font.pixelSize: Shell.NovaScale.font(14)
                 font.weight: Font.DemiBold
             }
         }
         // Health (CR-110): only when something needs attention
         BarItem {
+            colors: root.colors
             id: healthItem
             objectName: "healthItem"
             readonly property var health: root.status ? root.status.health : null
@@ -358,6 +391,7 @@ Item {
         }
         // L6: only when there is no connection
         BarItem {
+            colors: root.colors
             objectName: "networkItem"
             visible: Logic.networkOffline(root.net)
             name: "Network, " + root.net.tooltip
@@ -368,11 +402,12 @@ Item {
             NetworkIcon {
                 icon: root.net.icon; bars: root.net.bars; badge: root.net.badge
                 size: Shell.NovaScale.px(20)
-                color: Shell.NovaColors.textPrimary
+                color: root.colors.textPrimary
             }
         }
         // L7: icon and volume text
         BarItem {
+            colors: root.colors
             id: soundItem
             objectName: "soundItem"
             visible: root.audioVisible
@@ -391,21 +426,22 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     volume: root.audio ? Logic.volumePercent(root.audio.volume) : 0
                     muted: root.audio ? !!root.audio.muted : false
-                    foreground: Shell.NovaColors.textPrimary
-                    accent: Shell.NovaColors.accent
+                    foreground: root.colors.textPrimary
+                    accent: root.colors.accent
                     width: Shell.NovaScale.px(20); height: width
                 }
                 Text {
                     objectName: "soundText"
                     anchors.verticalCenter: parent.verticalCenter
                     text: root.soundText
-                    color: Shell.NovaColors.textPrimary
+                    color: root.colors.textPrimary
                     font.pixelSize: Shell.NovaScale.font(14)
                 }
             }
             Shell.VolumeWheel {}
         }
         BarItem {
+            colors: root.colors
             objectName: "batteryItem"
             visible: root.battery.visible
             name: "Battery " + root.battery.text
@@ -421,7 +457,7 @@ Item {
                     percent: root.battery.percent
                     charging: root.battery.charging
                     size: Shell.NovaScale.px(20)
-                    color: Shell.NovaColors.textPrimary
+                    color: root.colors.textPrimary
                     fillColor: batteryText.color
                 }
                 Text {
@@ -431,12 +467,13 @@ Item {
                     text: root.battery.text
                     color: root.battery.band === "error" ? Shell.NovaColors.danger
                          : root.battery.band === "warning" ? Shell.NovaColors.warning
-                         : Shell.NovaColors.textPrimary
+                         : root.colors.textPrimary
                     font.pixelSize: Shell.NovaScale.font(14)
                 }
             }
         }
         BarItem {
+            colors: root.colors
             objectName: "notificationsItem"
             name: root.unread ? "Notifications, unread" : "Notifications"
             tooltipText: root.unread ? "Unread notifications" : "Notifications"
@@ -447,9 +484,9 @@ Item {
                 objectName: "notificationsIcon"
                 kind: "notifications"
                 unread: root.unread
-                foreground: Shell.NovaColors.textPrimary
-                accent: Shell.NovaColors.accent
-                surface: Qt.color(Shell.NovaColors.surface)
+                foreground: root.colors.textPrimary
+                accent: root.colors.accent
+                surface: root.colors.surface
                 width: Shell.NovaScale.px(20); height: width
             }
         }
@@ -459,9 +496,10 @@ Item {
             objectName: "dateDivider"
             anchors.verticalCenter: parent.verticalCenter
             width: 1; height: Shell.NovaScale.px(20)
-            color: Shell.NovaColors.border
+            color: root.colors.border
         }
         BarItem {
+            colors: root.colors
             id: controlItem
             objectName: "controlCenterItem"
             name: "Control Centre" + (dateLabel.visible ? ", " + root.dateText : "")
@@ -478,7 +516,7 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     visible: Shell.UiPreferences.showDate && !root.plan.date
                     text: root.dateText
-                    color: Shell.NovaColors.textPrimary
+                    color: root.colors.textPrimary
                     font.pixelSize: Shell.NovaScale.font(14)
                 }
                 SvgIcon {
@@ -486,7 +524,7 @@ Item {
                     objectName: "slidersIcon"
                     anchors.verticalCenter: parent.verticalCenter
                     size: Shell.NovaScale.px(20)
-                    color: Shell.NovaColors.textPrimary
+                    color: root.colors.textPrimary
                     // three lines, each with a round knob at a different position
                     body: '<path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke-width="1.8" stroke-linecap="round"/>'
                         + '<circle cx="8" cy="6" r="2.6"/><circle cx="16" cy="12" r="2.6"/><circle cx="10" cy="18" r="2.6"/>'

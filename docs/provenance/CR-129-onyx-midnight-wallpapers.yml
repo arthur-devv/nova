@@ -1,0 +1,26 @@
+id: CR-129
+component: Onyx and Midnight wallpapers
+licence: MIT
+status: implemented
+spec:
+  source: Maintainer request for calmer dark wallpapers without the Nova logo
+implementation:
+  notes: >
+    Original gradients drawn by assets/wallpapers/calm.cpp, with no source
+    images. Added both to the wallpaper picker, which uses three columns
+    when it has more than four choices. The Onyx palette also recognises
+    the bundled file name.
+verification:
+  checks: Wallpaper collection tests, launcher theme tests and a rendered picker
+files:
+  - assets/wallpapers/README.md
+  - assets/wallpapers/calm.cpp
+  - assets/wallpapers/nova-onyx-3840x2160.png
+  - assets/wallpapers/nova-midnight-3840x2160.png
+  - home/.config/hypr/scripts/aurora-appearance.py
+  - home/.config/hypr/scripts/quickshell/NovaThemeLogic.js
+  - home/.config/hypr/scripts/quickshell/applauncher/LauncherRows.js
+  - home/.config/hypr/scripts/quickshell/premium/AppearancePreferences.qml
+  - home/.config/hypr/scripts/quickshell/premium/WallpaperPicker.qml
+  - tests/nova-launcher/tst_launcher.qml
+  - tests/wallpapers/test_collection.py

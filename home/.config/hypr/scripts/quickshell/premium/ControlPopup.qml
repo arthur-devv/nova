@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Window
 import QtQuick.Layouts
-import QtQuick.Effects
 import Quickshell
 import Quickshell.Io
 import "../"
@@ -29,6 +28,7 @@ Panel {
             background: Rectangle {
                 radius: height / 2
                 color: root.theme.controlSurface(more.down, more.hovered, panelMenu.visible, true)
+                Behavior on color { ColorAnimation { duration: root.theme.motionFast; easing.type: Easing.OutQuad } }
                 border.width: more.visualFocus ? 2 : 0
                 border.color: root.theme.focusRing
             }
@@ -168,7 +168,6 @@ Panel {
         property string symbol: ""
         property string label: ""
         property bool selected: false
-        property bool transport: false
         property color badgeColor: root.theme.blue
         Layout.fillWidth: true
         Layout.preferredWidth: 1
@@ -179,23 +178,14 @@ Panel {
         focusPolicy: Qt.StrongFocus
         Accessible.name: label
         contentItem: Item {
-            Text {
-                visible: quick.transport
-                anchors.centerIn: parent
-                text: quick.transport ? quick.symbol : ""
-                font.family: "Iosevka Nerd Font"
-                font.pixelSize: 18
-                color: quick.selected ? quick.badgeColor : root.theme.text
-            }
             Column {
-                visible: !quick.transport
                 anchors.centerIn: parent
                 width: parent.width
                 spacing: 8
                 AuroraIcon {
                     anchors.horizontalCenter: parent.horizontalCenter
                     width: 23; height: 23
-                    iconName: quick.transport ? "" : quick.symbol
+                    iconName: quick.symbol
                     colored: false
                 }
                 Text {
@@ -215,30 +205,13 @@ Panel {
             radius: root.theme.radiusCard
             color: quick.selected
                 ? Qt.tint(root.theme.cardHighlight, Qt.alpha(quick.badgeColor, quick.down ? 0.32 : quick.hovered ? 0.23 : 0.15))
-                : quick.down || quick.hovered ? root.theme.surface1 : quick.transport ? "transparent" : root.theme.cardHighlight
-            border.width: quick.visualFocus ? 2 : quick.transport ? 0 : 1
+                : quick.down || quick.hovered ? root.theme.controlSurface(quick.down, quick.hovered, false, false) : root.theme.cardHighlight
+            border.width: quick.visualFocus ? 2 : 1
             border.color: quick.visualFocus ? root.theme.focusRing
                 : quick.selected ? Qt.alpha(quick.badgeColor, 0.42) : quick.hovered ? root.theme.hoverOutline : root.theme.cardOutline
             Behavior on color { ColorAnimation { duration: root.theme.motionFast } }
         }
         AuroraToolTip {visible:quick.hovered||quick.visualFocus;text:quick.label}
-    }
-    // Collapsible section: height and opacity ease together when `shown` changes, so
-    // sections appear and disappear without the layout jumping. Content goes in a
-    // ColumnLayout whose implicit height drives the open height.
-    component Reveal:Item {
-        id:reveal
-        property bool shown:true
-        default property alias content:revealColumn.data
-        readonly property real targetHeight:shown?revealColumn.implicitHeight:0
-        property real shownHeight:targetHeight
-        Behavior on shownHeight {NumberAnimation {duration:UiPreferences.reducedMotion?0:root.theme.motionPanel;easing.type:Easing.OutCubic}}
-        Layout.fillWidth:true;Layout.preferredHeight:shownHeight;implicitHeight:shownHeight
-        visible:shownHeight>0.5
-        opacity:shown?1:0
-        Behavior on opacity {NumberAnimation {duration:UiPreferences.reducedMotion?0:(reveal.shown?root.theme.motionPanel:AuroraTheme.tokens.motionExit)}}
-        clip:true
-        ColumnLayout {id:revealColumn;width:reveal.width;spacing:0}
     }
     // Connected devices of one kind (Bluetooth audio, controllers). Hidden while the
     // model is empty; cards fade and the section height eases as devices come and go.
@@ -254,7 +227,7 @@ Panel {
         displaced:Transition {NumberAnimation {properties:"y";duration:UiPreferences.reducedMotion?0:root.theme.motionPanel;easing.type:Easing.OutCubic}}
     }
     // Top to bottom: notifications (the only flexible section; it scrolls inside),
-    // Do Not Disturb, sound and display levels, media (only while a player is active),
+    // Do Not Disturb, sound and display levels,
     // Bluetooth audio devices, controllers, quick settings.
     // Everything below the list keeps its natural height, so quick settings stay
     // anchored to the bottom edge at any panel height.
@@ -385,40 +358,6 @@ Panel {
                         Layout.fillWidth: true
                     }
                 }
-            }
-            // Media: shown only while a player session exists.
-            Reveal {
-                id:mediaSection;objectName:"controlMedia"
-                shown:!root.showTools&&!!MediaService.player
-            Rectangle {
-                id:mediaCard
-                Layout.fillWidth:true;Layout.preferredHeight:110;radius:root.theme.radiusCard;color:root.theme.cardHighlight
-                border.width:1;border.color:mediaHover.hovered?root.theme.hoverOutline:"transparent";clip:true
-                Behavior on border.color {ColorAnimation {duration:UiPreferences.reducedMotion?0:root.theme.motionFast}}
-                HoverHandler {id:mediaHover}
-                Image {anchors.fill:parent;source:MediaService.art;fillMode:Image.PreserveAspectCrop;opacity:0.3;visible:status===Image.Ready;layer.enabled:true;layer.effect:MultiEffect {blurEnabled:true;blurMax:32;blur:1.0}}
-                RowLayout {
-                    anchors.fill:parent;anchors.margins:14;spacing:12
-                    Rectangle {
-                        Layout.preferredWidth:52;Layout.preferredHeight:52;radius:root.theme.radiusControl;color:root.theme.iconWell;clip:true
-                        Image {id:cover;anchors.fill:parent;source:MediaService.art;fillMode:Image.PreserveAspectCrop}
-                        Text {anchors.centerIn:parent;visible:cover.status!==Image.Ready;text:"♫";font.pixelSize:28;color:root.theme.subtext0}
-                    }
-                    ColumnLayout {
-                        Layout.fillWidth:true;spacing:5
-                        Text {Layout.fillWidth:true;text:MediaService.player?(MediaService.player.trackTitle||"Unknown track"):"";textFormat:Text.PlainText;elide:Text.ElideRight;font.family:UiPreferences.fontFamily;font.pixelSize:16;font.weight:Font.DemiBold;color:root.theme.text}
-                        Text {Layout.fillWidth:true;text:MediaService.player?(MediaService.player.trackArtist||MediaService.player.identity):"";textFormat:Text.PlainText;elide:Text.ElideRight;font.family:UiPreferences.fontFamily;font.pixelSize:12;color:root.theme.subtext0}
-                        RowLayout {
-                            visible:!!MediaService.player;Layout.fillWidth:true;spacing:2
-                            QuickControl {transport:true;implicitHeight:28;symbol:"󰒟";label:"Shuffle";selected:!!MediaService.player&&MediaService.player.shuffle;enabled:!!MediaService.player&&MediaService.player.shuffleSupported;onClicked:MediaService.player.shuffle=!MediaService.player.shuffle}
-                            QuickControl {transport:true;implicitHeight:28;symbol:"󰒮";label:"Previous track";enabled:!!MediaService.player&&MediaService.player.canGoPrevious;onClicked:MediaService.player.previous()}
-                            QuickControl {transport:true;implicitHeight:28;symbol:MediaService.player&&MediaService.player.isPlaying?"󰏤":"󰐊";label:MediaService.player&&MediaService.player.isPlaying?"Pause":"Play";enabled:!!MediaService.player&&MediaService.player.canTogglePlaying;onClicked:MediaService.player.togglePlaying()}
-                            QuickControl {transport:true;implicitHeight:28;symbol:"󰒭";label:"Next track";enabled:!!MediaService.player&&MediaService.player.canGoNext;onClicked:MediaService.player.next()}
-                            QuickControl {transport:true;implicitHeight:28;symbol:"󰑖";label:"Repeat";selected:!!MediaService.player&&MediaService.player.loopState!==0;enabled:!!MediaService.player&&MediaService.player.loopSupported;onClicked:MediaService.player.loopState=(MediaService.player.loopState+1)%3}
-                        }
-                    }
-                }
-            }
             }
             // Connected Bluetooth audio devices (earbuds, headphones, speakers).
             // Battery is shown only when the device reports it over BlueZ.

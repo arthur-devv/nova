@@ -2,6 +2,7 @@ pragma Singleton
 import QtQuick
 // Test stub: fixed palette in the shape MenuTheme reads (`_full.palette`).
 QtObject {
+    readonly property bool onyx: false
     readonly property var _full: ({ palette: {
         base: "#1e1e2e", mantle: "#181825", crust: "#11111b", text: "#cdd6f4",
         subtext0: "#a6adc8", subtext1: "#bac2de", surface0: "#313244", surface1: "#45475a",

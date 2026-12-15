@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import Quickshell
 import "../"
 Panel {
+ activityPending: root.busy
  id:root;title:"Workspace sessions";subtitle:"";headerIcon:"displays"
  property var sessions:[];property var windows:[];property var monitors:[];property var outputs:[];property var workspaceNames:({})
  property var previewRows:[];property string soundOutput:"";property string originalName:"";property string sessionName:"";property string mode:"list";property string message:"";property string deleteName:"";property bool soundAvailable:true

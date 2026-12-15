@@ -1,0 +1,30 @@
+id: CR-126
+component: Onyx desktop menus
+licence: MIT
+status: implemented
+spec:
+  source: Match all Nova menus to the Onyx bottom bar
+implementation:
+  notes: >
+    Share wallpaper detection between the bar and desktop menus. Resolve
+    neutral surfaces and classic Nova blue accents without changing saved preferences or the
+    lock screen. Retain alerts, app artwork and high contrast mode.
+verification:
+  checks: Rendered registered panels, tested palette switching and compared installer plans
+files:
+  - home/.config/hypr/scripts/quickshell/AuroraIcon.qml
+  - home/.config/hypr/scripts/quickshell/NovaColors.qml
+  - home/.config/hypr/scripts/quickshell/NovaThemeLogic.js
+  - home/.config/hypr/scripts/quickshell/Shell.qml
+  - home/.config/hypr/scripts/quickshell/bar/Bar.qml
+  - home/.config/hypr/scripts/quickshell/bar/BarContent.qml
+  - home/.config/hypr/scripts/quickshell/character/CharacterAvatar.qml
+  - home/.config/hypr/scripts/quickshell/character/CharacterDashboard.qml
+  - home/.config/hypr/scripts/quickshell/character/ProgressCard.qml
+  - home/.config/hypr/scripts/quickshell/premium/LinkedBrightness.qml
+  - home/.config/hypr/scripts/quickshell/premium/NotificationsPopup.qml
+  - home/.config/hypr/scripts/quickshell/premium/Panel.qml
+  - tests/bar/tst_BarContent.qml
+  - tests/guide/stubs/NovaColors.qml
+  - tests/nova-launcher/stubs/MenuTheme.qml
+  - tests/nova-launcher/tst_launcher.qml

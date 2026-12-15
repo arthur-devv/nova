@@ -42,6 +42,7 @@ QtObject {
     readonly property int radiusPanel: auroraTokens.radiusPanel + spaceUnit
     readonly property int spaceUnit: auroraTokens.spaceUnit
     readonly property int spaceSmall: auroraTokens.spaceSmall
+    readonly property int spaceRow: spaceSmall + spaceUnit
     readonly property int spaceMedium: auroraTokens.spaceMedium
     readonly property int spaceLarge: auroraTokens.spaceLarge
     readonly property int typeDetail: auroraTokens.typeDetail
@@ -51,6 +52,7 @@ QtObject {
     readonly property int iconSmall: auroraTokens.iconSmall
     readonly property int iconNavigation: auroraTokens.iconNavigation
     readonly property int motionFast: auroraTokens.motionFast
+    readonly property int motionExit: auroraTokens.motionExit
     readonly property int motionPanel: auroraTokens.motionPanel
 
 
@@ -60,13 +62,13 @@ QtObject {
     // Shared state hierarchy: selection stays recognisable while pressing/hovering.
     function controlSurface(pressed, hovered, selected, quiet) {
         if (selected) return Qt.tint(selection, Qt.alpha(blue, pressed ? 0.18 : hovered ? 0.10 : 0))
-        if (pressed) return surface2
-        if (hovered) return Qt.tint(cardHighlight, Qt.alpha(text, 0.075))
+        if (pressed) return Qt.tint(surface1, Qt.alpha(blue, 0.18))
+        if (hovered) return UiPreferences.highContrast ? surface2 : Qt.tint(surface0, Qt.alpha(blue, 0.12))
         return quiet ? "transparent" : surface0
     }
     readonly property color panel: UiPreferences.highContrast ? base : Qt.tint(crust, Qt.alpha(base, 0.28))
     // A restrained elevation scale for panels, cards and icon wells.
-    readonly property color panelHighlight: UiPreferences.highContrast ? panel : Qt.tint(panel, Qt.alpha(blue, 0.075))
+    readonly property color panelHighlight: UiPreferences.highContrast ? panel : Qt.tint(panel, Qt.alpha(NovaColors.onyx ? "#cdcdcd" : blue, 0.075))
     readonly property color cardHighlight: UiPreferences.highContrast ? surface0 : Qt.tint(panel, Qt.alpha(text, 0.065))
     readonly property color cardOutline: UiPreferences.highContrast ? outline : Qt.alpha(text,0.065)
     readonly property color iconWell: UiPreferences.highContrast ? surface1 : Qt.alpha(blue, 0.12)

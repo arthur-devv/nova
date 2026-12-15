@@ -1,5 +1,24 @@
 # Nova release notes
 
+## 2.2.0 — Onyx theme, area screenshots and smoother menus
+
+- Choose Onyx or Midnight in the wallpaper picker for a dark desktop with
+  no logo. Onyx also turns the bottom bar and every menu black and charcoal,
+  with Nova blue for the logo, active workspace, sliders and selections.
+  Pick another wallpaper to get your usual colours back. High contrast
+  keeps its own colours.
+- Press Super+S and drag to capture any area, even across monitors. Nova
+  saves the screenshot and copies it. Press Esc to cancel. The scratchpad
+  moves to Super+Ctrl+S. If you already use Nova, your shortcuts stay as
+  they are: add `nova-screenshot region` in Settings → Keyboard & shortcuts.
+- Menus share the same spacing, hover and press effects, and open more
+  smoothly. A thin activity line appears when something takes a moment.
+  Reduced motion still turns the animation off.
+- Selecting a sound output or microphone no longer pushes its name out of
+  line, and every Audio effects band and button fits in the menu.
+- Control Centre no longer repeats the music player. Playback controls
+  remain in Sound and on the bottom bar.
+
 ## 2.1.0 — Nova Search, workspace previews and new wallpapers
 
 - Open Nova Search from the bottom bar to find apps, windows, settings

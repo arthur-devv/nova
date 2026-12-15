@@ -1,0 +1,21 @@
+id: CR-127
+component: Region screenshots
+licence: MIT
+status: implemented
+spec:
+  source: Select an area on or across displays with Super+S
+implementation:
+  notes: >
+    Pass global slurp coordinates to grim. Share the existing save and copy
+    path with Print Screen. Move the scratchpad toggle to Super+Ctrl+S.
+verification:
+  checks: Shortcut generation, capture geometry, cancellation and installer plans
+files:
+  - home/.config/hypr/scripts/aurora-screenshot.py
+  - home/.config/hypr/scripts/screenshot-current-monitor.sh
+  - home/.local/bin/nova-screenshot
+  - home/.local/bin/nova-default-settings
+  - home/.local/share/nova/default-settings.json
+  - home/.local/share/nova/keybindings.md
+  - tests/nova-defaults/make_defaults.py
+  - tests/nova-defaults/test_defaults.py

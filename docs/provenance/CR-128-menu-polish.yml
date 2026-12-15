@@ -1,0 +1,57 @@
+id: CR-128
+component: Nova menu polish
+licence: MIT
+status: implemented
+spec:
+  source: Polish menu transitions, hover effects, loading states, spacing and typography
+implementation:
+  notes: >
+    Reuse Nova's panel, spacing and motion settings across shared controls.
+    Delay indeterminate activity feedback, keep it outside content layout,
+    and use a stationary marker when motion is reduced.
+verification:
+  checks: Quickshell panel renders, launcher activity regression test and installer comparison
+files:
+  - home/.config/hypr/scripts/quickshell/AuroraComboBox.qml
+  - home/.config/hypr/scripts/quickshell/AuroraMenu.qml
+  - home/.config/hypr/scripts/quickshell/AuroraMenuItem.qml
+  - home/.config/hypr/scripts/quickshell/AuroraTextField.qml
+  - home/.config/hypr/scripts/quickshell/MenuTheme.qml
+  - home/.config/hypr/scripts/quickshell/applauncher/Launcher.qml
+  - home/.config/hypr/scripts/quickshell/calendar/Agenda.qml
+  - home/.config/hypr/scripts/quickshell/guide/GuidePanel.qml
+  - home/.config/hypr/scripts/quickshell/music/MusicEffects.qml
+  - home/.config/hypr/scripts/quickshell/premium/AppearancePreferences.qml
+  - home/.config/hypr/scripts/quickshell/premium/AuroraPage.qml
+  - home/.config/hypr/scripts/quickshell/premium/ControlCard.qml
+  - home/.config/hypr/scripts/quickshell/premium/ControlPopup.qml
+  - home/.config/hypr/scripts/quickshell/premium/DesktopSettings.qml
+  - home/.config/hypr/scripts/quickshell/premium/DisclosureContent.qml
+  - home/.config/hypr/scripts/quickshell/premium/DisplayManager.qml
+  - home/.config/hypr/scripts/quickshell/premium/HealthPage.qml
+  - home/.config/hypr/scripts/quickshell/premium/MonthPopup.qml
+  - home/.config/hypr/scripts/quickshell/premium/NavigationRow.qml
+  - home/.config/hypr/scripts/quickshell/premium/NetworkPopup.qml
+  - home/.config/hypr/scripts/quickshell/premium/NotificationsPopup.qml
+  - home/.config/hypr/scripts/quickshell/premium/Panel.qml
+  - home/.config/hypr/scripts/quickshell/premium/PanelButton.qml
+  - home/.config/hypr/scripts/quickshell/premium/PanelCheckBox.qml
+  - home/.config/hypr/scripts/quickshell/premium/PerformanceControl.qml
+  - home/.config/hypr/scripts/quickshell/premium/PreferenceToggle.qml
+  - home/.config/hypr/scripts/quickshell/premium/ReadingPreferences.qml
+  - home/.config/hypr/scripts/quickshell/premium/WallpaperPicker.qml
+  - home/.config/hypr/scripts/quickshell/premium/WindowLayouts.qml
+  - home/.config/hypr/scripts/quickshell/premium/WindowOverview.qml
+  - home/.config/hypr/scripts/quickshell/settings/SettingsHome.qml
+  - home/.config/hypr/scripts/quickshell/settings/SettingsPopup.qml
+  - home/.config/hypr/scripts/quickshell/shell/PanelHost.qml
+  - home/.config/hypr/scripts/quickshell/volume/VolumePopup.qml
+  - tests/battery/stubs/AuroraStyle.qml
+  - tests/battery/stubs/UiPreferences.qml
+  - tests/guide/stubs/AuroraStyle.qml
+  - tests/guide/stubs/UiPreferences.qml
+  - tests/nova-launcher/stubs/MenuTheme.qml
+  - tests/nova-launcher/stubs/UiPreferences.qml
+  - tests/nova-launcher/tst_launcher.qml
+  - tests/settings-editor/stubs/AuroraStyle.qml
+  - tests/settings-editor/stubs/UiPreferences.qml

@@ -7,6 +7,7 @@ import Quickshell.Io
 import "../premium" as Premium
 import "../"
 Premium.Panel {
+    activityPending: root.busy !== ""
     id: root
     title: "Sound"
     compactChrome: true
@@ -279,7 +280,21 @@ Premium.Panel {
                                     Text {textFormat:Text.PlainText;color:root.theme.text;font.family:UiPreferences.fontFamily;font.pixelSize:root.theme.typeBody;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;elide:Text.ElideRight;Layout.fillWidth:true;Layout.minimumWidth:0;text:root.displayName(card.modelData);font.weight:Font.Medium}
                                     Text {textFormat:Text.PlainText;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;wrapMode:Text.WordWrap;lineHeight:UiPreferences.lineHeight;Layout.fillWidth:true;visible:root.busy===card.key || (root.tab===2&&card.modelData.mute);text:root.deviceDetail(card.modelData);font.pixelSize:root.theme.typeDetail;color:card.modelData.is_default?root.theme.blue:root.theme.subtext0}
                                 }
-                                Text {textFormat:Text.PlainText;font.family:UiPreferences.fontFamily;font.letterSpacing:UiPreferences.letterSpacing;font.wordSpacing:UiPreferences.wordSpacing;wrapMode:Text.WordWrap;lineHeight:UiPreferences.lineHeight;visible:!!card.modelData.is_default;text:"✓";color:root.theme.blue;font.pixelSize:UiPreferences.fontSize(20);Accessible.ignored:true}
+                                // Reserve the same space on every selectable device row.
+                                Text {
+                                    visible: root.tab !== 2
+                                    opacity: card.modelData.is_default ? 1 : 0
+                                    Layout.preferredWidth: 22
+                                    Layout.preferredHeight: 22
+                                    Layout.minimumHeight: 0
+                                    horizontalAlignment: Text.AlignHCenter
+                                    verticalAlignment: Text.AlignVCenter
+                                    text: "✓"
+                                    color: root.theme.blue
+                                    font.family: UiPreferences.fontFamily
+                                    font.pixelSize: UiPreferences.fontSize(18)
+                                    Accessible.ignored: true
+                                }
                             }
                             background:Rectangle {radius:root.theme.radiusControl;color:root.theme.controlSurface(selectButton.down,selectButton.hovered,false,true);border.width:selectButton.visualFocus?2:0;border.color:root.theme.focusRing;Behavior on color {ColorAnimation {duration:UiPreferences.reducedMotion?0:root.theme.motionFast}}}
                         }

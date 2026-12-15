@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Window
+import QtQuick.Effects
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
@@ -320,13 +321,13 @@ Panel {
                 // Only shown when there's actually something to do beyond the default
                 // click-to-open / clear — keeps plain informational cards button-free.
                 Layout.fillWidth:true;Layout.topMargin:visible?2:0;visible:secondary.count>0||notificationSummary.truncated||notificationBody.truncated||card.expanded;spacing:6
-                PanelButton {objectName:"openNotification-"+card.item.uid;visible:root.canOpen(card.item)&&secondary.count>0;label:"Open";implicitHeight:30;motionDuration:150;onClicked:root.openNotification(card.item)}
+                PanelButton {objectName:"openNotification-"+card.item.uid;visible:root.canOpen(card.item)&&secondary.count>0;label:"Open";implicitHeight:30;onClicked:root.openNotification(card.item)}
                 Repeater {id:secondary;model:root.secondaryActions(card.item.uid,card.item.actionsJson)
-                    PanelButton {required property var modelData;label:modelData.text;implicitHeight:30;motionDuration:150;onClicked:root.invoke(card.item.uid,modelData.id)}
+                    PanelButton {required property var modelData;label:modelData.text;implicitHeight:30;onClicked:root.invoke(card.item.uid,modelData.id)}
                 }
                 PanelButton {id:readMoreButton;quiet:true;uiScale:0.88;leftPadding:6;rightPadding:6;
                     background:Rectangle {radius:6;color:readMoreButton.hovered?root.theme.surface1:"transparent";border.width:readMoreButton.visualFocus?2:0;border.color:root.theme.focusRing}
-                    objectName:"expandNotification-"+card.item.uid;visible:notificationSummary.truncated||notificationBody.truncated||card.expanded;label:card.expanded?"Read less":"Read more";implicitHeight:30;motionDuration:150;onClicked:root.setExpanded(card.item.uid,!card.expanded)}
+                    objectName:"expandNotification-"+card.item.uid;visible:notificationSummary.truncated||notificationBody.truncated||card.expanded;label:card.expanded?"Read less":"Read more";implicitHeight:30;onClicked:root.setExpanded(card.item.uid,!card.expanded)}
             }
         }
     }
@@ -406,6 +407,8 @@ Panel {
                     visible: list.height >= 196
                     anchors.horizontalCenter: parent.horizontalCenter
                     width: 168; height: 88
+                    layer.enabled: NovaColors.onyx
+                    layer.effect: MultiEffect { saturation: -1 }
                     Image {
                         anchors.fill: parent
                         source: "../icons/nova-orbit.svg"
@@ -447,7 +450,7 @@ Panel {
             objectName:"notificationUndoBar";Layout.fillWidth:true;implicitHeight:44;visible:root.undoRows.length>0;radius:root.theme.radiusControl;color:root.theme.selection
             RowLayout {anchors.fill:parent;anchors.leftMargin:12;anchors.rightMargin:4
                 Text {Layout.fillWidth:true;text:root.undoLabel;color:root.theme.text;font.family:UiPreferences.fontFamily;font.pixelSize:root.theme.typeDetail}
-                PanelButton {objectName:"notificationUndo";label:"Undo";accented:true;accentColor:root.theme.blue;implicitHeight:36;motionDuration:150;onClicked:root.undoClear()}
+                PanelButton {objectName:"notificationUndo";label:"Undo";accented:true;accentColor:root.theme.blue;implicitHeight:36;onClicked:root.undoClear()}
             }
         }
     }

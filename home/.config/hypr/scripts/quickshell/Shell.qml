@@ -28,9 +28,20 @@ ShellRoot {
     property bool ipcEnabled: true
     property bool headless: false        // tests: no layer shell, no notification bus
 
+    FileView {
+        id: wallpaper
+        onLoaded: NovaColors.desktopWallpaper = text().trim()
+        onLoadFailed: NovaColors.desktopWallpaper = ""
+        path: root.headless ? "" : NovaPaths.cache("theme") + "/wallpaper"
+        watchChanges: true
+        printErrors: false
+        onFileChanged: reload()
+    }
+
     // Prime display controls before the first panel is opened.
     Component.onCompleted: {
         if (headless) return
+        NovaColors.desktopHighContrast = Qt.binding(() => UiPreferences.highContrast)
         // Respect the Appearance switch as well as the scale service's settings.
         NovaScale.reducedMotion = Qt.binding(() => UiPreferences.reducedMotion)
         BrightnessService.refresh()

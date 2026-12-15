@@ -1,0 +1,17 @@
+id: CR-130
+component: Nova 2.2.0 release
+licence: MIT
+status: implemented
+spec:
+  source: Maintainer request to publish all pending Nova changes
+implementation:
+  notes: >
+    Summarised the changes since 2.1.0 and updated the release link,
+    desktop version and SDDM metadata with scripts/release.sh.
+verification:
+  checks: scripts/release.sh check and scripts/ci.sh
+files:
+  - README.md
+  - home/.config/hypr/CHANGELOG.md
+  - home/.config/hypr/VERSION
+  - system/sddm/nova/metadata.desktop

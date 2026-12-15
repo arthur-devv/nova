@@ -1,5 +1,6 @@
 import QtQuick
 Rectangle {
+    property var barTheme: null
     property real availableWidth: 300
     property bool selected: false
     signal openRequested()

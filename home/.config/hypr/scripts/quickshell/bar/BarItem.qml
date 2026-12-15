@@ -10,6 +10,7 @@ Item {
     default property alias content: holder.data
     property string name: ""
     property string tooltipText: ""
+    property var colors: Shell.NovaColors
     property bool selected: false
     property real padding: Shell.NovaScale.px(6)
     property real cornerRadius: Shell.NovaScale.radius("control")
@@ -39,11 +40,11 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: root.cornerRadius
-        color: root.selected ? Qt.alpha(Shell.NovaColors.accent, 0.22)
-             : root.hovered ? Qt.alpha(Shell.NovaColors.textPrimary, 0.09) : root.baseColor
+        color: root.selected ? Qt.alpha(root.colors.accent, 0.22)
+             : root.hovered ? Qt.alpha(root.colors.textPrimary, 0.09) : root.baseColor
         Behavior on color { ColorAnimation { duration: root.feedbackTime; easing.type: Easing.OutQuad } }
         border.width: root.selected || root.outlineColor.a > 0 ? 1 : 0
-        border.color: root.selected ? Qt.alpha(Shell.NovaColors.accent, 0.55) : root.outlineColor
+        border.color: root.selected ? Qt.alpha(root.colors.accent, 0.55) : root.outlineColor
     }
     Rectangle {
         id: ring
@@ -52,7 +53,7 @@ Item {
         radius: root.cornerRadius
         color: "transparent"
         border.width: 2
-        border.color: Shell.NovaColors.focusRing
+        border.color: root.colors.focusRing
         visible: root.activeFocus
     }
 

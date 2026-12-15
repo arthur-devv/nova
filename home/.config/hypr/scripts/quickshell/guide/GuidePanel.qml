@@ -10,6 +10,7 @@ import "GuideLogic.js" as Logic
 // Nova Guide (CR-027): a short welcome, the user's real key bindings and an
 // update check. Back-end output is data: parsed as JSON and shown as plain text.
 Panel {
+    activityPending: root.loading || root.saving
     id: root
 
     title: "Guide"

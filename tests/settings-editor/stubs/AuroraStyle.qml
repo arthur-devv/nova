@@ -5,6 +5,7 @@ QtObject {
     property int iconApplication: 32
     property int iconNavigation: 20
     property int iconSmall: 16
+    property int motionExit: 120
     property int motionFast: 120
     property int motionPanel: 200
     property int radiusCard: 12

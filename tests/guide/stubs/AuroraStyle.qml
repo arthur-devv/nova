@@ -14,6 +14,7 @@ QtObject {
     property int iconSmall: 16
     property int iconNavigation: 20
     property int iconApplication: 32
+    property int motionExit: 120
     property int motionFast: 0
     property int motionPanel: 0
     property real disabledOpacity: 0.5
