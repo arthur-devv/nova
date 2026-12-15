@@ -75,10 +75,9 @@ class StaticChecks(unittest.TestCase):
             'case "corner": return { x: monitorWidth - margin - s.w, y: monitorHeight - barHeight - margin - s.h, w: s.w, h: s.h }', host)
         self.assertIn("_maxH - barHeight", host)
 
-    def test_tray_menu_opens_at_item_top_edge(self):
-        text = source("BarContent.qml")
-        self.assertIn("mapToItem(null, 0, 0)", text)
-        self.assertIn("modelData.display(root.hostWindow, p.x, p.y)", text)
+    def test_tray_menu_avoids_native_menus(self):
+        # Native menus need a QApplication, which the shell does not run in.
+        self.assertNotIn(".display(", source("BarContent.qml"))
 
     def test_AT18_background(self):
         text = source("Bar.qml")

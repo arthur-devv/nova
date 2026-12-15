@@ -1,5 +1,10 @@
 # Nova release notes
 
+## 2.2.1 — working tray menus
+
+- Right-click a tray icon on the bottom bar to open that app's menu. It
+  now opens in a Nova panel, including submenus. Before, nothing happened.
+
 ## 2.2.0 — Onyx theme, area screenshots and smoother menus
 
 - Choose Onyx or Midnight in the wallpaper picker for a dark desktop with

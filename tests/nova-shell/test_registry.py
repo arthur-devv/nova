@@ -111,10 +111,11 @@ class RegistryTests(unittest.TestCase):
         self.assertNotIn("fixedArgument", t["settings"]["entry"])
         self.assertEqual(t["advancedsettings"]["entry"]["argumentProperty"], "currentTab")
         self.assertEqual(t["guide"]["entry"]["argumentProperty"], "page")
+        self.assertEqual(t["tray"]["entry"]["argumentProperty"], "activeMode")
         for name in EXPECTED:
             if name != "character":
                 self.assertFalse(t[name]["entry"].get("resizable", False), name)
-            if name not in ("network", "bluetooth", "settings", "advancedsettings", "guide"):
+            if name not in ("network", "bluetooth", "settings", "advancedsettings", "guide", "tray", "traymenu"):
                 self.assertNotIn("argumentProperty", t[name]["entry"], name)
 
     def test_names_match_pattern(self):

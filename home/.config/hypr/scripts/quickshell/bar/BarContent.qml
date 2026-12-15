@@ -41,7 +41,6 @@ Item {
     property var workspaces: []                          // [{id, name, windows}] on this monitor
     property var activeWorkspaceId: null
     property var trayItems: []                           // Quickshell tray items
-    property var hostWindow: null                        // window for tray menus
     property bool hasPlayer: true                        // a media player exists
     property var clockNow: function () { return new Date() }
     property var calendar: Shell.CalendarService         // events, needsSignIn (stub-able)
@@ -338,10 +337,8 @@ Item {
                         onClicked: button => {
                             if (button === Qt.LeftButton) modelData.activate()
                             else if (button === Qt.MiddleButton) modelData.secondaryActivate()
-                            else if (button === Qt.RightButton && modelData.hasMenu) {
-                                var p = trayEntry.mapToItem(null, 0, 0)   // the menu opens at the item's top edge
-                                modelData.display(root.hostWindow, p.x, p.y)
-                            }
+                            // Apps can share an id, so the panel finds the item by position.
+                            else if (button === Qt.RightButton && modelData.hasMenu) root.navigate("tray", String(index))
                         }
                         Image {
                             source: trayEntry.modelData.icon

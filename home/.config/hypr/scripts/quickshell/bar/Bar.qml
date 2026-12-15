@@ -59,7 +59,6 @@ PanelWindow {
         workspaces: bar.workspaceList
         activeWorkspaceId: bar.monitor && bar.monitor.activeWorkspace ? bar.monitor.activeWorkspace.id : null
         trayItems: SystemTray.items.values
-        hostWindow: bar
         hasPlayer: Shell.MediaService.player !== null && Shell.MediaService.player !== undefined
         onHyprDispatch: command => Shell.HyprDispatch.dispatch(command)
     }

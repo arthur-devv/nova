@@ -1,0 +1,25 @@
+id: CR-131
+component: Tray menus and Nova 2.2.1 release
+licence: MIT
+status: implemented
+spec:
+  source: Right-clicking a tray icon did nothing because native menus need a QApplication
+implementation:
+  notes: >
+    Open Nova's existing tray panel from the bar and pass the position of
+    the clicked item. The panel keeps the item itself, so shared ids and
+    later tray changes cannot show another app's menu.
+verification:
+  checks: Bar and panel registry tests, and live tray menus
+files:
+  - README.md
+  - home/.config/hypr/CHANGELOG.md
+  - home/.config/hypr/VERSION
+  - home/.config/hypr/scripts/quickshell/bar/Bar.qml
+  - home/.config/hypr/scripts/quickshell/bar/BarContent.qml
+  - home/.config/hypr/scripts/quickshell/premium/TrayPopup.qml
+  - home/.config/hypr/scripts/quickshell/shell/PanelRegistry.js
+  - system/sddm/nova/metadata.desktop
+  - tests/bar/test_bar_static.py
+  - tests/bar/tst_BarContent.qml
+  - tests/nova-shell/test_registry.py

@@ -36,7 +36,6 @@ TestCase {
         property string icon: ""
         function activate() { log.push("activate") }
         function secondaryActivate() { log.push("secondary") }
-        function display(w, x, y) { log.push("display") }
     }
     QtObject {
         id: calStub
@@ -272,7 +271,8 @@ TestCase {
         clickItem("trayItem-0")
         compare(trayStub.log[0], "activate")
         clickItem("trayItem-0", Qt.RightButton)
-        compare(trayStub.log[1], "display")
+        compare(last(), "toggle|tray|0")
+        compare(trayStub.log.length, 1)
     }
     function test_AT18_clock() {
         var t = new Date(2026, 5, 1, 14, 32, 15, 500)

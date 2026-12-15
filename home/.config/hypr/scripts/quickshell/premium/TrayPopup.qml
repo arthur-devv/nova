@@ -7,10 +7,11 @@ import Quickshell.Services.SystemTray
 import "../"
 Panel {
     id:root
-    property string activeMode:""
-    readonly property var trayItem:SystemTray.items.values.find(i=>i.id===activeMode) || null
+    property string activeMode:""     // position in the tray when the panel opens
+    // Keep the item itself: positions change when other apps come and go.
+    property SystemTrayItem trayItem:null
     property var trail:[]
-    onActiveModeChanged:trail=[]
+    onActiveModeChanged:{trail=[];trayItem=activeMode===""?null:SystemTray.items.values[Number(activeMode)] || null}
     onVisibleChanged:if(!visible)trail=[]
     readonly property var currentHandle:trail.length?trail[trail.length-1]:trayItem?trayItem.menu:null
     readonly property int entryCount:entries.count

@@ -38,7 +38,7 @@ var PANELS = [
     row(["character"], "character/CharacterPopover.qml", "centre", 760, 660, { resizable: true }),
     row(["clipboard"], "clipboard/ClipboardManager.qml", "centre", 680, 620),
     row(["monitors"], "premium/DisplayManager.qml", "centre", 860, 620),
-    row(["tray", "traymenu"], "premium/TrayPopup.qml", "corner", 380, 460),
+    row(["tray", "traymenu"], "premium/TrayPopup.qml", "corner", 380, 460, { argumentProperty: "activeMode" }),
     row(["workspaces", "workspace"], "premium/WorkspacePopup.qml", "corner", 420, 520),
     // Further original Nova panels (maintainer additions).
     row(["notificationactions"], "premium/NotificationActions.qml", "corner", 440, 620),
