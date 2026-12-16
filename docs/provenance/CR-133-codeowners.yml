@@ -1,0 +1,13 @@
+id: CR-133
+component: Code owners
+licence: MIT
+status: implemented
+spec:
+  source: Every pull request should request a review from the maintainer
+implementation:
+  notes: >
+    One catch-all rule assigns the maintainer as the owner of every file.
+verification:
+  checks: Provenance check and GitHub's CODEOWNERS validation
+files:
+  - .github/CODEOWNERS
