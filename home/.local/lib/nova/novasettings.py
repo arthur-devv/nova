@@ -25,7 +25,14 @@ DEFAULTS = {
     "keybindings": {"mainModifier": "SUPER", "list": []},
     "startup": [],
     "monitors": [],
+    "migrations": {},
 }
+
+WALLPAPER_RESTORE_COMMAND = "nova-wallpaper restore"
+
+# Read-only consumers (nova-guide) set this to False so load() never writes;
+# the migration then applies to the returned settings in memory only.
+persist_startup_migration = True
 
 MAIN_MODIFIERS = ("SUPER", "ALT", "CTRL")
 BIND_MODIFIERS = ("MAIN", "SUPER", "ALT", "CTRL", "SHIFT")
@@ -150,7 +157,7 @@ SECTIONS = {
     "updates": {"source": _c_string, "channel": _c_enum(CHANNELS)},
 }
 
-KNOWN_TOP = {"version", "keybindings", "startup", "monitors", "legacy"} | set(SECTIONS)
+KNOWN_TOP = {"version", "keybindings", "startup", "monitors", "legacy", "migrations"} | set(SECTIONS)
 
 
 def _warn_unknown(diags, pointer, obj, known):
@@ -394,6 +401,11 @@ def validate(obj):
         _validate_monitors(diags, obj)
     if "legacy" in obj:
         _expect_object(diags, "/legacy", obj["legacy"])
+    if "migrations" in obj:
+        if _expect_object(diags, "/migrations", obj["migrations"]):
+            for key, value in obj["migrations"].items():
+                if not isinstance(value, bool):
+                    diags.append(_diag("error", f"/migrations/{_escape(key)}", "must be true or false"))
     return diags
 
 
@@ -536,6 +548,30 @@ def _defaults():
     return copy.deepcopy(DEFAULTS)
 
 
+# --------------------------------------------------------------- start-up migration
+
+def _apply_startup_migration(settings):
+    """Add 'nova-wallpaper restore' once, after nova-shell; record it so a
+    user's later removal is respected. Returns True when something changed."""
+    migrations = settings.get("migrations")
+    if not isinstance(migrations, dict) or migrations.get("wallpaperRestore"):
+        return False
+    startup = settings.get("startup")
+    if not isinstance(startup, list):
+        return False
+    commands = [e.get("command") for e in startup if isinstance(e, dict)]
+    if WALLPAPER_RESTORE_COMMAND in commands:
+        migrations["wallpaperRestore"] = True
+        return True
+    entry = {"command": WALLPAPER_RESTORE_COMMAND, "shell": False}
+    if "nova-shell" in commands:
+        startup.insert(commands.index("nova-shell") + 1, entry)
+    else:
+        startup.append(entry)
+    migrations["wallpaperRestore"] = True
+    return True
+
+
 # --------------------------------------------------------------- load
 
 def _read_settings(path):
@@ -611,6 +647,11 @@ def load(path=None):
         return _defaults(), migration_diags
     if settings is not None:
         _store_last_good(data)
+        if _apply_startup_migration(settings) and persist_startup_migration:
+            try:
+                save(settings, path)
+            except (SettingsError, OSError) as exc:
+                diags.append(_diag("warning", "", f"could not record the start-up migration: {exc}"))
         return settings, migration_diags + diags
     fallback = _load_last_good()
     if fallback is not None:
@@ -920,6 +961,7 @@ def migrate(v1_path=None, v2_path=None, dry_run=False):
     if not isinstance(v1, dict):
         return _defaults(), [_diag("error", "", "v1 settings must be a JSON object")]
     settings, diags = _convert_v1(v1)
+    _apply_startup_migration(settings)
     problems = [d for d in validate(settings) if d["level"] == "error"]
     if problems:  # defensive: a conversion bug must not write a bad file
         return _defaults(), diags + problems

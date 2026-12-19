@@ -377,6 +377,70 @@ class TestAT13AutoMigration(TempHome):
         self.assertFalse(any("v1" in d["message"] for d in diags))
 
 
+class TestAT14WallpaperRestoreMigration(TempHome):
+    ENTRY = {"command": "nova-wallpaper restore", "shell": False}
+
+    def startup_commands(self, settings):
+        return [e["command"] for e in settings["startup"]]
+
+    def test_entry_added_once_after_nova_shell(self):
+        self.write(self.v2, {"startup": [{"command": "hypridle"}, {"command": "nova-shell"},
+                                         {"command": "swayosd-server"}]})
+        s, d = ns.load()
+        self.assertEqual(self.errors(d), [])
+        self.assertEqual(self.startup_commands(s),
+                         ["hypridle", "nova-shell", "nova-wallpaper restore", "swayosd-server"])
+        self.assertTrue(s["migrations"]["wallpaperRestore"])
+        self.assertFalse(next(e for e in s["startup"] if e["command"] == "nova-wallpaper restore")["shell"])
+        on_disk = json.loads(self.v2.read_text())
+        self.assertEqual(self.startup_commands(on_disk), self.startup_commands(s))
+        again, d = ns.load()
+        self.assertEqual(self.errors(d), [])
+        self.assertEqual(self.startup_commands(again), self.startup_commands(s))
+
+    def test_no_change_when_already_present(self):
+        self.write(self.v2, {"startup": [{"command": "nova-shell"},
+                                         {"command": "nova-wallpaper restore", "shell": False}]})
+        s, d = ns.load()
+        self.assertEqual(self.errors(d), [])
+        self.assertEqual(self.startup_commands(s), ["nova-shell", "nova-wallpaper restore"])
+        self.assertEqual(self.startup_commands(s).count("nova-wallpaper restore"), 1)
+        self.assertTrue(s["migrations"]["wallpaperRestore"])
+        on_disk = json.loads(self.v2.read_text())
+        self.assertEqual(self.startup_commands(on_disk), ["nova-shell", "nova-wallpaper restore"])
+        before = self.v2.read_bytes()
+        ns.load()
+        self.assertEqual(self.v2.read_bytes(), before)
+
+    def test_user_removal_is_respected(self):
+        self.write(self.v2, {"startup": [{"command": "nova-shell"}], "migrations": {"wallpaperRestore": True}})
+        before = self.v2.read_bytes()
+        s, d = ns.load()
+        self.assertEqual(self.errors(d), [])
+        self.assertNotIn("nova-wallpaper restore", self.startup_commands(s))
+        self.assertEqual(self.v2.read_bytes(), before)
+
+    def test_migration_marks_v1_result_and_adds_entry(self):
+        self.write_v1_fixture()
+        s, _ = ns.migrate()
+        self.assertTrue(s["migrations"]["wallpaperRestore"])
+        self.assertIn("nova-wallpaper restore", self.startup_commands(s))
+        self.assertEqual(json.loads(self.v2.read_text())["migrations"], {"wallpaperRestore": True})
+
+    def test_v1_with_restore_entry_only_gets_flagged(self):
+        self.write(self.v1, {"startup": [{"command": "nova-wallpaper restore"}]})
+        s, _ = ns.migrate()
+        self.assertEqual(self.startup_commands(s), ["nova-wallpaper restore"])
+        self.assertTrue(s["migrations"]["wallpaperRestore"])
+
+    def test_unwritable_file_still_returns_migrated_settings(self):
+        self.write(self.v2, {"startup": [{"command": "nova-shell"}]})
+        with mock.patch.object(ns, "_atomic_write", side_effect=OSError("read-only disk")):
+            s, d = ns.load()
+        self.assertIn("nova-wallpaper restore", self.startup_commands(s))
+        self.assertTrue(any("migration" in x["message"] for x in d))
+
+
 class TestAT07Unconvertible(TempHome):
     def test_skips_duplicates_and_legacy(self):
         v1 = {"keybinds": [
@@ -394,7 +458,8 @@ class TestAT07Unconvertible(TempHome):
         s, d = ns.migrate()
         lst = s["keybindings"]["list"]
         self.assertEqual([(b["key"], b["argument"]) for b in lst], [("a", "second")])
-        self.assertEqual(s["startup"], [{"command": "ok", "shell": True}])
+        self.assertEqual(s["startup"], [{"command": "ok", "shell": True},
+                                        {"command": "nova-wallpaper restore", "shell": False}])
         self.assertEqual(len(s["monitors"]), 1)
         self.assertEqual(s["legacy"], {"mystery": {"password": "hunter2"}})
         ptrs = [x["pointer"] for x in d]

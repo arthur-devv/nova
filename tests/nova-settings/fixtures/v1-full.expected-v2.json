@@ -342,6 +342,10 @@
     {
       "command": "swayidle -w; echo done > /dev/null",
       "shell": true
+    },
+    {
+      "command": "nova-wallpaper restore",
+      "shell": false
     }
   ],
   "monitors": [
@@ -398,5 +402,8 @@
     "extraNote": {
       "a": 1
     }
+  },
+  "migrations": {
+    "wallpaperRestore": true
   }
 }
