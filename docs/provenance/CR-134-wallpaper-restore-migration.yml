@@ -1,0 +1,22 @@
+id: CR-134
+component: Wallpaper restore start-up migration
+licence: MIT
+status: implemented
+spec:
+  source: Issue #4 - add the wallpaper restore start-up entry when migrating older settings
+implementation:
+  notes: >
+    When a settings file is loaded or migrated and its start-up list has no
+    nova-wallpaper restore entry, one is added once, after nova-shell, and
+    the file is saved again. A wallpaperRestore flag under migrations records
+    that this ran, so a user's later removal is respected.
+verification:
+  checks: tests/nova-settings unit tests, tests/nova-defaults unit tests, scripts/ci.sh
+files:
+  - README.md
+  - home/.local/bin/nova-guide
+  - home/.local/lib/nova/novasettings.py
+  - home/.local/share/nova/default-settings.json
+  - home/.local/share/nova/settings.schema.json
+  - tests/nova-settings/fixtures/v1-full.expected-v2.json
+  - tests/nova-settings/test_settings.py

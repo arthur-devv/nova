@@ -49,6 +49,8 @@ def _wants_guide():
         else:
             if hasattr(novasettings, "_store_last_good"):
                 novasettings._store_last_good = lambda data: None
+            if hasattr(novasettings, "persist_startup_migration"):
+                novasettings.persist_startup_migration = False
             settings, _ = novasettings.load(path)
         return settings.get("general", {}).get("showGuideAtStartup") is True
     except Exception:

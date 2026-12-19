@@ -147,8 +147,9 @@ Not yet tested on real hardware:
 
 Known behaviour: the bar appears on the main display only; sessions without
 `systemd --user` must start `nova-status` and `nova-settings-watch`
-themselves; settings files from before this release keep their own start-up
-list (add `nova-wallpaper restore` to restore the wallpaper at sign-in). See
+themselves. Settings files created before `nova-wallpaper restore` joined
+the default start-up list are updated automatically: the entry is added
+once, after `nova-shell`, and removing it again is respected. See
 the [roadmap](ROADMAP.md) for what comes next.
 
 ## How this repository is built

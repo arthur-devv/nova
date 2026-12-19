@@ -605,5 +605,6 @@
       "shell": false
     }
   ],
-  "monitors": []
+  "monitors": [],
+  "migrations": {}
 }
