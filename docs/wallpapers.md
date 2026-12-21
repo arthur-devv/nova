@@ -8,10 +8,10 @@ and pick images in Settings.
 The folder is stored as `wallpaper.folder` in `~/.config/nova/settings.json`;
 the default is `~/Pictures/Wallpapers`. Nova scans that folder (including its
 subfolders, up to 128 images) for files ending in `.png`, `.jpg`, `.jpeg` or
-`.webp` and lists them in Settings → Appearance.
+`.webp`. The Appearance page previews the first 24 of them in its picker.
 
-To change the folder, open Settings → Appearance and edit the wallpaper folder
-path, or edit the settings file by hand:
+To change the folder, open Settings → Advanced settings → General and edit the
+"Wallpaper folder" field, or edit the settings file by hand:
 
 ```json
 "wallpaper": {
@@ -22,9 +22,12 @@ path, or edit the settings file by hand:
 `~` expands to your home directory. The change takes effect the next time the
 wallpaper list is read; no restart is needed.
 
-Nova's own wallpapers are rendered into your wallpaper folder at install time
-from the sources in `assets/wallpapers/`, so they appear in the same picker.
-You can add or remove files in the folder at any time.
+Nova's own wallpapers are ready-made image files in `assets/wallpapers/`.
+At install time the installer copies them into your wallpaper folder, so they
+appear in the same picker — but only when that folder is inside your home
+directory. If a file with the same name already exists and differs from the
+bundled one, your file is kept untouched. You can add or remove files in the
+folder at any time.
 
 ## Supported formats and sign-in restore
 
