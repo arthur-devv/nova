@@ -106,6 +106,8 @@ new problems.
 - Your settings live in `~/.config/nova/settings.json` (format described in
   [docs/settings.md](docs/settings.md)). The Settings app edits it; you can
   also edit it by hand. `nova-settings check` validates it.
+- Wallpapers come from the folder in `wallpaper.folder`; see
+  [docs/wallpapers.md](docs/wallpapers.md) for how to use your own.
 - `nova-settings-watch` recompiles the settings into
   `~/.config/hypr/nova/settings.lua` whenever the file changes.
 - `~/.config/hypr/hyprland.lua` loads, in order: Nova's base configuration,
